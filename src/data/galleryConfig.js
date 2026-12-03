@@ -18,7 +18,7 @@ export const galleryConfig = {
     },
     {
       id: "02",
-      src: "/images/gallery/couple-2.png",
+      src: "/images/gallery/couple-1.png",
       alt: "Bride and groom together",
       label: "Together",
       caption: "A moment to treasure",
@@ -32,7 +32,7 @@ export const galleryConfig = {
     },
     {
       id: "04",
-      src: "/images/gallery/couple-4.png",
+      src: "/images/gallery/couple-1.png",
       alt: "Groom portrait",
       label: "The Groom",
       caption: "His special day",

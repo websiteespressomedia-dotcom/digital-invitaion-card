@@ -1,74 +1,93 @@
-/* Compact pearl-and-slate countdown. The shared fine frame comes from Ornaments.css. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+/* Royal warm champagne-ivory & antique-gold countdown harmonized with WeddingStage. */
 .countdown-section.card-page {
-  --line: rgba(151, 169, 184, .58);
-  --line-soft: rgba(151, 169, 184, .24);
-  --flora: #aab8c1;
+  --line: rgba(176, 136, 78, 0.56);
+  --line-soft: rgba(176, 136, 78, 0.24);
+  --flora: #a87f4a;
 
   display: flex;
   width: 100%;
   height: auto;
-  min-height: 370px;
+  min-height: 390px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  padding: 20px 20px 22px;
-  color: #647b91;
-  background:
-    radial-gradient(ellipse at 50% 8%, rgba(255,255,255,.98), transparent 58%),
-    radial-gradient(ellipse at 95% 100%, rgba(215,225,230,.34), transparent 46%),
-    linear-gradient(155deg, #fbf8f2 0%, #f0eee8 54%, #e8ecec 100%);
+  padding: 24px 20px 26px;
+  color: #54331d;
+  background-color: #fdece8;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(244, 198, 182, 0.24) 0%,
+      rgba(249, 210, 202, 0) 14%,
+      rgba(253, 236, 232, 0) 86%,
+      rgba(253, 236, 232, 0.35) 100%
+    ),
+    url('/images/gallery/bg-img_02%20(2).png');
+  background-position: center top, center top;
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.countdown-section.card-page::before,
+.countdown-section.card-page::after {
+  content: none;
+  display: none;
 }
 
 .countdown-section__arch {
   display: flex;
-  width: min(100%, 292px);
-  min-height: 326px;
+  width: min(100%, 294px);
+  min-height: 336px;
   flex: 0 1 auto;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 17px;
-  padding: 25px 15px 23px;
-  border: 1px solid rgba(151, 169, 184, .52);
-  border-radius: 999px 999px 7px 7px;
-  outline: 1px solid rgba(151, 169, 184, .2);
-  outline-offset: 4px;
+  gap: 16px;
+  padding: 24px 16px 22px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
   text-align: center;
 }
 
 .countdown-section__heading {
   display: grid;
   justify-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .countdown-section__eyebrow {
   margin: 0;
-  color: #a58a70;
-  font-family: var(--font-body, Arial, sans-serif);
-  font-size: 7px;
+  color: #8c653d;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 8px;
   font-weight: 600;
-  letter-spacing: .24em;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 
 .countdown-section__title {
   margin: 0;
-  color: #60768d;
-  font-family: var(--font-display, Georgia, 'Times New Roman', serif);
-  font-size: clamp(32px, 8.8vw, 39px);
+  color: #4a2a16;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(31px, 8.6vw, 38px);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.08;
 }
 
 .countdown-section__subtitle {
-  max-width: 220px;
-  margin: 1px 0 0;
-  color: #8794a0;
-  font-family: var(--font-display, Georgia, 'Times New Roman', serif);
-  font-size: 11px;
+  max-width: 224px;
+  margin: 2px 0 0;
+  color: #7c583c;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 11.5px;
   font-style: italic;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .countdown-clock {
@@ -79,38 +98,47 @@
 }
 
 .countdown-clock__unit {
+  position: relative;
   display: grid;
   min-width: 0;
   justify-items: center;
   gap: 5px;
   padding: 13px 1px 10px;
-  border: 1px solid rgba(151, 169, 184, .55);
+  border: 1px solid rgba(176, 136, 78, 0.56);
   border-radius: 999px 999px 6px 6px;
-  background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(230,236,237,.7));
-  box-shadow: 0 5px 13px rgba(74, 91, 106, .08);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 246, 0.94) 0%,
+    rgba(246, 230, 216, 0.8) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 6px 14px rgba(92, 57, 34, 0.08);
 }
 
 .countdown-clock__number {
-  color: #60768d;
-  font-family: var(--font-display, Georgia, 'Times New Roman', serif);
-  font-size: clamp(21px, 5.9vw, 26px);
+  color: #422514;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(21px, 5.8vw, 25px);
+  font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .countdown-clock__label {
-  color: #8997a2;
+  color: #8b6540;
   font-family: var(--font-body, Arial, sans-serif);
   font-size: 6px;
-  letter-spacing: .11em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .countdown-section__message {
   max-width: 220px;
   margin: 0;
-  color: #7d8da0;
-  font-family: var(--font-display, Georgia, 'Times New Roman', serif);
+  color: #6e4a2f;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-size: 12px;
   font-style: italic;
   line-height: 1.5;
@@ -118,12 +146,12 @@
 
 @media (max-width: 360px) {
   .countdown-section.card-page {
-    min-height: 350px;
-    padding: 17px 17px 19px;
+    min-height: 365px;
+    padding: 20px 17px 22px;
   }
 
   .countdown-section__arch {
-    min-height: 310px;
+    min-height: 318px;
     gap: 14px;
     padding: 22px 12px 20px;
   }
