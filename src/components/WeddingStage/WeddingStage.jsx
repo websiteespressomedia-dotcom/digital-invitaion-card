@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import './WeddingStage.css'
 
 const DEFAULT_STAGE_IMAGE = encodeURI(
-  '/images/gallery/Hero-card.png',
+  '/images/gallery/Hero_card.gif',
 )
 
 const MONTH_NAMES = [
