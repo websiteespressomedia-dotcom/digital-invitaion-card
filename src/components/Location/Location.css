@@ -1,4 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+/* ==========================================================================
+   LOCATION: same silk-cream to blush wall as ScratchSection / PhotoGallery.
+   No section borders, no boxes: the page reads as one continuous scroll.
+   ========================================================================== */
+
 .location-section {
+  --ink: #422514;
+  --bronze: #7c5630;
+  --gold: #b0884e;
+  --gold-light: #ecd9ab;
+  --gold-deep: #94693a;
+  --gold-grad: linear-gradient(135deg, #ecd9ab 0%, #b58a4c 34%, #f1dfb3 52%, #9c7239 78%, #d9bb82 100%);
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
   position: relative;
   display: flex;
   width: 100%;
@@ -7,14 +22,21 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 38px 25px 30px;
-  color: #5f6d7b;
+  padding: 40px 24px 40px;
+  color: #5e3b24;
+  text-align: center;
   background:
-    radial-gradient(ellipse at 50% 12%, rgba(255, 255, 255, 0.97), transparent 55%),
-    radial-gradient(ellipse at 4% 88%, rgba(239, 220, 213, 0.28), transparent 48%),
-    linear-gradient(155deg, #fbf8f2 0%, #f5f0e8 58%, #eee5da 100%);
-  isolation: isolate;
+    radial-gradient(ellipse at 50% 8%, rgba(255, 251, 245, 0.98), transparent 56%),
+    radial-gradient(ellipse at 0% 100%, rgba(230, 188, 168, 0.4), transparent 50%),
+    radial-gradient(ellipse at 100% 4%, rgba(226, 194, 152, 0.3), transparent 48%),
+    linear-gradient(154deg, #fbf4ec 0%, #f4e4d7 54%, #edd5c5 100%);
   scroll-snap-align: start;
+}
+
+.location-section.card-page::before,
+.location-section.card-page::after {
+  content: none;
+  display: none;
 }
 
 .location-section__content {
@@ -23,6 +45,7 @@
   display: flex;
   width: min(100%, 310px);
   min-height: 100%;
+  margin-inline: auto;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
@@ -30,131 +53,231 @@
   text-align: center;
 }
 
+/* Crown + heading */
+
 .location-section__crest {
-  display: grid;
-  width: 48px;
-  height: 42px;
-  place-items: center;
-  color: #b18b62;
-  opacity: 0.9;
+  width: min(56vw, 150px);
+  color: #a67c4e;
 }
 
-.location-section__crest svg {
+.location-section__crown {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+}
+
+.location-section__heading {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
 }
 
 .location-section__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin: 0;
-  color: #a58b73;
-  font-family: Arial, sans-serif;
-  font-size: 8px;
+  color: var(--bronze);
+  font-family: var(--serif);
+  font-size: 8.5px;
   font-weight: 600;
-  letter-spacing: 0.27em;
+  letter-spacing: 0.26em;
+  text-align: center;
+}
+
+.location-section__eyebrow i,
+.location-section__city i {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 86, 48, 0.7), transparent);
 }
 
 .location-section__title {
-  margin: -4px 0 0;
-  color: #5e6c7b;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(32px, 8vw, 40px);
-  font-weight: 400;
-  line-height: 1.05;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(33px, 8.6vw, 40px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(255, 250, 242, 0.8);
+}
+
+/* Venue name: typography only */
+
+.location-section__venue-block {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
 }
 
 .location-section__venue {
-  margin: 2px 0 -7px;
-  color: #728094;
-  font-family: var(--font-display, Georgia, 'Times New Roman', serif);
-  font-size: clamp(25px, 7vw, 33px);
+  margin: 0;
+  color: var(--bronze);
+  font-family: var(--serif);
+  font-size: clamp(24px, 6.6vw, 29px);
   font-style: italic;
-  line-height: 1.25;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .location-section__city {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   margin: 0;
-  color: #8997a5;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0.22em;
+  color: var(--bronze);
+  font-family: var(--serif);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-align: center;
 }
+
+.location-section__pin {
+  display: block;
+  width: 9px;
+  height: 11px;
+  color: var(--gold-deep);
+}
+
+/* Copy */
 
 .location-section__copy {
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: 12px;
-  margin: 12px 0 0;
-  color: #8793a0;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  font-weight: 400;
-  line-height: 1.9;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #7b573b;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.65;
+  text-align: center;
 }
 
 .location-section__copy p {
   margin: 0;
+  text-align: center;
 }
 
+.location-section__copy-mark {
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* Arch window: same gold band + cream inlay as the gallery and scratch */
+
+.location-section__window {
+  position: relative;
+  width: min(70%, 210px);
+  margin: 8px 0 6px;
+  padding-top: 12px;
+}
+
+.location-section__window-frame {
+  position: absolute;
+  top: 0;
+  right: -12px;
+  bottom: -12px;
+  left: -12px;
+  border-radius: 50% 50% 14px 14px / 32% 32% 14px 14px;
+  background: var(--gold-grad);
+  box-shadow: 0 14px 28px rgba(88, 55, 32, 0.18);
+  pointer-events: none;
+}
+
+.location-section__window-inlay {
+  position: absolute;
+  top: 3px;
+  right: -9px;
+  bottom: -9px;
+  left: -9px;
+  border-radius: 50% 50% 11px 11px / 32% 32% 11px 11px;
+  background: radial-gradient(ellipse at 50% 20%, #fffaf2 0%, #f6e7d6 100%);
+  pointer-events: none;
+}
+
+.location-section__gem {
+  position: absolute;
+  top: 56%;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  background: var(--gold-grad);
+  box-shadow: 0 2px 5px rgba(88, 55, 32, 0.25);
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.location-section__gem--left { left: -12px; }
+.location-section__gem--right { left: calc(100% + 12px); }
+
 .location-section__image-wrap {
-  display: grid;
-  width: min(100%, 285px);
-  height: clamp(150px, 24vh, 205px);
-  place-items: center;
-  margin: 3px 0 1px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(170px, 27vh, 222px);
+  overflow: hidden;
+  border: 4px solid rgba(255, 250, 243, 0.96);
+  border-radius: 50% 50% 8px 8px / 32% 32% 8px 8px;
+  background: #ecd8c0;
+  box-shadow: 0 6px 16px rgba(88, 55, 32, 0.16);
 }
 
 .location-section__venue-image {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  filter: saturate(0.68) contrast(0.94);
-  mix-blend-mode: multiply;
+  object-fit: cover;
+  object-position: center;
 }
 
-.location__villa-illustration {
+.location__palace-illustration {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  filter: saturate(0.72);
 }
 
+/* Directions: gold pill, same as "View our memories" */
+
 .location-section__directions {
-  position: relative;
-  display: flex;
-  width: min(100%, 208px);
-  min-height: 42px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 2px 0 0;
-  border: 1px solid rgba(124, 139, 151, 0.62);
-  outline: 1px solid rgba(124, 139, 151, 0.24);
-  outline-offset: 4px;
-  background: rgba(255, 255, 255, 0.26);
-  color: #7b8998;
-  font-family: Arial, sans-serif;
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.28em;
+  gap: 9px;
+  margin: 10px 0 0;
+  padding: 11px 26px 11px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  box-shadow:
+    0 10px 22px rgba(124, 86, 48, 0.28),
+    inset 0 1px 0 rgba(255, 250, 240, 0.55);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  transition:
-    color 220ms ease,
-    background-color 220ms ease,
-    border-color 220ms ease,
-    transform 220ms ease;
+  transition: transform 250ms ease, box-shadow 250ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .location-section__directions:hover {
-  border-color: #8999a7;
-  background: rgba(255, 255, 255, 0.62);
-  color: #536475;
   transform: translateY(-2px);
+  box-shadow:
+    0 14px 26px rgba(124, 86, 48, 0.34),
+    inset 0 1px 0 rgba(255, 250, 240, 0.55);
 }
 
 .location-section__directions:active {
@@ -162,50 +285,61 @@
 }
 
 .location-section__directions:focus-visible {
-  outline: 2px solid #718395;
-  outline-offset: 5px;
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 4px;
 }
 
 .location-section__arrow {
-  position: absolute;
-  right: 15px;
-  font-size: 13px;
-  letter-spacing: 0;
-  opacity: 0.72;
+  font-size: 9px;
+  font-style: normal;
 }
+
+/* Footer */
 
 .location-section__divider {
   width: min(100%, 155px);
-  margin: 5px 0 0;
-  opacity: 0.76;
+  margin: 2px 0 0;
 }
 
 .location-section__footer {
   margin: 0;
-  color: #a38d78;
-  font-family: Arial, sans-serif;
-  font-size: 7px;
-  letter-spacing: 0.2em;
+  color: #8b6743;
+  font-family: var(--serif);
+  font-size: 7.5px;
+  letter-spacing: 0.22em;
+}
+
+.location-section__footer span {
+  padding-left: 4px;
+  color: #b0874f;
 }
 
 @media (max-height: 700px) {
   .location-section {
-    padding-top: 25px;
-    padding-bottom: 22px;
+    padding-top: 28px;
+    padding-bottom: 32px;
   }
 
   .location-section__content {
     gap: 8px;
   }
 
+  .location-section__crest {
+    width: 110px;
+  }
+
   .location-section__copy {
-    gap: 8px;
-    margin-top: 5px;
-    font-size: 8px;
+    gap: 5px;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .location-section__window {
+    width: min(62%, 180px);
   }
 
   .location-section__image-wrap {
-    height: clamp(125px, 21vh, 165px);
+    height: clamp(130px, 22vh, 170px);
   }
 }
 
@@ -213,14 +347,6 @@
   .location-section {
     padding-right: 20px;
     padding-left: 20px;
-  }
-
-  .location-section__copy {
-    font-size: 8px;
-  }
-
-  .location-section__image-wrap {
-    height: 145px;
   }
 }
 

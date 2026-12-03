@@ -1,0 +1,25 @@
+/* Architectural royal palace ornaments shared by updated invitation sections. */
+
+.royal-corner-bracket {
+  position: absolute;
+  z-index: 0;
+  width: clamp(66px, 20vw, 88px);
+  color: var(--flora, #b08a52);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.royal-corner-bracket--tl { top: 8px; left: 8px; }
+.royal-corner-bracket--tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.royal-corner-bracket--bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.royal-corner-bracket--br { right: 8px; bottom: 8px; transform: scale(-1, -1); }
+
+.royal-crest {
+  width: 96px;
+  color: var(--flora, #a67c4e);
+}
+
+.royal-filigree-divider {
+  width: 176px;
+  color: var(--flora, #a67c4e);
+}

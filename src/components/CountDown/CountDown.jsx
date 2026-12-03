@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CornerFlorals, GinkgoSprig, FloralDivider } from '../Ornaments/Ornaments.jsx'
+import {
+  PalaceCrest,
+  RoyalFiligreeDivider,
+} from '../Ornaments/RoyalOrnaments.jsx'
 import './CountDown.css'
 
 const UNITS = [
@@ -47,10 +50,8 @@ function CountDown({ targetDate }) {
 
   return (
     <section className="card-page countdown-section" aria-label="Wedding countdown">
-      <CornerFlorals />
-
       <div className="card-arch countdown-section__arch">
-        <GinkgoSprig />
+        <PalaceCrest />
 
         <div className="countdown-section__heading">
           <p className="countdown-section__eyebrow">THE DAY IS GETTING CLOSER</p>
@@ -67,7 +68,7 @@ function CountDown({ targetDate }) {
           ))}
         </div>
 
-        <FloralDivider />
+        <RoyalFiligreeDivider />
 
         <p className="countdown-section__message">
           {timeLeft?.complete

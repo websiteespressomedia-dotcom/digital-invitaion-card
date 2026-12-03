@@ -1,121 +1,338 @@
-
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import {
-  CornerFlorals,
-  GinkgoSprig,
-  FloralDivider,
-} from '../Ornaments/Ornaments.jsx'
+  RoyalFiligreeDivider,
+} from '../Ornaments/RoyalOrnaments.jsx'
 import './ScratchSection.css'
 
 const BRUSH_SIZE = 32
 const REVEAL_THRESHOLD = 0.48
+const SERIF = '"Playfair Display", Georgia, "Times New Roman", serif'
 
-// Soft sage-grey scratch cover
-function paintScratchCover(context, width, height) {
-  context.globalCompositeOperation = 'source-over'
-  context.fillStyle = '#c5cec4'
-  context.fillRect(0, 0, width, height)
+/* ==========================================================================
+   Ornaments
+   ========================================================================== */
 
-  // Subtle paper texture
-  for (let index = 0; index < 150; index += 1) {
-    context.fillStyle =
-      index % 2 === 0
-        ? 'rgba(255,255,255,0.18)'
-        : 'rgba(83,101,87,0.07)'
+/** Kalash finial + cusped Mughal arch crown for the apex of the jharokha. */
+function JharokhaCrown() {
+  return (
+    <svg
+      className="scratch-section__crown"
+      viewBox="0 0 220 58"
+      fill="none"
+      aria-hidden="true"
+    >
+      {/* Kalash: tip, lotus bud, vase */}
+      <circle cx="110" cy="3" r="1.6" fill="currentColor" />
+      <path
+        d="M110 5C114 9 115 12 110 16C105 12 106 9 110 5Z"
+        fill="currentColor"
+        fillOpacity="0.35"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      />
+      <path
+        d="M104 18H116C117 22 114.500 25 110 25C105.500 25 103 22 104 18Z"
+        fill="currentColor"
+        fillOpacity="0.18"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      />
+      <circle cx="110" cy="21" r="1.4" fill="currentColor" />
 
-    context.fillRect(
-      Math.random() * width,
-      Math.random() * height,
-      1,
-      1,
-    )
-  }
+      {/* Outer cusped arch */}
+      <path
+        d="M14 55C30 42 48 38 64 43C74 33 92 28 110 28C128 28 146 33 156 43C172 38 190 42 206 55"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeOpacity="0.78"
+        strokeLinecap="round"
+      />
+      {/* Inner dotted arch */}
+      <path
+        d="M32 55C48 46 62 45 74 47C88 40 100 38 110 38C120 38 132 40 146 47C158 45 172 46 188 55"
+        stroke="currentColor"
+        strokeWidth="0.7"
+        strokeDasharray="2.5 3"
+        strokeOpacity="0.55"
+        strokeLinecap="round"
+      />
 
-  // Cover text
-  context.textAlign = 'center'
-  context.textBaseline = 'middle'
-  context.fillStyle = '#58675b'
-  context.font = '600 9px Arial, sans-serif'
-  context.fillText('SCRATCH TO REVEAL', width / 2, height / 2 - 7)
-
-  context.fillStyle = 'rgba(78, 94, 82, 0.86)'
-  context.font = 'italic 11px Georgia, serif'
-  context.fillText(
-    'a little surprise for you',
-    width / 2,
-    height / 2 + 13,
+      {/* Cusp points */}
+      <path d="M64 43L64 49" stroke="currentColor" strokeWidth="0.8" strokeOpacity="0.6" />
+      <path d="M156 43L156 49" stroke="currentColor" strokeWidth="0.8" strokeOpacity="0.6" />
+      <circle cx="64" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
+      <circle cx="156" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
+      <path
+        d="M110 41L113 46L110 51L107 46Z"
+        fill="currentColor"
+        fillOpacity="0.3"
+        stroke="currentColor"
+        strokeWidth="0.7"
+      />
+    </svg>
   )
 }
+
+/* ==========================================================================
+   Canvas foil
+   ========================================================================== */
+
+function drawArchPath(context, x, y, width, height, bottomRadius = 4) {
+  const archRadius = width / 2
+  context.beginPath()
+  context.moveTo(x, y + archRadius)
+  context.arc(x + archRadius, y + archRadius, archRadius, Math.PI, 0, false)
+  context.lineTo(x + width, y + height - bottomRadius)
+  context.quadraticCurveTo(x + width, y + height, x + width - bottomRadius, y + height)
+  context.lineTo(x + bottomRadius, y + height)
+  context.quadraticCurveTo(x, y + height, x, y + height - bottomRadius)
+  context.closePath()
+}
+
+function drawDiamond(context, cx, cy, r) {
+  context.beginPath()
+  context.moveTo(cx, cy - r)
+  context.lineTo(cx + r, cy)
+  context.lineTo(cx, cy + r)
+  context.lineTo(cx - r, cy)
+  context.closePath()
+}
+
+function drawLotusMandala(context, cx, cy) {
+  context.save()
+  context.translate(cx, cy)
+
+  // outer 12 petals
+  for (let i = 0; i < 12; i += 1) {
+    context.save()
+    context.rotate((i * Math.PI) / 6)
+    context.beginPath()
+    context.ellipse(0, -25, 4.2, 10, 0, 0, Math.PI * 2)
+    context.fillStyle = 'rgba(255, 248, 236, 0.32)'
+    context.fill()
+    context.strokeStyle = 'rgba(98, 60, 32, 0.5)'
+    context.lineWidth = 0.8
+    context.stroke()
+    context.restore()
+  }
+
+  // inner 8 petals
+  for (let i = 0; i < 8; i += 1) {
+    context.save()
+    context.rotate((i * Math.PI) / 4 + Math.PI / 8)
+    context.beginPath()
+    context.ellipse(0, -13, 3.4, 8, 0, 0, Math.PI * 2)
+    context.fillStyle = 'rgba(124, 82, 42, 0.2)'
+    context.fill()
+    context.strokeStyle = 'rgba(98, 60, 32, 0.55)'
+    context.lineWidth = 0.8
+    context.stroke()
+    context.restore()
+  }
+
+  // centre jewel
+  context.beginPath()
+  context.arc(0, 0, 4.5, 0, Math.PI * 2)
+  context.fillStyle = 'rgba(98, 60, 32, 0.7)'
+  context.fill()
+  context.beginPath()
+  context.arc(0, 0, 8, 0, Math.PI * 2)
+  context.strokeStyle = 'rgba(98, 60, 32, 0.55)'
+  context.lineWidth = 0.8
+  context.stroke()
+
+  context.restore()
+}
+
+// Engraved champagne-gold foil with jaali lattice, lotus mandala and prompt
+function paintScratchCover(context, width, height) {
+  context.globalCompositeOperation = 'source-over'
+
+  // Base satin gold
+  const foil = context.createLinearGradient(0, 0, width, height)
+  foil.addColorStop(0, '#f0dec8')
+  foil.addColorStop(0.35, '#dcbd98')
+  foil.addColorStop(0.66, '#eed8bd')
+  foil.addColorStop(1, '#cfa97f')
+  context.fillStyle = foil
+  context.fillRect(0, 0, width, height)
+
+  // Diagonal satin sheen
+  const sheen = context.createLinearGradient(0, height * 0.1, width, height * 0.9)
+  sheen.addColorStop(0, 'rgba(255, 250, 242, 0)')
+  sheen.addColorStop(0.45, 'rgba(255, 250, 242, 0.3)')
+  sheen.addColorStop(0.55, 'rgba(255, 250, 242, 0.08)')
+  sheen.addColorStop(1, 'rgba(255, 250, 242, 0)')
+  context.fillStyle = sheen
+  context.fillRect(0, 0, width, height)
+
+  // Jaali lattice clipped inside the arch
+  context.save()
+  drawArchPath(context, 16, 16, width - 32, height - 32, 3)
+  context.clip()
+
+  const step = 15
+  context.strokeStyle = 'rgba(98, 60, 32, 0.15)'
+  context.lineWidth = 0.7
+  context.beginPath()
+  for (let i = -height; i < width + height; i += step) {
+    context.moveTo(i, 0)
+    context.lineTo(i + height, height)
+    context.moveTo(i, 0)
+    context.lineTo(i - height, height)
+  }
+  context.stroke()
+
+  context.fillStyle = 'rgba(255, 250, 242, 0.5)'
+  for (let y = 0; y < height; y += step * 2) {
+    for (let x = ((y / (step * 2)) % 2) * step; x < width; x += step * 2) {
+      drawDiamond(context, x, y, 1.6)
+      context.fill()
+    }
+  }
+  context.restore()
+
+  // Fine grain
+  for (let index = 0; index < 220; index += 1) {
+    context.fillStyle =
+      index % 2 === 0 ? 'rgba(255, 251, 244, 0.26)' : 'rgba(124, 82, 42, 0.1)'
+    context.fillRect(Math.random() * width, Math.random() * height, 1.2, 1.2)
+  }
+
+  // Triple engraved arch borders
+  context.save()
+  context.strokeStyle = 'rgba(98, 60, 32, 0.5)'
+  context.lineWidth = 1.1
+  drawArchPath(context, 8, 8, width - 16, height - 16, 4)
+  context.stroke()
+
+  context.strokeStyle = 'rgba(255, 250, 242, 0.7)'
+  context.lineWidth = 0.9
+  drawArchPath(context, 12, 12, width - 24, height - 24, 3)
+  context.stroke()
+
+  context.setLineDash([2, 3])
+  context.strokeStyle = 'rgba(98, 60, 32, 0.4)'
+  context.lineWidth = 0.8
+  drawArchPath(context, 17, 17, width - 34, height - 34, 3)
+  context.stroke()
+  context.restore()
+
+  // Crest diamonds
+  const cx = width / 2
+  context.fillStyle = 'rgba(98, 60, 32, 0.6)'
+  for (const dy of [30, height - 26]) {
+    drawDiamond(context, cx, dy, 4)
+    context.fill()
+  }
+
+  // Lotus mandala
+  drawLotusMandala(context, cx, height * 0.37)
+
+  // Soft plaque behind the prompt for legibility
+  const plaqueW = Math.min(width - 56, 150)
+  const plaqueY = height * 0.64
+  context.save()
+  context.fillStyle = 'rgba(253, 246, 234, 0.55)'
+  context.strokeStyle = 'rgba(98, 60, 32, 0.35)'
+  context.lineWidth = 0.8
+  context.beginPath()
+  context.roundRect?.(cx - plaqueW / 2, plaqueY - 24, plaqueW, 48, 14)
+  if (!context.roundRect) context.rect(cx - plaqueW / 2, plaqueY - 24, plaqueW, 48)
+  context.fill()
+  context.stroke()
+  context.restore()
+
+  // Prompt copy
+  context.textAlign = 'center'
+  context.textBaseline = 'middle'
+  context.fillStyle = '#4a2a16'
+  context.font = `600 9.5px ${SERIF}`
+  if ('letterSpacing' in context) context.letterSpacing = '2.4px'
+  context.fillText('SCRATCH TO REVEAL', cx + 1, plaqueY - 8)
+  if ('letterSpacing' in context) context.letterSpacing = '0px'
+
+  context.fillStyle = 'rgba(74, 42, 22, 0.9)'
+  context.font = `italic 13px ${SERIF}`
+  context.fillText('a royal surprise awaits', cx, plaqueY + 10)
+}
+
+/* ==========================================================================
+   Scratch window
+   ========================================================================== */
 
 function ScratchReveal({ src, alt = 'A wedding surprise' }) {
   const wrapperRef = useRef(null)
   const canvasRef = useRef(null)
   const drawingRef = useRef(false)
   const finishedRef = useRef(false)
+  const scratchedRef = useRef(false)
   const lastPointRef = useRef(null)
   const lastCheckRef = useRef(0)
+  const sizeRef = useRef({ width: 0, height: 0 })
 
   const [isRevealed, setIsRevealed] = useState(false)
 
-  // Draw the scratch cover
+  // Paint the foil, and keep it sharp on resize
   useEffect(() => {
     const wrapper = wrapperRef.current
     const canvas = canvasRef.current
-
     if (!wrapper || !canvas) return undefined
 
-    const drawCover = () => {
+    const drawCover = (force = false) => {
       if (finishedRef.current) return
 
       const width = wrapper.clientWidth
       const height = wrapper.clientHeight
-
       if (!width || !height) return
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const unchanged =
+        sizeRef.current.width === width && sizeRef.current.height === height
+      if (unchanged && !force) return
+      if (scratchedRef.current && !force) return // don't wipe progress mid-scratch
 
+      sizeRef.current = { width, height }
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
 
-      const context = canvas.getContext('2d', {
-        willReadFrequently: true,
-      })
-
+      const context = canvas.getContext('2d', { willReadFrequently: true })
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
-
       paintScratchCover(context, width, height)
     }
 
-    drawCover()
+    drawCover(true)
 
-    const observer = new ResizeObserver(drawCover)
+    const observer = new ResizeObserver(() => drawCover())
     observer.observe(wrapper)
 
-    return () => observer.disconnect()
+    // Repaint once Playfair Display is ready so the engraved text uses it
+    let cancelled = false
+    document.fonts?.ready?.then(() => {
+      if (!cancelled && !scratchedRef.current) drawCover(true)
+    })
+
+    return () => {
+      cancelled = true
+      observer.disconnect()
+    }
   }, [])
 
-  // Get pointer position
   const getPoint = (event) => {
-    const canvas = canvasRef.current
-    const bounds = canvas.getBoundingClientRect()
-
-    return {
-      x: event.clientX - bounds.left,
-      y: event.clientY - bounds.top,
-    }
+    const bounds = canvasRef.current.getBoundingClientRect()
+    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
   }
 
-  // Erase the cover while scratching
   const eraseLine = (from, to) => {
-    const context = canvasRef.current.getContext('2d', {
-      willReadFrequently: true,
-    })
+    const context = canvasRef.current.getContext('2d', { willReadFrequently: true })
 
     context.globalCompositeOperation = 'destination-out'
     context.lineWidth = BRUSH_SIZE
     context.lineCap = 'round'
     context.lineJoin = 'round'
+    context.setLineDash([])
 
     context.beginPath()
     context.moveTo(from.x, from.y)
@@ -123,42 +340,27 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
     context.stroke()
   }
 
-  // Calculate how much of the cover has been scratched
   const getClearedRatio = () => {
     const canvas = canvasRef.current
-
-    const context = canvas.getContext('2d', {
-      willReadFrequently: true,
-    })
-
-    const { data } = context.getImageData(
-      0,
-      0,
-      canvas.width,
-      canvas.height,
-    )
+    const context = canvas.getContext('2d', { willReadFrequently: true })
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
 
     let samples = 0
     let transparent = 0
 
     for (let index = 3; index < data.length; index += 4 * 16) {
       samples += 1
-
-      if (data[index] < 128) {
-        transparent += 1
-      }
+      if (data[index] < 128) transparent += 1
     }
 
     return samples ? transparent / samples : 0
   }
 
-  // Reveal the hidden image
   const revealImage = () => {
     if (finishedRef.current) return
 
     finishedRef.current = true
     drawingRef.current = false
-
     setIsRevealed(true)
 
     gsap.to(canvasRef.current, {
@@ -166,132 +368,197 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
       duration: 1.25,
       ease: 'sine.inOut',
       onComplete: () => {
-        if (canvasRef.current) {
-          canvasRef.current.style.display = 'none'
-        }
+        if (canvasRef.current) canvasRef.current.style.display = 'none'
       },
     })
   }
 
-  // Touch or mouse starts scratching
   const handlePointerDown = (event) => {
     if (finishedRef.current) return
-
     event.preventDefault()
 
     drawingRef.current = true
-
+    scratchedRef.current = true
     event.currentTarget.setPointerCapture?.(event.pointerId)
 
     const point = getPoint(event)
-
     lastPointRef.current = point
-
-    eraseLine(point, {
-      x: point.x + 0.01,
-      y: point.y,
-    })
+    eraseLine(point, { x: point.x + 0.01, y: point.y })
   }
 
-  // Continue scratching
   const handlePointerMove = (event) => {
     if (!drawingRef.current || finishedRef.current) return
-
     event.preventDefault()
 
     const point = getPoint(event)
-
     eraseLine(lastPointRef.current, point)
-
     lastPointRef.current = point
 
     const now = performance.now()
-
     if (now - lastCheckRef.current > 160) {
       lastCheckRef.current = now
-
-      if (getClearedRatio() >= REVEAL_THRESHOLD) {
-        revealImage()
-      }
+      if (getClearedRatio() >= REVEAL_THRESHOLD) revealImage()
     }
   }
 
-  // Stop scratching
   const handlePointerUp = () => {
     if (!drawingRef.current) return
-
     drawingRef.current = false
 
-    if (
-      !finishedRef.current &&
-      getClearedRatio() >= REVEAL_THRESHOLD
-    ) {
+    if (!finishedRef.current && getClearedRatio() >= REVEAL_THRESHOLD) {
+      revealImage()
+    }
+  }
+
+  // Keyboard users can reveal with Enter / Space
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
       revealImage()
     }
   }
 
   return (
     <div
-      ref={wrapperRef}
-      className={`scratch-reveal ${
-        isRevealed ? 'scratch-reveal--revealed' : ''
+      className={`scratch-reveal-stage ${
+        isRevealed ? 'scratch-reveal-stage--revealed' : ''
       }`}
+      data-scratch-line="stage"
     >
-      <img
-        key={isRevealed ? 'revealed' : 'covered'}
-        className="scratch-reveal__image"
-        src={src}
-        alt={alt}
-        draggable="false"
-        onError={(event) => {
-          event.currentTarget.dataset.failed = 'true'
-        }}
-      />
+      {/* Layered gold frame around the arch window */}
+      <span className="scratch-reveal-stage__frame" aria-hidden="true" />
+      <span className="scratch-reveal-stage__frame-inner" aria-hidden="true" />
+      <span className="scratch-reveal-stage__gem scratch-reveal-stage__gem--left" aria-hidden="true" />
+      <span className="scratch-reveal-stage__gem scratch-reveal-stage__gem--right" aria-hidden="true" />
 
-      <canvas
-        ref={canvasRef}
-        className="scratch-reveal__foil"
-        aria-label="Scratch the sage cover to reveal the image"
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-      />
+      <div
+        ref={wrapperRef}
+        className={`scratch-reveal ${isRevealed ? 'scratch-reveal--revealed' : ''}`}
+      >
+        <img
+          className="scratch-reveal__image"
+          src={src}
+          alt={alt}
+          draggable="false"
+          onError={(event) => {
+            event.currentTarget.dataset.failed = 'true'
+          }}
+        />
+
+        <canvas
+          ref={canvasRef}
+          className="scratch-reveal__foil"
+          role="img"
+          tabIndex={0}
+          aria-label="Scratch the champagne gold foil to reveal the image. Press Enter to reveal."
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onKeyDown={handleKeyDown}
+        />
+      </div>
     </div>
   )
 }
 
+/* ==========================================================================
+   Section
+   ========================================================================== */
+
 function ScratchSection({ imageSrc, imageAlt }) {
+  const sectionRef = useRef(null)
+
+  // Slow, line-by-line reveal when the section enters view (matches WeddingStage)
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+
+    const lines = section.querySelectorAll('[data-scratch-line]')
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const ctx = gsap.context(() => {})
+
+    if (reduceMotion) {
+      gsap.set(lines, { autoAlpha: 1, y: 0 })
+      return () => ctx.revert()
+    }
+
+    gsap.set(lines, { autoAlpha: 0, y: 14 })
+
+    let played = false
+    const playReveal = () => {
+      if (played) return
+      played = true
+
+      ctx.add(() => {
+        const tl = gsap.timeline({ delay: 0.2 })
+        lines.forEach((line, index) => {
+          const isStage = line.dataset.scratchLine === 'stage'
+          tl.to(
+            line,
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: isStage ? 1.6 : 1.3,
+              ease: 'power2.out',
+            },
+            index === 0 ? 0 : '>-0.75',
+          )
+        })
+      })
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      playReveal()
+      return () => ctx.revert()
+    }
+
+    const scrollContainer = section.closest('.invitation-page--opened') || null
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          playReveal()
+          observer.disconnect()
+        }
+      },
+      { root: scrollContainer, threshold: 0.3 },
+    )
+    observer.observe(section)
+
+    return () => {
+      observer.disconnect()
+      ctx.revert()
+    }
+  }, [])
+
   return (
     <section
+      ref={sectionRef}
       className="card-page scratch-section"
       aria-label="Scratch to reveal"
     >
-      <CornerFlorals />
-
-      <div className="scratch-section__frame">
-        <GinkgoSprig />
+      <div className="scratch-section__palace">
+        <JharokhaCrown />
 
         <div className="scratch-section__heading">
-          <p className="scratch-section__eyebrow">
+          <p className="scratch-section__eyebrow" data-scratch-line="eyebrow">
+            <i aria-hidden="true" />
             A LITTLE SURPRISE
+            <i aria-hidden="true" />
           </p>
 
-          <h2 className="scratch-section__title">
+          <h2 className="scratch-section__title" data-scratch-line="title">
             A moment to treasure
           </h2>
 
-          <p className="scratch-section__description">
-            Gently scratch the soft sage surface and reveal a special memory.
+          <p className="scratch-section__description" data-scratch-line="description">
+            Gently brush away the champagne gold foil to unveil a cherished memory.
           </p>
         </div>
 
-        <ScratchReveal
-          src={imageSrc}
-          alt={imageAlt}
-        />
+        <ScratchReveal src={imageSrc} alt={imageAlt} />
 
-        <FloralDivider />
+        <RoyalFiligreeDivider />
 
         <p className="scratch-section__footer">
           MADE WITH LOVE <span aria-hidden="true">✦</span>

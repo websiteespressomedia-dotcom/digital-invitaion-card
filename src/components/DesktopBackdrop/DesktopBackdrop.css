@@ -1,0 +1,80 @@
+/* ==========================================================================
+   DesktopBackdrop: Royal Indian luxury stationery backdrop for desktop.
+   Strictly isolated to the outer stage; hidden completely on mobile (<=600px).
+   ========================================================================== */
+
+.desktop-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: #a98249;
+}
+
+/* Double antique-gold stationery border around the viewport */
+.royal-frame {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(176, 136, 78, 0.36);
+  box-shadow: inset 0 0 60px rgba(176, 136, 78, 0.06);
+}
+
+.royal-frame::after {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(176, 136, 78, 0.18);
+  content: '';
+}
+
+/* Mughal cusped palace arch halo behind the central phone */
+.royal-palace-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(720px, 86vw);
+  height: min(880px, 94svh);
+  color: #b28a4f;
+  transform: translate(-50%, -48%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.65) 72%, transparent 98%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.65) 72%, transparent 98%);
+}
+
+/* Far-corner floral & paisley vines */
+.royal-corner {
+  position: absolute;
+  width: clamp(130px, 16vw, 210px);
+  height: clamp(130px, 16vw, 210px);
+  color: #a57d43;
+  opacity: 0.72;
+}
+
+.royal-corner--tl { top: 16px; left: 16px; }
+.royal-corner--tr { top: 16px; right: 16px; transform: scaleX(-1); }
+.royal-corner--bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+.royal-corner--br { right: 16px; bottom: 16px; transform: scale(-1, -1); }
+
+/* Symmetrical side medallions for wider desktop viewports */
+.royal-medallion {
+  position: absolute;
+  top: 50%;
+  width: clamp(110px, 12vw, 175px);
+  color: #ab8348;
+  opacity: 0.34;
+  transform: translateY(-50%);
+}
+
+.royal-medallion--left { left: clamp(24px, 5vw, 76px); }
+.royal-medallion--right { right: clamp(24px, 5vw, 76px); }
+
+@media (max-width: 960px) {
+  .royal-medallion {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .desktop-backdrop {
+    display: none;
+  }
+}

@@ -1,77 +1,216 @@
-/* Ivory pearl page; the scratch panel is the arch. Frame/florals come from Ornaments.css */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+/* ==========================================================================
+   ScratchSection: royal silk-cream & dusty blush-champagne jharokha palace,
+   harmonised with WeddingStage (same browns, golds and Playfair Display).
+   ========================================================================== */
+
 .scratch-section.card-page {
-  color: #657b91;
+  --ink: #422514;
+  --ink-soft: #5e3b24;
+  --bronze: #7c5630;
+  --gold: #b0884e;
+  --gold-light: #e9d3a4;
+  --gold-deep: #94693a;
+  --gold-grad: linear-gradient(135deg, #ecd9ab 0%, #b58a4c 34%, #f1dfb3 52%, #9c7239 78%, #d9bb82 100%);
+  --line: rgba(176, 136, 78, 0.56);
+  --line-soft: rgba(176, 136, 78, 0.26);
+  --flora: #a87f4a;
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 40px 22px 26px;
+  color: var(--ink-soft);
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 10%, rgba(255,255,255,.98), transparent 55%),
-    radial-gradient(ellipse at 0% 100%, rgba(205,216,202,.34), transparent 48%),
-    radial-gradient(ellipse at 100% 0%, rgba(222,230,233,.34), transparent 45%),
-    linear-gradient(150deg, #faf7f0 0%, #f0ece3 55%, #e7e9e1 100%);
+    radial-gradient(ellipse at 50% 8%, rgba(255, 251, 245, 0.98), transparent 56%),
+    radial-gradient(ellipse at 0% 100%, rgba(230, 188, 168, 0.4), transparent 50%),
+    radial-gradient(ellipse at 100% 4%, rgba(226, 194, 152, 0.3), transparent 48%),
+    linear-gradient(154deg, #fbf4ec 0%, #f4e4d7 54%, #edd5c5 100%);
 }
 
-.scratch-section__frame {
+/* Faint damask lattice on the silk wall */
+.scratch-section.card-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(176, 136, 78, 0.07) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(176, 136, 78, 0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, transparent 38%, #000 100%);
+  mask-image: radial-gradient(ellipse at 50% 50%, transparent 38%, #000 100%);
+  pointer-events: none;
+}
+
+/* Remove outer rectangular border from Ornaments.css for ScratchSection only */
+.scratch-section.card-page::after {
+  content: none;
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Content container (outer arch borders and side pillars removed)
+   -------------------------------------------------------------------------- */
+
+.scratch-section__palace {
   position: relative;
   z-index: 1;
   display: flex;
-  width: min(100%, 280px);
+  width: min(100%, 318px);
   flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: space-evenly;
-  padding: 30px 0 34px;
+  justify-content: space-between;
+  padding: 22px 18px 20px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
   text-align: center;
 }
 
-.scratch-section__heading { display: grid; justify-items: center; gap: 6px; }
+/* --------------------------------------------------------------------------
+   Crown + heading
+   -------------------------------------------------------------------------- */
+
+.scratch-section__crown {
+  width: min(86%, 208px);
+  color: #a67c4e;
+  flex: 0 0 auto;
+}
+
+.scratch-section__heading {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0 6px;
+}
 
 .scratch-section__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  color: #a58a70;
-  font-family: Arial, sans-serif;
-  font-size: 8px;
+  color: var(--bronze);
+  font-family: var(--serif);
+  font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0.26em;
+  text-transform: uppercase;
+  will-change: transform, opacity;
+}
+
+.scratch-section__eyebrow i {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 86, 48, 0.7), transparent);
 }
 
 .scratch-section__title {
   margin: 0;
-  color: #61788f;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(30px, 8.4vw, 40px);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(27px, 7.2vw, 33px);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.12;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(255, 250, 242, 0.8);
+  will-change: transform, opacity;
 }
 
 .scratch-section__description {
-  max-width: 250px;
+  max-width: 232px;
   margin: 2px 0 0;
-  color: #8794a0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 13px;
-  line-height: 1.6;
+  color: #7b573b;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.55;
+  will-change: transform, opacity;
 }
 
-.scratch-section__footer {
-  margin: 0;
-  color: #9b8c78;
-  font-family: Arial, sans-serif;
-  font-size: 7px;
-  letter-spacing: 0.22em;
+/* --------------------------------------------------------------------------
+   Scratch window: gold-framed jharokha mirror with hanging toran
+   -------------------------------------------------------------------------- */
+
+.scratch-reveal-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(84%, 236px);
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+  will-change: transform, opacity;
 }
-.scratch-section__footer span { padding-left: 5px; color: #b08a5b; }
+
+/* Outer gold band */
+.scratch-reveal-stage__frame {
+  position: absolute;
+  top: 0;
+  right: -12px;
+  bottom: -12px;
+  left: -12px;
+  border-radius: 50% 50% 14px 14px / 40% 40% 14px 14px;
+  background: var(--gold-grad);
+  box-shadow:
+    0 14px 30px rgba(88, 55, 32, 0.18),
+    0 0 0 1px rgba(148, 105, 58, 0.45);
+  pointer-events: none;
+}
+
+/* Cream inlay inside the gold band */
+.scratch-reveal-stage__frame-inner {
+  position: absolute;
+  top: 3px;
+  right: -9px;
+  bottom: -9px;
+  left: -9px;
+  border-radius: 50% 50% 11px 11px / 40% 40% 11px 11px;
+  background:
+    radial-gradient(ellipse at 50% 20%, #fffaf2 0%, #f6e7d6 100%);
+  box-shadow: inset 0 0 0 1px rgba(148, 105, 58, 0.4);
+  pointer-events: none;
+}
+
+/* Jewels on the frame shoulders */
+.scratch-reveal-stage__gem {
+  position: absolute;
+  top: 52%;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  background: var(--gold-grad);
+  box-shadow: 0 0 0 1px rgba(98, 60, 32, 0.5), 0 2px 5px rgba(88, 55, 32, 0.25);
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.scratch-reveal-stage__gem--left { left: -12px; }
+.scratch-reveal-stage__gem--right { left: calc(100% + 12px); }
 
 .scratch-reveal {
   position: relative;
+  z-index: 1;
   display: block;
-  width: min(78%, 280px);
-  aspect-ratio: 4 / 5;
+  width: 100%;
+  aspect-ratio: 4 / 4.85;
   overflow: hidden;
-  border: 6px solid rgba(255, 252, 244, 0.94);
-  border-radius: 48% 48% 7px 7px;
-  background: #c5cec4;
+  border: 4px solid rgba(255, 250, 243, 0.96);
+  outline: 1px solid rgba(148, 105, 58, 0.7);
+  outline-offset: 2px;
+  border-radius: 48% 48% 8px 8px;
+  background: #dfc7ae;
   box-shadow:
-    0 18px 38px rgba(77, 57, 42, 0.2),
-    0 4px 12px rgba(77, 57, 42, 0.1);
+    0 6px 16px rgba(88, 55, 32, 0.18),
+    inset 0 0 0 1px rgba(176, 136, 78, 0.5);
   touch-action: none;
 }
 
@@ -98,18 +237,72 @@
   touch-action: none;
 }
 
-.scratch-reveal--revealed {
-  box-shadow:
-    0 0 0 1px rgba(118, 139, 121, 0.42),
-    0 18px 42px rgba(87, 108, 91, 0.2);
+.scratch-reveal__foil:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: -6px;
 }
 
-@media (max-height: 650px) {
-  .scratch-reveal {
-    width: min(65%, 210px);
+/* One warm gold glow when the memory is revealed */
+.scratch-reveal--revealed {
+  animation: scratch-glow 2.2s ease-out 1;
+}
+
+@keyframes scratch-glow {
+  0% { box-shadow: 0 0 0 0 rgba(233, 211, 164, 0.9), 0 6px 16px rgba(88, 55, 32, 0.18); }
+  45% { box-shadow: 0 0 34px 10px rgba(233, 211, 164, 0.8), 0 6px 16px rgba(88, 55, 32, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(233, 211, 164, 0), 0 6px 16px rgba(88, 55, 32, 0.18); }
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.scratch-section__footer {
+  margin: 0;
+  color: #8b6743;
+  font-family: var(--font-body, Arial, sans-serif);
+  font-size: 7px;
+  letter-spacing: 0.24em;
+}
+
+.scratch-section__footer span {
+  padding-left: 5px;
+  color: #b0874f;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .scratch-section.card-page {
+    padding: 28px 20px 24px;
+  }
+}
+
+@media (max-height: 700px) {
+  .scratch-section.card-page {
+    padding: 36px 20px 22px;
   }
 
-  .scratch-section__description {
-    margin-bottom: 14px;
+  .scratch-section__palace {
+    padding: 16px 16px 16px;
+  }
+
+  .scratch-reveal-stage {
+    width: min(72%, 198px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scratch-section__eyebrow,
+  .scratch-section__title,
+  .scratch-section__description,
+  .scratch-reveal-stage {
+    will-change: auto;
+  }
+
+  .scratch-reveal--revealed {
+    animation: none;
   }
 }
