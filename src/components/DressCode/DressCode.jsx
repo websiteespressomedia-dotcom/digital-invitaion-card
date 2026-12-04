@@ -1,77 +1,197 @@
-import { useEffect, useRef } from 'react'
-import { CoupleOnStairs } from './DressIllustrations.jsx'
-import { Staircase } from './DressStairs.jsx'
+import { useLayoutEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+import DressCouple from './DressCouple.jsx'
+import { RoyalFiligreeDivider } from '../Ornaments/RoyalOrnaments.jsx'
 import { dressCodes as defaultCodes } from '../../data/dressCodeConfig.js'
 import './DressCode.css'
 
-function getOutfitSummary(items = []) {
-  const outfit = items.find(
-    ([label]) => label.toLowerCase() === 'outfit',
-  )
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
-  return outfit?.[1] || items[0]?.[1] || ''
+const COUPLE_IMAGES = {
+  mehndi: '/images/gallery/mehndi.png',
+  haldi: '/images/gallery/haldi.png',
+  wedding: '/images/gallery/wedding.png',
 }
 
-function CoupleArtwork({ code, reverse }) {
-  if (code.image) {
-    return (
-      <img
-        className="dresscode__couple-img"
-        src={code.image}
-        alt={`${code.label} outfits for both guests`}
-        draggable="false"
+/** Kalash finial + cusped Mughal arch crown (shared with the other sections). */
+function JharokhaCrown() {
+  return (
+    <svg
+      className="dresscode__crown"
+      viewBox="0 0 220 58"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="110" cy="3" r="1.6" fill="currentColor" />
+      <path
+        d="M110 5C114 9 115 12 110 16C105 12 106 9 110 5Z"
+        fill="currentColor"
+        fillOpacity="0.35"
+        stroke="currentColor"
+        strokeWidth="0.9"
       />
-    )
-  }
+      <path
+        d="M104 18H116C117 22 114.500 25 110 25C105.500 25 103 22 104 18Z"
+        fill="currentColor"
+        fillOpacity="0.18"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      />
+      <circle cx="110" cy="21" r="1.4" fill="currentColor" />
+      <path
+        d="M14 55C30 42 48 38 64 43C74 33 92 28 110 28C128 28 146 33 156 43C172 38 190 42 206 55"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeOpacity="0.78"
+        strokeLinecap="round"
+      />
+      <path
+        d="M32 55C48 46 62 45 74 47C88 40 100 38 110 38C120 38 132 40 146 47C158 45 172 46 188 55"
+        stroke="currentColor"
+        strokeWidth="0.7"
+        strokeDasharray="2.5 3"
+        strokeOpacity="0.55"
+        strokeLinecap="round"
+      />
+      <circle cx="64" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
+      <circle cx="156" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
+      <path
+        d="M110 41L113 46L110 51L107 46Z"
+        fill="currentColor"
+        fillOpacity="0.3"
+        stroke="currentColor"
+        strokeWidth="0.7"
+      />
+    </svg>
+  )
+}
+
+function OutfitColumn({ heading, items = [] }) {
+  if (!items.length) return null
 
   return (
-    <CoupleOnStairs
-      look={code.look}
-      reverse={reverse}
-      className="dresscode__couple-art"
-    />
+    <div className="dress-look__column">
+      <span className="dress-look__who">{heading}</span>
+
+      {items.map(([label, value]) => (
+        <p className="dress-look__item" key={label}>
+          <span className="dress-look__label">{label.toUpperCase()}</span>
+          <span className="dress-look__value">{value}</span>
+        </p>
+      ))}
+    </div>
   )
 }
 
-function DressCode({ codes = defaultCodes }) {
+function DressLook({ code, index }) {
+  return (
+    <article
+      className="dress-look"
+      data-dress-group
+      aria-label={`${code.label} dress code`}
+    >
+      {/* Quiet numeral between two thin gold lines */}
+      <div data-dress-line className="dress-look__numeral" aria-hidden="true">
+        <i />
+        <b>{ROMAN[index] || String(index + 1)}</b>
+        <i />
+      </div>
+
+      {code.title && (
+        <p data-dress-line className="dress-look__theme">
+          {code.title.toUpperCase()}
+        </p>
+      )}
+
+      <h3 data-dress-line className="dress-look__name">
+        {code.label}
+      </h3>
+
+      {code.note && (
+        <p data-dress-line className="dress-look__note">
+          {code.note}
+        </p>
+      )}
+
+      {/* The couple wears this function's outfit: him on the left, her on the right. */}
+      <div data-dress-line className="dress-look__couple">
+        {code.imageSrc || COUPLE_IMAGES[code.look || code.id] ? (
+          <img
+            className="dress-look__couple-img"
+            src={code.imageSrc || COUPLE_IMAGES[code.look || code.id]}
+            alt={`Couple dressed for ${code.label}`}
+            draggable="false"
+          />
+        ) : (
+          <DressCouple look={code.look || code.id} />
+        )}
+      </div>
+
+      <div data-dress-line className="dress-look__columns">
+        <OutfitColumn heading="FOR HIM" items={code.men} />
+        <OutfitColumn heading="FOR HER" items={code.women} />
+      </div>
+    </article>
+  )
+}
+
+function DressCode({
+  codes = defaultCodes,
+  heading = 'The Dress Code',
+  subtitle = 'A thoughtful look for every celebration.',
+}) {
   const sectionRef = useRef(null)
 
-  useEffect(() => {
+  // Header and each celebration reveal line by line as they scroll into view.
+  useLayoutEffect(() => {
     const section = sectionRef.current
     if (!section) return undefined
 
-    const scenes = Array.from(
-      section.querySelectorAll('.dresscode__scene'),
-    )
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion || !('IntersectionObserver' in window)) return undefined
 
-    if (!('IntersectionObserver' in window)) {
-      scenes.forEach((scene) => scene.classList.add('is-visible'))
-      return undefined
-    }
-
-    const scrollRoot =
+    const root =
       section.closest('.invitation-page--opened') ||
       section.closest('.invitation-page') ||
       null
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      {
-        root: scrollRoot,
-        threshold: 0.12,
-      },
-    )
+    const groups = section.querySelectorAll('[data-dress-group]')
+    const observers = []
+    const contexts = []
 
-    scenes.forEach((scene) => observer.observe(scene))
+    groups.forEach((group) => {
+      const lines = group.querySelectorAll('[data-dress-line]')
+      gsap.set(lines, { autoAlpha: 0, y: 14 })
 
-    return () => observer.disconnect()
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return
+          observer.disconnect()
+
+          const ctx = gsap.context(() => {
+            const tl = gsap.timeline({ delay: 0.1 })
+            lines.forEach((line, i) => {
+              tl.to(
+                line,
+                { autoAlpha: 1, y: 0, duration: 1, ease: 'power2.out' },
+                i === 0 ? 0 : '>-0.75',
+              )
+            })
+          })
+          contexts.push(ctx)
+        },
+        { root, threshold: 0.2 },
+      )
+
+      observer.observe(group)
+      observers.push(observer)
+    })
+
+    return () => {
+      observers.forEach((observer) => observer.disconnect())
+      contexts.forEach((ctx) => ctx.revert())
+      gsap.set(section.querySelectorAll('[data-dress-line]'), { clearProps: 'all' })
+    }
   }, [codes])
 
   if (!codes?.length) return null
@@ -80,95 +200,47 @@ function DressCode({ codes = defaultCodes }) {
     <section
       ref={sectionRef}
       className="card-page dresscode"
-      aria-label="Wedding dress code"
+      aria-labelledby="dresscode-title"
     >
-      <header className="dresscode__header">
-        <span className="dresscode__eyebrow">
-          A GUIDE FOR THE CELEBRATIONS
-        </span>
+      <div className="dresscode__content">
+        <header data-dress-group className="dresscode__header">
+          <div data-dress-line className="dresscode__crest">
+            <JharokhaCrown />
+          </div>
 
-        <h2 className="dresscode__main-title">
-          The Dress Code
-        </h2>
+          <p data-dress-line className="dresscode__eyebrow">
+            <i aria-hidden="true" />
+            WHAT TO WEAR
+            <i aria-hidden="true" />
+          </p>
 
-        <p className="dresscode__intro">
-          A thoughtful look for every occasion
-        </p>
-      </header>
+          <h2 data-dress-line id="dresscode-title" className="dresscode__title">
+            {heading}
+          </h2>
 
-      <div className="dresscode__story">
-        {codes.map((code, index) => {
-          const isRight = index % 2 === 1
-          const herOutfit = getOutfitSummary(code.women)
-          const himOutfit = getOutfitSummary(code.men)
+          <p data-dress-line className="dresscode__intro">
+            {subtitle}
+          </p>
+        </header>
 
-          return (
-            <article
-              key={code.id || `${code.label}-${index}`}
-              className={`dresscode__scene ${
-                isRight
-                  ? 'dresscode__scene--right'
-                  : 'dresscode__scene--left'
-              }`}
-              aria-label={`${code.label} dress code`}
-            >
-              <div className="dresscode__wall-arch" aria-hidden="true" />
+        <div className="dresscode__looks">
+          {codes.map((code, index) => (
+            <div className="dresscode__entry" key={code.id || `${code.label}-${index}`}>
+              {index > 0 && <span className="dresscode__between" aria-hidden="true" />}
+              <DressLook code={code} index={index} />
+            </div>
+          ))}
+        </div>
 
-              <div className="dresscode__copy">
-                <span className="dresscode__event-index">
-                  CELEBRATION
-                  <i />
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-
-                <h3 className="dresscode__event-title">
-                  {code.label}
-                </h3>
-
-                {code.title && (
-                  <p className="dresscode__event-subtitle">
-                    {code.title}
-                  </p>
-                )}
-
-                <div className="dresscode__outfit-summary">
-                  {herOutfit && (
-                    <p>
-                      <strong>Her:</strong> {herOutfit}
-                    </p>
-                  )}
-
-                  {himOutfit && (
-                    <p>
-                      <strong>Him:</strong> {himOutfit}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="dresscode__people">
-                <span className="dresscode__people-glow" />
-                <CoupleArtwork code={code} reverse={isRight} />
-              </div>
-
-              {/* The staircase is deliberately behind the people. */}
-              <Staircase reverse={isRight} index={index} className="dresscode__staircase" />
-
-              <span className="dresscode__scene-caption">
-                {String(index + 1).padStart(2, '0')}
-                {' · '}
-                {code.label.toUpperCase()}
-              </span>
-            </article>
-          )
-        })}
+        <footer data-dress-group className="dresscode__footer">
+          <div data-dress-line className="dresscode__divider" aria-hidden="true">
+            <RoyalFiligreeDivider />
+          </div>
+          <p data-dress-line>
+            DRESS UP · CELEBRATE · MAKE MEMORIES <span aria-hidden="true">✦</span>
+          </p>
+        </footer>
       </div>
-
-      <footer className="dresscode__footer">
-        <span>✦</span>
-        DRESS UP · CELEBRATE · MAKE MEMORIES
-        <span>✦</span>
-      </footer>
     </section>
   )
 }

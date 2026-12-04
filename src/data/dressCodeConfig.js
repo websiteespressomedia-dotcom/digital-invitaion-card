@@ -4,8 +4,10 @@
   Add or remove functions by adding/removing objects.
   No changes to DressCode.jsx or DressCode.css are required.
 
-  look: mehndi | haldi | wedding
-  image: Optional custom PNG path.
+  look:    mehndi | haldi | wedding (decides the couple's outfit colours).
+  title:   Colour theme shown above the function name.
+  note:    One italic line under the name.
+  men / women: [label, value] rows shown under "For Him" / "For Her".
 */
 
 export const dressCodes = [
@@ -13,25 +15,22 @@ export const dressCodes = [
     id: 'mehndi',
     label: 'Mehndi',
     look: 'mehndi',
-    image: '',
+    imageSrc: '/images/gallery/mehndi.png',
     title: 'Green & Gold',
     note: 'Playful, earthy and full of colour.',
 
-    palette: ['#7f9c6c', '#e0b13e', '#f4ecd9'],
-    tint: 'rgba(127,156,108,0.32)',
-
     men: [
-      ['Outfit', 'Cream kurta with a sage Nehru jacket'],
-      ['Bottom', 'Cream churidar pyjama'],
-      ['Footwear', 'Tan leather mojaris'],
-      ['Extras', 'Mustard stole, wooden-bead mala'],
+      ['Outfit', 'Emerald green embroidered kurta'],
+      ['Bottom', 'Matching green trousers'],
+      ['Footwear', 'Cream and gold mojaris'],
+      ['Extras', 'Antique gold stole'],
     ],
 
     women: [
-      ['Outfit', 'Green lehenga, mustard blouse'],
-      ['Dupatta', 'Light yellow organza'],
-      ['Footwear', 'Gold juttis or kolhapuris'],
-      ['Jewellery', 'Floral set, oxidised jhumkas'],
+      ['Outfit', 'Sage green and gold embroidered lehenga'],
+      ['Dupatta', 'Burnt orange'],
+      ['Footwear', 'Gold juttis'],
+      ['Jewellery', 'Emerald gold jewellery set'],
     ],
   },
 
@@ -39,25 +38,22 @@ export const dressCodes = [
     id: 'haldi',
     label: 'Haldi',
     look: 'haldi',
-    image: '',
-    title: 'Sunshine Yellow',
+    imageSrc: '/images/gallery/haldi.png',
+    title: 'Sunshine Yellow & Pink',
     note: 'Wear yellow and white, and expect a little turmeric.',
 
-    palette: ['#f4cf58', '#fffaf0', '#f29b2d'],
-    tint: 'rgba(244,207,88,0.38)',
-
     men: [
-      ['Outfit', 'Yellow cotton kurta'],
-      ['Bottom', 'White pyjama'],
-      ['Footwear', 'Cream kolhapuris or sneakers'],
-      ['Extras', 'White stole, marigold garland'],
+      ['Outfit', 'Yellow embroidered kurta'],
+      ['Bottom', 'Cream churidar'],
+      ['Footwear', 'Cream and gold mojaris'],
+      ['Extras', 'Pink embroidered stole'],
     ],
 
     women: [
-      ['Outfit', 'Yellow lehenga, ivory blouse'],
-      ['Dupatta', 'Sheer white with gota border'],
-      ['Footwear', 'Flat sandals (it gets messy)'],
-      ['Jewellery', 'Fresh marigold jewellery'],
+      ['Outfit', 'Bright yellow embroidered lehenga'],
+      ['Dupatta', 'Yellow with pink border'],
+      ['Footwear', 'Gold juttis'],
+      ['Jewellery', 'Gold floral jewellery set'],
     ],
   },
 
@@ -65,25 +61,22 @@ export const dressCodes = [
     id: 'wedding',
     label: 'Wedding',
     look: 'wedding',
-    image: '',
-    title: 'Ivory, Gold & Blush',
+    imageSrc: '/images/gallery/wedding.png',
+    title: 'Peach & Gold',
     note: 'Formal and festive: dress for the main celebration.',
 
-    palette: ['#f5ecda', '#c9a24f', '#cf9490'],
-    tint: 'rgba(207,148,144,0.3)',
-
     men: [
-      ['Outfit', 'Ivory sherwani with gold zari'],
-      ['Bottom', 'Ivory churidar'],
-      ['Footwear', 'Gold embroidered mojaris'],
-      ['Extras', 'Safa turban, pearl mala'],
+      ['Outfit', 'Peach embroidered kurta with matching Nehru jacket'],
+      ['Bottom', 'Cream churidar'],
+      ['Footwear', 'Cream and gold mojaris'],
+      ['Extras', 'Peach stole'],
     ],
 
     women: [
-      ['Outfit', 'Blush lehenga, gold blouse'],
-      ['Dupatta', 'Ivory net with gold border'],
-      ['Footwear', 'Embellished heels or juttis'],
-      ['Jewellery', 'Kundan set, maang tikka'],
+      ['Outfit', 'Peach embroidered lehenga'],
+      ['Dupatta', 'Matching peach with gold detailing'],
+      ['Footwear', 'Gold juttis'],
+      ['Jewellery', 'Gold floral jewellery set'],
     ],
   },
 
@@ -93,12 +86,8 @@ export const dressCodes = [
   // {
   //   id: 'reception',
   //   label: 'Reception',
-  //   look: 'wedding',
-  //   image: '',
   //   title: 'Silver & Champagne',
   //   note: 'An elegant evening celebration.',
-  //   palette: ['#d8dce2', '#c9a979', '#f5eee4'],
-  //   tint: 'rgba(216,220,226,0.3)',
   //   men: [
   //     ['Outfit', 'Classic formal suit'],
   //     ['Bottom', 'Matching trousers'],

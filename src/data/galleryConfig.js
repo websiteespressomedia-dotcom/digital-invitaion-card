@@ -11,28 +11,28 @@ export const galleryConfig = {
   photos: [
     {
       id: "01",
-      src: "/images/gallery/couple-1.png",
+      src: "/images/gallery/couple-1.jpeg",
       alt: "Bride and groom together",
       label: "Together",
       caption: "A moment to treasure",
     },
     {
       id: "02",
-      src: "/images/gallery/couple-1.png",
+      src: "/images/gallery/couple-2.jpg",
       alt: "Bride and groom together",
       label: "Together",
       caption: "A moment to treasure",
     },
     {
       id: "03",
-      src: "/images/gallery/couple-1.png",
+      src: "/images/gallery/couple-3.jpg",
       alt: "Bride portrait",
       label: "The Bride",
       caption: "Her beautiful moment",
     },
     {
       id: "04",
-      src: "/images/gallery/couple-1.png",
+      src: "/images/gallery/couple-2.jpg",
       alt: "Groom portrait",
       label: "The Groom",
       caption: "His special day",
