@@ -6,6 +6,8 @@
   --line-soft: rgba(176, 136, 78, 0.24);
   --flora: #a87f4a;
 
+  position: relative;
+  z-index: 1;
   display: flex;
   width: 100%;
   height: auto;
@@ -13,21 +15,20 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  padding: 24px 20px 26px;
-  margin-top: -1px;
+  padding: 64px 20px 26px;
+  margin-top: -40px;
   color: #54331d;
   background-color: #f5ddca;
   background-image:
     radial-gradient(
-      36% 18px at 50% 0px,
-      rgba(84, 46, 16, 0.28) 0%,
-      rgba(122, 74, 34, 0.12) 52%,
+      36% 18px at 50% 38px,
+      rgba(84, 46, 16, 0.26) 0%,
+      rgba(122, 74, 34, 0.1) 52%,
       transparent 100%
     ),
     linear-gradient(
       180deg,
-      rgba(241, 215, 191, 0.72) 0%,
-      rgba(241, 215, 191, 0) 10%,
+      rgba(245, 221, 202, 0) 0%,
       rgba(245, 221, 202, 0) 70%,
       rgba(245, 221, 202, 0.72) 88%,
       #f5ddca 100%

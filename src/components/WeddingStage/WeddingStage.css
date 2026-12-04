@@ -8,6 +8,7 @@
 
 .wedding-stage {
   position: relative;
+  z-index: 2;
   display: flex;
   width: 100%;
   height: auto;
@@ -16,7 +17,7 @@
   align-items: center;
   justify-content: flex-start;
   padding-top: 26px;
-  background: #f5d8bf;
+  background: transparent;
   overflow: hidden;
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -38,6 +39,13 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  /* Feather only the lower side silk floor into CountDown while keeping the pedestal crisp */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 941 1672' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='1604' x2='0' y2='1672' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='0.7' stop-color='%23fff' stop-opacity='0.38'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-15%25' y='-15%25' width='130%25' height='130%25'%3E%3CfeGaussianBlur stdDeviation='12'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='0' y='0' width='941' height='1605' fill='%23fff'/%3E%3Crect x='0' y='1604' width='941' height='68' fill='url(%23f)'/%3E%3Cpath d='M188 1590H754V1642Q715 1672 634 1672H290Q222 1672 188 1650Z' fill='%23fff' filter='url(%23b)'/%3E%3Cpath d='M196 1590H748V1642Q710 1672 634 1672H290Q226 1672 196 1656Z' fill='%23fff'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 941 1672' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='1604' x2='0' y2='1672' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='0.7' stop-color='%23fff' stop-opacity='0.38'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-15%25' y='-15%25' width='130%25' height='130%25'%3E%3CfeGaussianBlur stdDeviation='12'/%3E%3C/filter%3E%3C/defs%3E%3Crect x='0' y='0' width='941' height='1605' fill='%23fff'/%3E%3Crect x='0' y='1604' width='941' height='68' fill='url(%23f)'/%3E%3Cpath d='M188 1590H754V1642Q715 1672 634 1672H290Q222 1672 188 1650Z' fill='%23fff' filter='url(%23b)'/%3E%3Cpath d='M196 1590H748V1642Q710 1672 634 1672H290Q226 1672 196 1656Z' fill='%23fff'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -55,45 +63,6 @@
 .wedding-stage__ext--top {
   bottom: calc(100% - 1px);
   height: 60px;
-}
-
-/* Smooth satin floor extension with a grounded shadow beneath the pedestal */
-.wedding-stage__satin-floor {
-  position: absolute;
-  top: calc(100% - 1px);
-  left: 0;
-  z-index: 0;
-  width: 100%;
-  height: 260px;
-  pointer-events: none;
-  user-select: none;
-  background:
-    radial-gradient(36% 18px at 50% 0px, rgba(84, 46, 16, 0.34) 0%, rgba(122, 74, 34, 0.16) 52%, transparent 100%),
-    radial-gradient(65% 44px at 18% 28px, rgba(255, 248, 240, 0.45) 0%, transparent 72%),
-    radial-gradient(58% 40px at 82% 24px, rgba(255, 248, 240, 0.42) 0%, transparent 70%),
-    radial-gradient(70% 56px at 54% 72px, rgba(255, 244, 234, 0.38) 0%, transparent 74%),
-    linear-gradient(
-      90deg,
-      #f7e2d2 0%,
-      #f1d7bf 12%,
-      #eed0b7 24%,
-      #ebd0b6 50%,
-      #f5d9bf 74%,
-      #f6ddc6 88%,
-      #f2d6bc 100%
-    );
-}
-
-.wedding-stage__satin-floor::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 246, 238, 0) 0%,
-    rgba(253, 236, 232, 0.45) 48%,
-    #fdece8 100%
-  );
 }
 
 /* Open wall space centered vertically inside the tall arch above the couple */
