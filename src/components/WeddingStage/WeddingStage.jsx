@@ -399,8 +399,6 @@ function WeddingStage({
           draggable="false"
         />
 
-        <div className="wedding-stage__satin-floor" aria-hidden="true" />
-
         <div className="wedding-stage__content">
           <p className="wedding-stage__eyebrow" aria-label="We're getting married">
             <span data-stage-line="eyebrow-1" className="wedding-stage__eyebrow-line">
