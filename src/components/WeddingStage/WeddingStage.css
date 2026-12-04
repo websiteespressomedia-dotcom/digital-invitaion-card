@@ -226,6 +226,33 @@
   letter-spacing: 0.02em;
 }
 
+/* Floral clipart centered unrotated (0deg) in the open arch space */
+.wedding-stage__floral {
+  position: absolute;
+  top: 51.2%;
+  left: 50%;
+  z-index: 2;
+  width: 27%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.wedding-stage__floral-anim {
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.wedding-stage__floral-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgba(96, 48, 28, 0.14));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 @media (max-width: 600px) {
   .wedding-stage {
     padding-top: env(safe-area-inset-top, 0px);
@@ -256,7 +283,8 @@
   .wedding-stage__name-line,
   .wedding-stage__amp-line,
   .wedding-stage__ornament,
-  .wedding-stage__date {
+  .wedding-stage__date,
+  .wedding-stage__floral-anim {
     will-change: auto;
   }
 }

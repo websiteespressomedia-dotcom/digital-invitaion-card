@@ -21,7 +21,7 @@
   overflow: hidden;
   padding: clamp(28px, 5vh, 44px) 24px clamp(34px, 5vh, 44px);
   color: #5e3b24;
-  background: #fcdfd9;
+  background: #f5ddca;
   scroll-snap-align: start;
 }
 

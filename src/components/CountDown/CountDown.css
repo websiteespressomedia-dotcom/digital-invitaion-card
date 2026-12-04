@@ -15,16 +15,17 @@
   justify-content: center;
   padding: 24px 20px 26px;
   color: #54331d;
-  background-color: #fdece8;
+  background-color: #f5ddca;
   background-image:
     linear-gradient(
       180deg,
       rgba(244, 198, 182, 0.24) 0%,
       rgba(249, 210, 202, 0) 14%,
-      rgba(253, 236, 232, 0) 86%,
-      rgba(253, 236, 232, 0.35) 100%
+      rgba(245, 221, 202, 0) 70%,
+      rgba(245, 221, 202, 0.72) 88%,
+      #f5ddca 100%
     ),
-    url('/images/gallery/pg 2.gif');
+    url('/images/gallery/4-12 b.jpg');
   background-position: center top, center top;
   background-size: 100% 100%, 100% 100%;
   background-repeat: no-repeat;

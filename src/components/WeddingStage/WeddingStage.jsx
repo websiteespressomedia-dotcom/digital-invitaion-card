@@ -6,6 +6,10 @@ const DEFAULT_STAGE_IMAGE = encodeURI(
   '/images/gallery/Hero_section.png',
 )
 
+const FLORAL_CLIPART_IMAGE = encodeURI(
+  '/images/gallery/flower_clipart.png',
+)
+
 const MONTH_NAMES = [
   'JANUARY',
   'FEBRUARY',
@@ -433,6 +437,17 @@ function WeddingStage({
             <span className="wedding-stage__date-side">{month}</span>
             <span className="wedding-stage__date-day">{day}</span>
             <span className="wedding-stage__date-side">{year}</span>
+          </div>
+        </div>
+
+        <div className="wedding-stage__floral" aria-hidden="true">
+          <div data-stage-line="floral" className="wedding-stage__floral-anim">
+            <img
+              className="wedding-stage__floral-img"
+              src={FLORAL_CLIPART_IMAGE}
+              alt=""
+              draggable="false"
+            />
           </div>
         </div>
       </div>

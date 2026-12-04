@@ -27,7 +27,7 @@
   padding: 40px 22px 26px;
   color: var(--ink-soft);
   overflow: hidden;
-  background: #fcdfd9;
+  background: #f5ddca;
 }
 
 /* Faint damask lattice on the silk wall */
@@ -150,7 +150,7 @@
   will-change: transform, opacity;
 }
 
-/* Outer blush-pink royal frame */
+/* Outer champagne-gold royal frame matching golden palace & royal car */
 .scratch-reveal-stage__frame {
   position: absolute;
   top: 0;
@@ -158,14 +158,14 @@
   bottom: -12px;
   left: -12px;
   border-radius: 50% 50% 14px 14px / 40% 40% 14px 14px;
-  background: var(--rose-grad);
+  background: var(--gold-grad);
   box-shadow:
-    0 14px 30px rgba(132, 54, 80, 0.16),
-    0 0 0 1px rgba(182, 75, 108, 0.48);
+    0 14px 30px rgba(98, 66, 28, 0.16),
+    0 0 0 1px rgba(176, 136, 78, 0.52);
   pointer-events: none;
 }
 
-/* Soft cream-rose inlay inside the frame */
+/* Soft ivory-champagne inlay inside the frame */
 .scratch-reveal-stage__frame-inner {
   position: absolute;
   top: 3px;
@@ -174,20 +174,20 @@
   left: -9px;
   border-radius: 50% 50% 11px 11px / 40% 40% 11px 11px;
   background:
-    radial-gradient(ellipse at 50% 20%, #fff8fa 0%, #fde6ea 100%);
-  box-shadow: inset 0 0 0 1px rgba(182, 75, 108, 0.32);
+    radial-gradient(ellipse at 50% 20%, #fffaf1 0%, #f9ead2 100%);
+  box-shadow: inset 0 0 0 1px rgba(176, 136, 78, 0.36);
   pointer-events: none;
 }
 
-/* Rose jewels on the frame shoulders */
+/* Antique gold jewels on the frame shoulders */
 .scratch-reveal-stage__gem {
   position: absolute;
   top: 52%;
   z-index: 2;
   width: 9px;
   height: 9px;
-  background: var(--rose-grad);
-  box-shadow: 0 0 0 1px rgba(154, 52, 86, 0.52), 0 2px 5px rgba(132, 54, 80, 0.24);
+  background: var(--gold-grad);
+  box-shadow: 0 0 0 1px rgba(141, 99, 56, 0.55), 0 2px 5px rgba(98, 66, 28, 0.24);
   transform: translate(-50%, -50%) rotate(45deg);
   pointer-events: none;
 }
@@ -202,14 +202,14 @@
   width: 100%;
   aspect-ratio: 4 / 4.85;
   overflow: hidden;
-  border: 4px solid rgba(255, 249, 250, 0.98);
-  outline: 1px solid rgba(182, 75, 108, 0.52);
+  border: 4px solid rgba(255, 250, 241, 0.98);
+  outline: 1px solid rgba(176, 136, 78, 0.52);
   outline-offset: 2px;
   border-radius: 48% 48% 8px 8px;
-  background: #fddce2;
+  background: #f7e5c8;
   box-shadow:
-    0 6px 16px rgba(132, 54, 80, 0.14),
-    inset 0 0 0 1px rgba(182, 75, 108, 0.35);
+    0 6px 16px rgba(98, 66, 28, 0.14),
+    inset 0 0 0 1px rgba(176, 136, 78, 0.36);
   touch-action: none;
 }
 
@@ -237,19 +237,19 @@
 }
 
 .scratch-reveal__foil:focus-visible {
-  outline: 2px solid var(--rose-deep);
+  outline: 2px solid var(--gold-deep);
   outline-offset: -6px;
 }
 
-/* One soft rose glow when the memory is revealed */
+/* One soft gold glow when the memory is revealed */
 .scratch-reveal--revealed {
   animation: scratch-glow 2.2s ease-out 1;
 }
 
 @keyframes scratch-glow {
-  0% { box-shadow: 0 0 0 0 rgba(253, 194, 210, 0.9), 0 6px 16px rgba(132, 54, 80, 0.14); }
-  45% { box-shadow: 0 0 34px 10px rgba(253, 194, 210, 0.8), 0 6px 16px rgba(132, 54, 80, 0.14); }
-  100% { box-shadow: 0 0 0 0 rgba(253, 194, 210, 0), 0 6px 16px rgba(132, 54, 80, 0.14); }
+  0% { box-shadow: 0 0 0 0 rgba(222, 179, 107, 0.9), 0 6px 16px rgba(98, 66, 28, 0.14); }
+  45% { box-shadow: 0 0 34px 10px rgba(222, 179, 107, 0.78), 0 6px 16px rgba(98, 66, 28, 0.14); }
+  100% { box-shadow: 0 0 0 0 rgba(222, 179, 107, 0), 0 6px 16px rgba(98, 66, 28, 0.14); }
 }
 
 /* --------------------------------------------------------------------------

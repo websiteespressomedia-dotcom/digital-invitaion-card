@@ -109,67 +109,67 @@ function drawLotusMandala(context, cx, cy) {
     context.rotate((i * Math.PI) / 6)
     context.beginPath()
     context.ellipse(0, -25, 4.3, 10.5, 0, 0, Math.PI * 2)
-    context.fillStyle = 'rgba(255, 248, 250, 0.9)'
+    context.fillStyle = 'rgba(255, 251, 244, 0.92)'
     context.fill()
-    context.strokeStyle = 'rgba(159, 67, 98, 0.72)'
+    context.strokeStyle = 'rgba(166, 122, 58, 0.72)'
     context.lineWidth = 0.85
     context.stroke()
     context.restore()
   }
 
-  // inner 8 blush-pink petals
+  // inner 8 champagne-gold petals
   for (let i = 0; i < 8; i += 1) {
     context.save()
     context.rotate((i * Math.PI) / 4 + Math.PI / 8)
     context.beginPath()
     context.ellipse(0, -13, 3.6, 8.2, 0, 0, Math.PI * 2)
-    context.fillStyle = 'rgba(249, 166, 192, 0.82)'
+    context.fillStyle = 'rgba(235, 198, 138, 0.85)'
     context.fill()
-    context.strokeStyle = 'rgba(159, 67, 98, 0.78)'
+    context.strokeStyle = 'rgba(154, 108, 46, 0.8)'
     context.lineWidth = 0.85
     context.stroke()
     context.restore()
   }
 
-  // pearl ring & berry-rose centre jewel
+  // pearl ring & antique gold centre jewel
   context.beginPath()
   context.arc(0, 0, 8.2, 0, Math.PI * 2)
-  context.fillStyle = 'rgba(255, 246, 248, 0.92)'
+  context.fillStyle = 'rgba(255, 250, 242, 0.94)'
   context.fill()
-  context.strokeStyle = 'rgba(159, 67, 98, 0.72)'
+  context.strokeStyle = 'rgba(166, 122, 58, 0.72)'
   context.lineWidth = 0.8
   context.stroke()
 
   context.beginPath()
   context.arc(0, 0, 4.8, 0, Math.PI * 2)
-  context.fillStyle = '#da6287'
+  context.fillStyle = '#c9984c'
   context.fill()
-  context.strokeStyle = 'rgba(142, 51, 82, 0.85)'
+  context.strokeStyle = 'rgba(130, 88, 34, 0.85)'
   context.lineWidth = 0.7
   context.stroke()
 
   context.restore()
 }
 
-// Engraved blush-pink royal foil with jaali lattice, lotus mandala and prompt
+// Engraved champagne-gold royal foil with jaali lattice, lotus mandala and prompt
 function paintScratchCover(context, width, height) {
   context.globalCompositeOperation = 'source-over'
 
-  // Base pastel blush-pink foil
+  // Base warm champagne-cream foil matching palace & royal car
   const foil = context.createLinearGradient(0, 0, width, height)
-  foil.addColorStop(0, '#feecee')
-  foil.addColorStop(0.38, '#fddce2')
-  foil.addColorStop(0.68, '#fee2e7')
-  foil.addColorStop(1, '#f8c3cf')
+  foil.addColorStop(0, '#fcf4e6')
+  foil.addColorStop(0.38, '#f7e5c8')
+  foil.addColorStop(0.68, '#f9ecda')
+  foil.addColorStop(1, '#ebd0a4')
   context.fillStyle = foil
   context.fillRect(0, 0, width, height)
 
   // Soft diagonal satin sheen
   const sheen = context.createLinearGradient(0, height * 0.1, width, height * 0.9)
-  sheen.addColorStop(0, 'rgba(255, 250, 252, 0)')
-  sheen.addColorStop(0.45, 'rgba(255, 250, 252, 0.34)')
-  sheen.addColorStop(0.55, 'rgba(255, 250, 252, 0.1)')
-  sheen.addColorStop(1, 'rgba(255, 250, 252, 0)')
+  sheen.addColorStop(0, 'rgba(255, 252, 246, 0)')
+  sheen.addColorStop(0.45, 'rgba(255, 252, 246, 0.36)')
+  sheen.addColorStop(0.55, 'rgba(255, 252, 246, 0.1)')
+  sheen.addColorStop(1, 'rgba(255, 252, 246, 0)')
   context.fillStyle = sheen
   context.fillRect(0, 0, width, height)
 
@@ -179,7 +179,7 @@ function paintScratchCover(context, width, height) {
   context.clip()
 
   const step = 15
-  context.strokeStyle = 'rgba(182, 88, 118, 0.17)'
+  context.strokeStyle = 'rgba(166, 122, 58, 0.2)'
   context.lineWidth = 0.7
   context.beginPath()
   for (let i = -height; i < width + height; i += step) {
@@ -190,7 +190,7 @@ function paintScratchCover(context, width, height) {
   }
   context.stroke()
 
-  context.fillStyle = 'rgba(255, 250, 252, 0.72)'
+  context.fillStyle = 'rgba(255, 250, 242, 0.78)'
   for (let y = 0; y < height; y += step * 2) {
     for (let x = ((y / (step * 2)) % 2) * step; x < width; x += step * 2) {
       drawDiamond(context, x, y, 1.6)
@@ -202,34 +202,34 @@ function paintScratchCover(context, width, height) {
   // Fine foil grain
   for (let index = 0; index < 200; index += 1) {
     context.fillStyle =
-      index % 2 === 0 ? 'rgba(255, 251, 252, 0.3)' : 'rgba(182, 88, 118, 0.08)'
+      index % 2 === 0 ? 'rgba(255, 250, 242, 0.32)' : 'rgba(166, 122, 58, 0.08)'
     context.fillRect(Math.random() * width, Math.random() * height, 1.2, 1.2)
   }
 
-  // Triple engraved rose-pink & ivory arch borders
+  // Triple engraved antique-gold & ivory arch borders
   context.save()
-  context.strokeStyle = 'rgba(176, 86, 114, 0.5)'
+  context.strokeStyle = 'rgba(184, 136, 66, 0.56)'
   context.lineWidth = 1.1
   drawArchPath(context, 8, 8, width - 16, height - 16, 4)
   context.stroke()
 
-  context.strokeStyle = 'rgba(255, 248, 250, 0.88)'
+  context.strokeStyle = 'rgba(255, 250, 240, 0.9)'
   context.lineWidth = 1
   drawArchPath(context, 12, 12, width - 24, height - 24, 3)
   context.stroke()
 
   context.setLineDash([1.6, 3.8])
   context.lineCap = 'round'
-  context.strokeStyle = 'rgba(166, 72, 102, 0.52)'
+  context.strokeStyle = 'rgba(154, 108, 46, 0.52)'
   context.lineWidth = 1
   drawArchPath(context, 17, 17, width - 34, height - 34, 3)
   context.stroke()
   context.restore()
 
-  // Rose crest diamonds
+  // Gold crest diamonds
   const cx = width / 2
-  context.fillStyle = '#e77196'
-  context.strokeStyle = 'rgba(154, 58, 90, 0.65)'
+  context.fillStyle = '#d4a85d'
+  context.strokeStyle = 'rgba(141, 99, 56, 0.68)'
   context.lineWidth = 0.7
   for (const dy of [30, height - 26]) {
     drawDiamond(context, cx, dy, 4.2)
@@ -237,15 +237,15 @@ function paintScratchCover(context, width, height) {
     context.stroke()
   }
 
-  // Pink & ivory lotus mandala
+  // Champagne-gold & ivory lotus mandala
   drawLotusMandala(context, cx, height * 0.37)
 
-  // Soft ivory-rose plaque behind the prompt
+  // Soft ivory-champagne plaque behind the prompt
   const plaqueW = Math.min(width - 52, 154)
   const plaqueY = height * 0.64
   context.save()
-  context.fillStyle = 'rgba(255, 248, 249, 0.92)'
-  context.strokeStyle = 'rgba(176, 86, 114, 0.42)'
+  context.fillStyle = 'rgba(255, 250, 242, 0.92)'
+  context.strokeStyle = 'rgba(176, 136, 78, 0.45)'
   context.lineWidth = 0.85
   context.beginPath()
   context.roundRect?.(cx - plaqueW / 2, plaqueY - 24, plaqueW, 48, 15)
@@ -254,16 +254,16 @@ function paintScratchCover(context, width, height) {
   context.stroke()
   context.restore()
 
-  // Prompt copy in deep berry-rose
+  // Prompt copy in deep antique bronze
   context.textAlign = 'center'
   context.textBaseline = 'middle'
-  context.fillStyle = '#8e3352'
+  context.fillStyle = '#5e3b24'
   context.font = `600 9.5px ${SERIF}`
   if ('letterSpacing' in context) context.letterSpacing = '2.4px'
   context.fillText('SCRATCH TO REVEAL', cx + 1, plaqueY - 8)
   if ('letterSpacing' in context) context.letterSpacing = '0px'
 
-  context.fillStyle = '#8e3352'
+  context.fillStyle = '#5e3b24'
   context.font = `italic 13px ${SERIF}`
   context.fillText('a royal surprise awaits', cx, plaqueY + 10)
 }
