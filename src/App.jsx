@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import DesktopBackdrop from './components/DesktopBackdrop/DesktopBackdrop.jsx'
-import Envelope from './components/Envelope/Envelope.jsx'
+import VideoIntro from './components/VideoIntro/VideoIntro.jsx'
+// import Envelope from './components/Envelope/Envelope.jsx'
 import WeddingStage from './components/WeddingStage/WeddingStage.jsx'
 import CountDown from './components/CountDown/CountDown.jsx'
 import AddToCalendar from "./components/AddToCalendar/AddToCalendar";
@@ -20,6 +21,7 @@ import './App.css'
 
 function App() {
   const [invitationOpened, setInvitationOpened] = useState(false)
+  const [introDismissed, setIntroDismissed] = useState(false)
   const [musicControlVisible, setMusicControlVisible] = useState(false)
   const [musicStarted, setMusicStarted] = useState(false)
   const [isMusicMuted, setIsMusicMuted] = useState(false)
@@ -28,6 +30,49 @@ function App() {
   const musicRef = useRef(null)
   const fadeFrameRef = useRef(null)
   const musicStartAttemptedRef = useRef(false)
+
+  const runMusicFadeIn = (targetVolume = 0.35) => {
+    if (fadeFrameRef.current !== null) {
+      window.cancelAnimationFrame(fadeFrameRef.current)
+      fadeFrameRef.current = null
+    }
+
+    const fadeStartedAt = performance.now()
+    const fadeIn = (now) => {
+      const audio = musicRef.current
+      if (!audio || audio.paused) {
+        fadeFrameRef.current = null
+        return
+      }
+
+      const progress = Math.min((now - fadeStartedAt) / 1600, 1)
+      audio.volume = targetVolume * progress
+
+      if (progress < 1) {
+        fadeFrameRef.current = window.requestAnimationFrame(fadeIn)
+      } else {
+        fadeFrameRef.current = null
+      }
+    }
+
+    fadeFrameRef.current = window.requestAnimationFrame(fadeIn)
+  }
+
+  // Prime audio quietly on the intro tap so browsers keep unmuted playback
+  // unlocked across the 9s video without clashing with video audio.
+  const unlockBackgroundMusic = () => {
+    const audio = musicRef.current
+    if (!audio || musicStartAttemptedRef.current) return
+
+    audio.volume = 0
+    const canSilenceByVolume = audio.volume === 0
+    audio.muted = !canSilenceByVolume
+
+    const prime = audio.play()
+    if (prime && typeof prime.catch === 'function') {
+      prime.catch(() => {})
+    }
+  }
 
   // The audio element stays mounted for the whole invitation, so scrolling
   // between sections never restarts the soundtrack.
@@ -41,8 +86,24 @@ function App() {
     audio.muted = false
     audio.volume = 0
 
-    // This is called directly from the envelope tap, preserving the browser's
-    // user-gesture permission for audio playback.
+    // If already primed and playing from the tap gesture, unmute and fade in
+    // without calling play() again outside the user-activation window.
+    if (!audio.paused) {
+      try {
+        if (audio.readyState >= 1) {
+          audio.currentTime = 0
+        }
+      } catch {
+        // Ignore seek errors while metadata is still settling.
+      }
+      setMusicStarted(true)
+      setIsMusicMuted(false)
+      setMusicError(false)
+      runMusicFadeIn(0.35)
+      return
+    }
+
+    // Fallback when audio wasn't primed yet (e.g. still loading at tap time).
     const playRequest = audio.play()
 
     if (playRequest && typeof playRequest.then === 'function') {
@@ -51,25 +112,7 @@ function App() {
           setMusicStarted(true)
           setIsMusicMuted(false)
           setMusicError(false)
-
-          // Gentle 1.6-second fade-in; playback then loops continuously.
-          const fadeStartedAt = performance.now()
-          const targetVolume = 0.28
-
-          const fadeIn = (now) => {
-            if (!musicRef.current || musicRef.current.paused) return
-
-            const progress = Math.min((now - fadeStartedAt) / 1600, 1)
-            musicRef.current.volume = targetVolume * progress
-
-            if (progress < 1) {
-              fadeFrameRef.current = window.requestAnimationFrame(fadeIn)
-            } else {
-              fadeFrameRef.current = null
-            }
-          }
-
-          fadeFrameRef.current = window.requestAnimationFrame(fadeIn)
+          runMusicFadeIn(0.35)
         })
         .catch((error) => {
           console.warn('Background music could not start:', error)
@@ -78,6 +121,7 @@ function App() {
           setMusicError(true)
         })
     } else {
+      audio.volume = 0.35
       setMusicStarted(true)
       setMusicError(false)
     }
@@ -93,7 +137,7 @@ function App() {
     // the visible control gives the guest another direct play gesture.
     if (audio.paused) {
       audio.muted = false
-      audio.volume = 0.28
+      audio.volume = 0.35
 
       audio.play()
         .then(() => {
@@ -110,17 +154,28 @@ function App() {
       return
     }
 
-    audio.muted = !audio.muted
-    setIsMusicMuted(audio.muted)
+    if (audio.muted || !musicStarted || audio.volume === 0) {
+      audio.muted = false
+      if (audio.volume === 0) audio.volume = 0.35
+      setMusicStarted(true)
+      setIsMusicMuted(false)
+      setMusicError(false)
+      musicStartAttemptedRef.current = true
+      return
+    }
+
+    audio.muted = true
+    setIsMusicMuted(true)
   }
 
   useEffect(() => {
+    const audio = musicRef.current
     return () => {
       if (fadeFrameRef.current !== null) {
         window.cancelAnimationFrame(fadeFrameRef.current)
       }
-      if (musicRef.current) {
-        musicRef.current.pause()
+      if (audio) {
+        audio.pause()
       }
     }
   }, [])
@@ -152,6 +207,19 @@ function App() {
             <span>9:41</span>
           </div>
 
+          {!introDismissed && (
+            <VideoIntro
+              bride={invitationConfig.bride}
+              groom={invitationConfig.groom}
+              onStart={unlockBackgroundMusic}
+              onComplete={() => {
+                setInvitationOpened(true)
+                startBackgroundMusic()
+              }}
+              onDismiss={() => setIntroDismissed(true)}
+            />
+          )}
+
           <div className={`invitation-page ${invitationOpened ? 'invitation-page--opened' : ''}`}>
             <header className="page-heading">
               <span className="page-heading__eyebrow">A SPECIAL DELIVERY</span>
@@ -159,13 +227,13 @@ function App() {
             </header>
 
             {/* Change section order here whenever you want to rearrange the invitation. */}
-            <Envelope
+            {/* <Envelope
               onOpen={startBackgroundMusic}
               groom={invitationConfig.groom}
               bride={invitationConfig.bride}
               weddingYear={invitationConfig.weddingYearLabel}
               onComplete={() => setInvitationOpened(true)}
-            />
+            /> */}
 
             {invitationOpened && (
               <>

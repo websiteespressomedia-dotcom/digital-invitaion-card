@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import './WeddingStage.css'
 
 const DEFAULT_STAGE_IMAGE = encodeURI(
-  '/images/gallery/Hero_card.gif',
+  '/images/gallery/Hero_section.png',
 )
 
 const MONTH_NAMES = [
@@ -378,49 +378,62 @@ function WeddingStage({
       className="wedding-stage"
       aria-label="Wedding announcement stage"
     >
-      <img
-        className="wedding-stage__image"
-        src={imageSrc}
-        alt={imageAlt}
-        draggable="false"
-      />
-
-      <div className="wedding-stage__content">
-        <p className="wedding-stage__eyebrow" aria-label="We're getting married">
-          <span data-stage-line="eyebrow-1" className="wedding-stage__eyebrow-line">
-            WE&rsquo;RE GETTING
-          </span>
-          <span data-stage-line="eyebrow-2" className="wedding-stage__eyebrow-line">
-            MARRIED
-          </span>
-        </p>
-
-        <h2 className="wedding-stage__names" aria-label={`${brideFirst} and ${groomFirst}`}>
-          <span data-stage-line="name" className="wedding-stage__name-line">
-            {brideFirst}
-          </span>
-          <span data-stage-line="amp" className="wedding-stage__amp-line" aria-hidden="true">
-            <i />
-            <b>&amp;</b>
-            <i />
-          </span>
-          <span data-stage-line="name" className="wedding-stage__name-line">
-            {groomFirst}
-          </span>
-        </h2>
-
-        <div data-stage-line="ornament" className="wedding-stage__ornament">
-          <FiligreeOrnament />
-        </div>
-
-        <div
-          data-stage-line="date"
-          className="wedding-stage__date"
-          aria-label={`${month} ${day}, ${year}`}
+      <div className="wedding-stage__frame">
+        <svg
+          className="wedding-stage__ext wedding-stage__ext--top"
+          viewBox="0 1 941 4"
+          preserveAspectRatio="none"
+          aria-hidden="true"
         >
-          <span className="wedding-stage__date-side">{month}</span>
-          <span className="wedding-stage__date-day">{day}</span>
-          <span className="wedding-stage__date-side">{year}</span>
+          <image href={imageSrc} x="0" y="0" width="941" height="1672" />
+        </svg>
+
+        <img
+          className="wedding-stage__image"
+          src={imageSrc}
+          alt={imageAlt}
+          draggable="false"
+        />
+
+        <div className="wedding-stage__satin-floor" aria-hidden="true" />
+
+        <div className="wedding-stage__content">
+          <p className="wedding-stage__eyebrow" aria-label="We're getting married">
+            <span data-stage-line="eyebrow-1" className="wedding-stage__eyebrow-line">
+              WE&rsquo;RE GETTING
+            </span>
+            <span data-stage-line="eyebrow-2" className="wedding-stage__eyebrow-line">
+              MARRIED
+            </span>
+          </p>
+
+          <h2 className="wedding-stage__names" aria-label={`${brideFirst} and ${groomFirst}`}>
+            <span data-stage-line="name" className="wedding-stage__name-line">
+              {brideFirst}
+            </span>
+            <span data-stage-line="amp" className="wedding-stage__amp-line" aria-hidden="true">
+              <i />
+              <b>&amp;</b>
+              <i />
+            </span>
+            <span data-stage-line="name" className="wedding-stage__name-line">
+              {groomFirst}
+            </span>
+          </h2>
+
+          <div data-stage-line="ornament" className="wedding-stage__ornament">
+            <FiligreeOrnament />
+          </div>
+
+          <div
+            data-stage-line="date"
+            className="wedding-stage__date"
+            aria-label={`${month} ${day}, ${year}`}
+          >
+            <span className="wedding-stage__date-side">{month}</span>
+            <span className="wedding-stage__date-day">{day}</span>
+            <span className="wedding-stage__date-side">{year}</span>
+          </div>
         </div>
       </div>
     </section>

@@ -1,10 +1,12 @@
-/* WHERE TO STAY — ornamental hotel stationery cards with generous breathing room. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+/* ==========================================================================
+   WHERE TO STAY: royal silk-cream wall, centred typography, small gold
+   Roman numerals for each hotel. No cards, no frames.
+   Layout rules stay on .card-page because this section grows with its content.
+   ========================================================================== */
 
 .where-to-stay.card-page {
-  --stay-ink: #687d92;
-  --stay-muted: #8b96a1;
-  --stay-gold: #bda184;
-
   position: relative;
   display: block;
   width: 100%;
@@ -14,425 +16,311 @@
   flex: 0 0 auto;
   align-self: stretch;
   overflow: visible;
-  padding: 24px 16px 30px;
-  color: var(--stay-ink);
-  background:
-    radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.96), transparent 38%),
-    radial-gradient(ellipse at 90% 76%, rgba(226,218,207,.25), transparent 45%),
-    linear-gradient(150deg, #fbf8f2 0%, #f4eee7 58%, #eee7df 100%);
-  isolation: isolate;
+  padding: 30px 24px 34px;
   scroll-snap-align: start;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
 }
 
-.where-to-stay__paper-glow {
-  position: absolute;
-  z-index: -1;
-  inset: -8%;
-  background:
-    radial-gradient(ellipse at 18% 26%, rgba(255,255,255,.4), transparent 33%),
-    radial-gradient(ellipse at 84% 66%, rgba(215,225,229,.16), transparent 37%);
-  pointer-events: none;
+.where-to-stay {
+  --ink: #422514;
+  --bronze: #7c5630;
+  --gold: #b0884e;
+  --gold-deep: #94693a;
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  color: #5e3b24;
+  background: #fcdfd9;
 }
 
-/* Shared section sheet: title and all hotel cards belong to one composition. */
-.where-to-stay__sheet {
-  position: relative;
+.where-to-stay__content {
   display: flex;
-  width: min(100%, 360px);
+  width: min(100%, 320px);
   flex-direction: column;
   align-items: center;
   margin: 0 auto;
-  padding: 17px 13px 18px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.78), transparent 60%),
-    rgba(250,247,241,.42);
-}
-
-/* Heading: clear, centred and close to the top of the section. */
-.where-to-stay__header {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  align-items: center;
-  padding: 4px 7px 0;
   text-align: center;
 }
 
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.where-to-stay__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.where-to-stay__crest {
+  width: min(44vw, 120px);
+  margin-bottom: 0;
+  color: #a67c4e;
+}
+
+.where-to-stay__crown {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .where-to-stay__eyebrow {
-  margin: 0 0 6px;
-  color: #a58d75;
-  font-family: Arial, sans-serif;
-  font-size: 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--bronze);
+  font-family: var(--serif);
+  font-size: 8.5px;
   font-weight: 600;
-  letter-spacing: .28em;
+  letter-spacing: 0.26em;
+}
+
+.where-to-stay__eyebrow i {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 86, 48, 0.7), transparent);
 }
 
 .where-to-stay__title {
   margin: 0;
-  color: #667d94;
-  font-family: var(--font-display, Georgia, 'Times New Roman', serif);
-  font-size: clamp(37px, 9.5vw, 45px);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(31px, 8.4vw, 38px);
   font-style: italic;
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -.025em;
-  text-align: center;
+  font-weight: 500;
+  line-height: 1.1;
+  text-shadow: 0 1px 0 rgba(255, 250, 242, 0.8);
 }
 
 .where-to-stay__intro {
-  max-width: 285px;
-  margin: 10px 0 0;
-  color: #89939d;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 10px;
-  line-height: 1.7;
-}
-
-.where-to-stay__divider {
-  display: flex;
-  width: min(100%, 190px);
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 16px 0 17px;
-  color: #b79a78;
-}
-
-.where-to-stay__divider span {
-  width: 48px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(185,154,114,.7));
-}
-
-.where-to-stay__divider span:last-child {
-  transform: rotate(180deg);
-}
-
-.where-to-stay__divider i {
-  font-size: 9px;
-  font-style: normal;
-}
-
-/* Hotel cards: clipped corners, a fine double-line stationery border and open spacing. */
-.where-to-stay__hotels {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.stay-panel {
-  position: relative;
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  padding: 23px 17px 22px;
-  background:
-    radial-gradient(ellipse at 50% 5%, rgba(255,255,255,.7), transparent 58%),
-    linear-gradient(145deg, #f8eff0 0%, #f5ebeb 58%, #f2e8e8 100%);
-  text-align: center;
-  isolation: isolate;
-}
-
-/* Outer cut-corner frame */
-.stay-panel__frame {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: 1px solid rgba(179,148,145,.62);
-  /* clip-path: polygon(
-    0 5%, 5% 0, 95% 0, 100% 5%,
-    100% 95%, 95% 100%, 5% 100%, 0 95%
-  ); */
-  pointer-events: none;
-}
-
-/* Inner cut-corner rule */
-.stay-panel__frame::after {
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(190,164,158,.46);
-  clip-path: polygon(
-    0 5%, 5% 0, 95% 0, 100% 5%,
-    100% 95%, 95% 100%, 5% 100%, 0 95%
-  );
-  content: '';
-}
-
-/* Card top line and sequence number */
-.stay-panel__topline {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  color: #a58d78;
-  font-family: Arial, sans-serif;
-  font-size: 6px;
-  font-weight: 600;
-  letter-spacing: .22em;
-}
-
-.stay-panel__index {
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border: 1px solid rgba(178,148,128,.6);
-  border-radius: 50%;
-  color: #9a8068;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 10px;
-  font-style: italic;
-}
-
-/* Floral ornament and centre medallion */
-.stay-panel__ornament {
-  display: block;
-  width: min(100%, 260px);
-  height: 68px;
-  margin: 9px auto 1px;
-  overflow: visible;
-  color: #c0a58c;
-}
-
-.stay-panel__area {
-  margin: 2px 0 6px;
-  color: #a58a71;
-  font-family: Arial, sans-serif;
-  font-size: 7px;
-  font-weight: 600;
-  letter-spacing: .22em;
-}
-
-.stay-panel__name {
   max-width: 260px;
   margin: 0;
-  color: #687f96;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(23px, 6vw, 28px);
-  font-weight: 400;
-  line-height: 1.23;
+  color: #7b573b;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.6;
 }
 
-/* Each fact has enough vertical breathing room. */
-.stay-panel__details {
-  display: grid;
+/* --------------------------------------------------------------------------
+   Hotels
+   -------------------------------------------------------------------------- */
+
+.where-to-stay__hotels {
+  display: flex;
   width: 100%;
-  gap: 12px;
-  margin-top: 16px;
-  padding: 14px 0;
-  border-top: 1px solid rgba(174,150,129,.32);
-  border-bottom: 1px solid rgba(174,150,129,.32);
+  flex-direction: column;
+  margin-top: 22px;
 }
 
-.stay-panel__detail {
-  display: grid;
-  gap: 4px;
+.where-to-stay__entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.stay-panel__detail span {
-  color: #a58c76;
-  font-family: Arial, sans-serif;
-  font-size: 7px;
+/* One small diamond between hotels */
+.where-to-stay__between {
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: 18px 0 18px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.stay-hotel {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stay-hotel__numeral {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold-deep);
+}
+
+.stay-hotel__numeral i {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 86, 48, 0.7), transparent);
+}
+
+.stay-hotel__numeral b {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.stay-hotel__area {
+  margin: 8px 0 4px;
+  color: var(--bronze);
+  font-family: var(--serif);
+  font-size: 8.5px;
   font-weight: 600;
-  letter-spacing: .19em;
+  letter-spacing: 0.24em;
 }
 
-.stay-panel__detail strong {
-  color: #89939e;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 10px;
-  font-weight: 400;
-  line-height: 1.5;
+.stay-hotel__name {
+  max-width: 270px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(23px, 6.4vw, 27px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
-.stay-panel__description {
-  max-width: 265px;
-  margin: 16px 0 18px;
-  color: #89939e;
-  font-family: Georgia, 'Times New Roman', serif;
+/* Facts sit side by side, split by one hairline */
+.stay-hotel__details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.stay-hotel__detail {
+  display: grid;
+  max-width: 150px;
+  justify-items: center;
+  gap: 3px;
+  padding: 0 14px;
+}
+
+.stay-hotel__detail + .stay-hotel__detail {
+  border-left: 1px solid rgba(176, 136, 78, 0.45);
+}
+
+.stay-hotel__label {
+  color: var(--bronze);
+  font-family: var(--serif);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.stay-hotel__value {
+  color: var(--gold-deep);
+  font-family: var(--serif);
   font-size: 11px;
-  line-height: 1.72;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
-/* Booking action: text remains fully visible and the button has room around it. */
-.stay-panel__booking {
+.stay-hotel__description {
+  max-width: 270px;
+  margin: 12px 0 14px;
+  color: #7b573b;
+  font-family: var(--serif);
+  font-size: 11.5px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Quiet matte bronze pill: complements the blush-ivory palette without gloss */
+.stay-hotel__booking {
   appearance: none;
   -webkit-appearance: none;
-  font-family: inherit;
-  cursor: pointer;
   display: inline-flex;
-  width: min(100%, 190px);
-  min-height: 42px;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 2px;
-  padding: 10px 14px;
-  border: 1px solid rgba(139,123,120,.7);
-  border-radius: 24px;
-  background: rgba(255,255,255,.27);
-  color: #745f5a;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .17em;
-  line-height: 1.3;
-  text-align: center;
-  text-decoration: none;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  transition:
-    background 280ms ease,
-    color 280ms ease,
-    border-color 280ms ease,
-    transform 280ms ease,
-    box-shadow 280ms ease;
+  padding: 10px 24px;
+  border: 1px solid rgba(110, 74, 38, 0.2);
+  border-radius: 999px;
+  background: #8d6338;
+  box-shadow: 0 4px 12px rgba(88, 55, 32, 0.14);
+  color: #fff9f2;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 250ms ease, transform 250ms ease, box-shadow 250ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.stay-panel__booking svg {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 12px;
-  transition: transform 280ms ease;
-}
-
-.stay-panel__booking:hover:not(.stay-panel__booking--pending) {
-  border-color: #9b817b;
-  background: rgba(255,255,255,.68);
-  color: #5e4d49;
-  box-shadow: 0 5px 13px rgba(112,88,82,.09);
+.stay-hotel__booking:hover:not(:disabled) {
+  background: #76512c;
   transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(88, 55, 32, 0.2);
 }
 
-.stay-panel__booking:hover svg {
-  transform: translate(2px,-2px);
+.stay-hotel__booking:active:not(:disabled) {
+  transform: translateY(0);
 }
 
-.stay-panel__booking--pending {
-  color: #927a72;
-  border-color: rgba(171,144,135,.58);
-  background: rgba(255,255,255,.27);
-  opacity: 1;
-  /* cursor: not-allowed; */
-}
-
-.stay-panel__booking:disabled {
-  opacity: 1;
-}
-
-.stay-panel__booking:focus-visible {
-  outline: 2px solid #9b817b;
+.stay-hotel__booking:focus-visible {
+  outline: 2px solid var(--gold-deep);
   outline-offset: 4px;
 }
 
-/* End note */
-.where-to-stay__footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 21px 4px 2px;
-  color: #a18b78;
-  font-family: Arial, sans-serif;
-  font-size: 7px;
-  font-weight: 600;
-  letter-spacing: .19em;
-  text-align: center;
+.stay-hotel__booking--pending,
+.stay-hotel__booking:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 
-.where-to-stay__footer i {
-  color: #b99b77;
+.stay-hotel__arrow {
   font-size: 9px;
   font-style: normal;
+  transition: transform 250ms ease;
 }
 
-@media (max-width: 380px) {
-  .where-to-stay.card-page {
-    padding: 19px 13px 25px;
-  }
-
-  .where-to-stay__sheet {
-    padding: 14px 8px 16px;
-  }
-
-  .where-to-stay__title {
-    font-size: 38px;
-  }
-
-  .where-to-stay__intro {
-    max-width: 270px;
-    font-size: 10px;
-  }
-
-  .where-to-stay__hotels {
-    gap: 20px;
-  }
-
-  .stay-panel {
-    padding: 20px 14px 19px;
-  }
-
-  .stay-panel__ornament {
-    height: 63px;
-    margin-top: 7px;
-  }
-
-  .stay-panel__name {
-    font-size: 24px;
-  }
-
-  .stay-panel__details {
-    gap: 11px;
-    margin-top: 14px;
-    padding: 12px 0;
-  }
-
-  .stay-panel__description {
-    margin-top: 14px;
-    margin-bottom: 16px;
-    font-size: 10px;
-    line-height: 1.65;
-  }
-
-  .stay-panel__booking {
-    width: min(100%, 184px);
-    min-height: 40px;
-    font-size: 8px;
-  }
+.stay-hotel__booking:hover:not(:disabled) .stay-hotel__arrow {
+  transform: rotate(45deg);
 }
 
-@media (max-width: 340px) {
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.where-to-stay__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.where-to-stay__divider {
+  width: 120px;
+}
+
+.where-to-stay__footer p {
+  margin: 0;
+  color: #8b6743;
+  font-family: var(--serif);
+  font-size: 7.5px;
+  letter-spacing: 0.22em;
+}
+
+.where-to-stay__footer p span {
+  padding-left: 4px;
+  color: #b0874f;
+}
+
+@media (max-width: 350px) {
   .where-to-stay.card-page {
-    padding-right: 10px;
-    padding-left: 10px;
-  }
-
-  .stay-panel {
-    padding-right: 12px;
-    padding-left: 12px;
-  }
-
-  .stay-panel__name {
-    font-size: 22px;
-  }
-
-  .stay-panel__booking {
-    width: min(100%, 176px);
-    letter-spacing: .13em;
+    padding-right: 20px;
+    padding-left: 20px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stay-panel__booking,
-  .stay-panel__booking svg {
+  .stay-hotel__booking {
     transition: none;
   }
 }
