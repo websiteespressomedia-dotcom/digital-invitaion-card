@@ -13,6 +13,8 @@
   --gold-light: #e9d3a4;
   --gold-deep: #94693a;
   --gold-grad: linear-gradient(135deg, #ecd9ab 0%, #b58a4c 34%, #f1dfb3 52%, #9c7239 78%, #d9bb82 100%);
+  --rose-grad: linear-gradient(135deg, #fccad7 0%, #f38ba8 35%, #fde2e8 52%, #e86f93 78%, #f8b3c6 100%);
+  --rose-deep: #a64667;
   --line: rgba(176, 136, 78, 0.56);
   --line-soft: rgba(176, 136, 78, 0.26);
   --flora: #a87f4a;
@@ -25,11 +27,7 @@
   padding: 40px 22px 26px;
   color: var(--ink-soft);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 8%, rgba(255, 251, 245, 0.98), transparent 56%),
-    radial-gradient(ellipse at 0% 100%, rgba(230, 188, 168, 0.4), transparent 50%),
-    radial-gradient(ellipse at 100% 4%, rgba(226, 194, 152, 0.3), transparent 48%),
-    linear-gradient(154deg, #fbf4ec 0%, #f4e4d7 54%, #edd5c5 100%);
+  background: #fcdfd9;
 }
 
 /* Faint damask lattice on the silk wall */
@@ -37,6 +35,7 @@
   content: '';
   position: absolute;
   inset: 0;
+  border: 0;
   background-image:
     linear-gradient(45deg, rgba(176, 136, 78, 0.07) 1px, transparent 1px),
     linear-gradient(-45deg, rgba(176, 136, 78, 0.07) 1px, transparent 1px);
@@ -151,7 +150,7 @@
   will-change: transform, opacity;
 }
 
-/* Outer gold band */
+/* Outer blush-pink royal frame */
 .scratch-reveal-stage__frame {
   position: absolute;
   top: 0;
@@ -159,14 +158,14 @@
   bottom: -12px;
   left: -12px;
   border-radius: 50% 50% 14px 14px / 40% 40% 14px 14px;
-  background: var(--gold-grad);
+  background: var(--rose-grad);
   box-shadow:
-    0 14px 30px rgba(88, 55, 32, 0.18),
-    0 0 0 1px rgba(148, 105, 58, 0.45);
+    0 14px 30px rgba(132, 54, 80, 0.16),
+    0 0 0 1px rgba(182, 75, 108, 0.48);
   pointer-events: none;
 }
 
-/* Cream inlay inside the gold band */
+/* Soft cream-rose inlay inside the frame */
 .scratch-reveal-stage__frame-inner {
   position: absolute;
   top: 3px;
@@ -175,20 +174,20 @@
   left: -9px;
   border-radius: 50% 50% 11px 11px / 40% 40% 11px 11px;
   background:
-    radial-gradient(ellipse at 50% 20%, #fffaf2 0%, #f6e7d6 100%);
-  box-shadow: inset 0 0 0 1px rgba(148, 105, 58, 0.4);
+    radial-gradient(ellipse at 50% 20%, #fff8fa 0%, #fde6ea 100%);
+  box-shadow: inset 0 0 0 1px rgba(182, 75, 108, 0.32);
   pointer-events: none;
 }
 
-/* Jewels on the frame shoulders */
+/* Rose jewels on the frame shoulders */
 .scratch-reveal-stage__gem {
   position: absolute;
   top: 52%;
   z-index: 2;
   width: 9px;
   height: 9px;
-  background: var(--gold-grad);
-  box-shadow: 0 0 0 1px rgba(98, 60, 32, 0.5), 0 2px 5px rgba(88, 55, 32, 0.25);
+  background: var(--rose-grad);
+  box-shadow: 0 0 0 1px rgba(154, 52, 86, 0.52), 0 2px 5px rgba(132, 54, 80, 0.24);
   transform: translate(-50%, -50%) rotate(45deg);
   pointer-events: none;
 }
@@ -203,14 +202,14 @@
   width: 100%;
   aspect-ratio: 4 / 4.85;
   overflow: hidden;
-  border: 4px solid rgba(255, 250, 243, 0.96);
-  outline: 1px solid rgba(148, 105, 58, 0.7);
+  border: 4px solid rgba(255, 249, 250, 0.98);
+  outline: 1px solid rgba(182, 75, 108, 0.52);
   outline-offset: 2px;
   border-radius: 48% 48% 8px 8px;
-  background: #dfc7ae;
+  background: #fddce2;
   box-shadow:
-    0 6px 16px rgba(88, 55, 32, 0.18),
-    inset 0 0 0 1px rgba(176, 136, 78, 0.5);
+    0 6px 16px rgba(132, 54, 80, 0.14),
+    inset 0 0 0 1px rgba(182, 75, 108, 0.35);
   touch-action: none;
 }
 
@@ -238,19 +237,19 @@
 }
 
 .scratch-reveal__foil:focus-visible {
-  outline: 2px solid var(--gold-deep);
+  outline: 2px solid var(--rose-deep);
   outline-offset: -6px;
 }
 
-/* One warm gold glow when the memory is revealed */
+/* One soft rose glow when the memory is revealed */
 .scratch-reveal--revealed {
   animation: scratch-glow 2.2s ease-out 1;
 }
 
 @keyframes scratch-glow {
-  0% { box-shadow: 0 0 0 0 rgba(233, 211, 164, 0.9), 0 6px 16px rgba(88, 55, 32, 0.18); }
-  45% { box-shadow: 0 0 34px 10px rgba(233, 211, 164, 0.8), 0 6px 16px rgba(88, 55, 32, 0.18); }
-  100% { box-shadow: 0 0 0 0 rgba(233, 211, 164, 0), 0 6px 16px rgba(88, 55, 32, 0.18); }
+  0% { box-shadow: 0 0 0 0 rgba(253, 194, 210, 0.9), 0 6px 16px rgba(132, 54, 80, 0.14); }
+  45% { box-shadow: 0 0 34px 10px rgba(253, 194, 210, 0.8), 0 6px 16px rgba(132, 54, 80, 0.14); }
+  100% { box-shadow: 0 0 0 0 rgba(253, 194, 210, 0), 0 6px 16px rgba(132, 54, 80, 0.14); }
 }
 
 /* --------------------------------------------------------------------------

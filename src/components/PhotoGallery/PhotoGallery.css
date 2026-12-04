@@ -24,11 +24,7 @@
   padding: 40px 20px 28px;
   overflow: hidden;
   color: var(--ink-soft);
-  background:
-    radial-gradient(ellipse at 50% 6%, rgba(255, 251, 245, 0.98), transparent 56%),
-    radial-gradient(ellipse at 0% 100%, rgba(230, 188, 168, 0.4), transparent 50%),
-    radial-gradient(ellipse at 100% 40%, rgba(226, 194, 152, 0.28), transparent 48%),
-    linear-gradient(154deg, #fbf4ec 0%, #f4e4d7 54%, #edd5c5 100%);
+  background: #fcdfd9;
 }
 
 /* Faint damask lattice on the silk wall */
@@ -298,13 +294,14 @@
 
 .photo-gallery__featured:hover .photo-gallery__expand,
 .photo-gallery__featured:focus-visible .photo-gallery__expand {
-  color: var(--ink);
-  background: var(--gold-grad);
+  color: #fff9f2;
+  background: #8d6338;
+  border-color: rgba(255, 249, 242, 0.65);
 }
 
 .photo-gallery__featured:hover .photo-gallery__expand-icon,
 .photo-gallery__featured:focus-visible .photo-gallery__expand-icon {
-  color: var(--ink);
+  color: #fff9f2;
 }
 
 /* ==========================================================================
@@ -702,8 +699,8 @@
 }
 
 .photo-gallery__viewer-controls button:hover {
-  background: var(--gold-grad);
-  color: #2a160c;
+  background: #8d6338;
+  color: #fff9f2;
 }
 
 .photo-gallery__viewer-caption {

@@ -103,67 +103,73 @@ function drawLotusMandala(context, cx, cy) {
   context.save()
   context.translate(cx, cy)
 
-  // outer 12 petals
+  // outer 12 ivory petals
   for (let i = 0; i < 12; i += 1) {
     context.save()
     context.rotate((i * Math.PI) / 6)
     context.beginPath()
-    context.ellipse(0, -25, 4.2, 10, 0, 0, Math.PI * 2)
-    context.fillStyle = 'rgba(255, 248, 236, 0.32)'
+    context.ellipse(0, -25, 4.3, 10.5, 0, 0, Math.PI * 2)
+    context.fillStyle = 'rgba(255, 248, 250, 0.9)'
     context.fill()
-    context.strokeStyle = 'rgba(98, 60, 32, 0.5)'
-    context.lineWidth = 0.8
+    context.strokeStyle = 'rgba(159, 67, 98, 0.72)'
+    context.lineWidth = 0.85
     context.stroke()
     context.restore()
   }
 
-  // inner 8 petals
+  // inner 8 blush-pink petals
   for (let i = 0; i < 8; i += 1) {
     context.save()
     context.rotate((i * Math.PI) / 4 + Math.PI / 8)
     context.beginPath()
-    context.ellipse(0, -13, 3.4, 8, 0, 0, Math.PI * 2)
-    context.fillStyle = 'rgba(124, 82, 42, 0.2)'
+    context.ellipse(0, -13, 3.6, 8.2, 0, 0, Math.PI * 2)
+    context.fillStyle = 'rgba(249, 166, 192, 0.82)'
     context.fill()
-    context.strokeStyle = 'rgba(98, 60, 32, 0.55)'
-    context.lineWidth = 0.8
+    context.strokeStyle = 'rgba(159, 67, 98, 0.78)'
+    context.lineWidth = 0.85
     context.stroke()
     context.restore()
   }
 
-  // centre jewel
+  // pearl ring & berry-rose centre jewel
   context.beginPath()
-  context.arc(0, 0, 4.5, 0, Math.PI * 2)
-  context.fillStyle = 'rgba(98, 60, 32, 0.7)'
+  context.arc(0, 0, 8.2, 0, Math.PI * 2)
+  context.fillStyle = 'rgba(255, 246, 248, 0.92)'
   context.fill()
-  context.beginPath()
-  context.arc(0, 0, 8, 0, Math.PI * 2)
-  context.strokeStyle = 'rgba(98, 60, 32, 0.55)'
+  context.strokeStyle = 'rgba(159, 67, 98, 0.72)'
   context.lineWidth = 0.8
+  context.stroke()
+
+  context.beginPath()
+  context.arc(0, 0, 4.8, 0, Math.PI * 2)
+  context.fillStyle = '#da6287'
+  context.fill()
+  context.strokeStyle = 'rgba(142, 51, 82, 0.85)'
+  context.lineWidth = 0.7
   context.stroke()
 
   context.restore()
 }
 
-// Engraved champagne-gold foil with jaali lattice, lotus mandala and prompt
+// Engraved blush-pink royal foil with jaali lattice, lotus mandala and prompt
 function paintScratchCover(context, width, height) {
   context.globalCompositeOperation = 'source-over'
 
-  // Base satin gold
+  // Base pastel blush-pink foil
   const foil = context.createLinearGradient(0, 0, width, height)
-  foil.addColorStop(0, '#f0dec8')
-  foil.addColorStop(0.35, '#dcbd98')
-  foil.addColorStop(0.66, '#eed8bd')
-  foil.addColorStop(1, '#cfa97f')
+  foil.addColorStop(0, '#feecee')
+  foil.addColorStop(0.38, '#fddce2')
+  foil.addColorStop(0.68, '#fee2e7')
+  foil.addColorStop(1, '#f8c3cf')
   context.fillStyle = foil
   context.fillRect(0, 0, width, height)
 
-  // Diagonal satin sheen
+  // Soft diagonal satin sheen
   const sheen = context.createLinearGradient(0, height * 0.1, width, height * 0.9)
-  sheen.addColorStop(0, 'rgba(255, 250, 242, 0)')
-  sheen.addColorStop(0.45, 'rgba(255, 250, 242, 0.3)')
-  sheen.addColorStop(0.55, 'rgba(255, 250, 242, 0.08)')
-  sheen.addColorStop(1, 'rgba(255, 250, 242, 0)')
+  sheen.addColorStop(0, 'rgba(255, 250, 252, 0)')
+  sheen.addColorStop(0.45, 'rgba(255, 250, 252, 0.34)')
+  sheen.addColorStop(0.55, 'rgba(255, 250, 252, 0.1)')
+  sheen.addColorStop(1, 'rgba(255, 250, 252, 0)')
   context.fillStyle = sheen
   context.fillRect(0, 0, width, height)
 
@@ -173,7 +179,7 @@ function paintScratchCover(context, width, height) {
   context.clip()
 
   const step = 15
-  context.strokeStyle = 'rgba(98, 60, 32, 0.15)'
+  context.strokeStyle = 'rgba(182, 88, 118, 0.17)'
   context.lineWidth = 0.7
   context.beginPath()
   for (let i = -height; i < width + height; i += step) {
@@ -184,7 +190,7 @@ function paintScratchCover(context, width, height) {
   }
   context.stroke()
 
-  context.fillStyle = 'rgba(255, 250, 242, 0.5)'
+  context.fillStyle = 'rgba(255, 250, 252, 0.72)'
   for (let y = 0; y < height; y += step * 2) {
     for (let x = ((y / (step * 2)) % 2) * step; x < width; x += step * 2) {
       drawDiamond(context, x, y, 1.6)
@@ -193,67 +199,71 @@ function paintScratchCover(context, width, height) {
   }
   context.restore()
 
-  // Fine grain
-  for (let index = 0; index < 220; index += 1) {
+  // Fine foil grain
+  for (let index = 0; index < 200; index += 1) {
     context.fillStyle =
-      index % 2 === 0 ? 'rgba(255, 251, 244, 0.26)' : 'rgba(124, 82, 42, 0.1)'
+      index % 2 === 0 ? 'rgba(255, 251, 252, 0.3)' : 'rgba(182, 88, 118, 0.08)'
     context.fillRect(Math.random() * width, Math.random() * height, 1.2, 1.2)
   }
 
-  // Triple engraved arch borders
+  // Triple engraved rose-pink & ivory arch borders
   context.save()
-  context.strokeStyle = 'rgba(98, 60, 32, 0.5)'
+  context.strokeStyle = 'rgba(176, 86, 114, 0.5)'
   context.lineWidth = 1.1
   drawArchPath(context, 8, 8, width - 16, height - 16, 4)
   context.stroke()
 
-  context.strokeStyle = 'rgba(255, 250, 242, 0.7)'
-  context.lineWidth = 0.9
+  context.strokeStyle = 'rgba(255, 248, 250, 0.88)'
+  context.lineWidth = 1
   drawArchPath(context, 12, 12, width - 24, height - 24, 3)
   context.stroke()
 
-  context.setLineDash([2, 3])
-  context.strokeStyle = 'rgba(98, 60, 32, 0.4)'
-  context.lineWidth = 0.8
+  context.setLineDash([1.6, 3.8])
+  context.lineCap = 'round'
+  context.strokeStyle = 'rgba(166, 72, 102, 0.52)'
+  context.lineWidth = 1
   drawArchPath(context, 17, 17, width - 34, height - 34, 3)
   context.stroke()
   context.restore()
 
-  // Crest diamonds
+  // Rose crest diamonds
   const cx = width / 2
-  context.fillStyle = 'rgba(98, 60, 32, 0.6)'
+  context.fillStyle = '#e77196'
+  context.strokeStyle = 'rgba(154, 58, 90, 0.65)'
+  context.lineWidth = 0.7
   for (const dy of [30, height - 26]) {
-    drawDiamond(context, cx, dy, 4)
+    drawDiamond(context, cx, dy, 4.2)
     context.fill()
+    context.stroke()
   }
 
-  // Lotus mandala
+  // Pink & ivory lotus mandala
   drawLotusMandala(context, cx, height * 0.37)
 
-  // Soft plaque behind the prompt for legibility
-  const plaqueW = Math.min(width - 56, 150)
+  // Soft ivory-rose plaque behind the prompt
+  const plaqueW = Math.min(width - 52, 154)
   const plaqueY = height * 0.64
   context.save()
-  context.fillStyle = 'rgba(253, 246, 234, 0.55)'
-  context.strokeStyle = 'rgba(98, 60, 32, 0.35)'
-  context.lineWidth = 0.8
+  context.fillStyle = 'rgba(255, 248, 249, 0.92)'
+  context.strokeStyle = 'rgba(176, 86, 114, 0.42)'
+  context.lineWidth = 0.85
   context.beginPath()
-  context.roundRect?.(cx - plaqueW / 2, plaqueY - 24, plaqueW, 48, 14)
+  context.roundRect?.(cx - plaqueW / 2, plaqueY - 24, plaqueW, 48, 15)
   if (!context.roundRect) context.rect(cx - plaqueW / 2, plaqueY - 24, plaqueW, 48)
   context.fill()
   context.stroke()
   context.restore()
 
-  // Prompt copy
+  // Prompt copy in deep berry-rose
   context.textAlign = 'center'
   context.textBaseline = 'middle'
-  context.fillStyle = '#4a2a16'
+  context.fillStyle = '#8e3352'
   context.font = `600 9.5px ${SERIF}`
   if ('letterSpacing' in context) context.letterSpacing = '2.4px'
   context.fillText('SCRATCH TO REVEAL', cx + 1, plaqueY - 8)
   if ('letterSpacing' in context) context.letterSpacing = '0px'
 
-  context.fillStyle = 'rgba(74, 42, 22, 0.9)'
+  context.fillStyle = '#8e3352'
   context.font = `italic 13px ${SERIF}`
   context.fillText('a royal surprise awaits', cx, plaqueY + 10)
 }
@@ -450,7 +460,7 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
           className="scratch-reveal__foil"
           role="img"
           tabIndex={0}
-          aria-label="Scratch the champagne gold foil to reveal the image. Press Enter to reveal."
+          aria-label="Scratch the blush pink foil to reveal the image. Press Enter to reveal."
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -552,7 +562,7 @@ function ScratchSection({ imageSrc, imageAlt }) {
           </h2>
 
           <p className="scratch-section__description" data-scratch-line="description">
-            Gently brush away the champagne gold foil to unveil a cherished memory.
+            Gently brush away the blush rose foil to unveil a cherished memory.
           </p>
         </div>
 

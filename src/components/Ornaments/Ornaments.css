@@ -22,17 +22,6 @@
   --flora: var(--gold);
 }
 
-/* double frame, like a printed card */
-.card-page::before,
-.card-page::after {
-  position: absolute;
-  z-index: -1;
-  content: '';
-  pointer-events: none;
-}
-.card-page::before { inset: 12px; border: 1px solid var(--line); }
-.card-page::after { inset: 18px; border: 1px solid var(--line-soft); }
-
 .card-corner {
   position: absolute;
   z-index: 0;

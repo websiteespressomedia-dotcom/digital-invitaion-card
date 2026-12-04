@@ -70,139 +70,7 @@ function JharokhaCrown() {
   )
 }
 
-/** Vintage royal tourer (Phantom-style): long hood, sweeping fenders, big lamps, spirit-of-ecstasy mascot. */
-function RoyalCar() {
-  const spokes = Array.from({ length: 12 }, (_, i) => i * 30)
-
-  const Wheel = ({ cx }) => (
-    <g>
-      <circle cx={cx} cy="88" r="19" fill="#422514" fillOpacity="0.16" />
-      <circle cx={cx} cy="88" r="16" stroke="#422514" strokeWidth="3.4" fill="none" />
-      <circle cx={cx} cy="88" r="12.500" fill="#f7ead4" stroke="#94693a" strokeWidth="0.8" />
-      {spokes.map((deg) => (
-        <line
-          key={deg}
-          x1={cx}
-          y1="82.500"
-          x2={cx}
-          y2="76.500"
-          stroke="#94693a"
-          strokeWidth="0.7"
-          transform={`rotate(${deg} ${cx} 88)`}
-        />
-      ))}
-      <circle cx={cx} cy="88" r="5.500" fill="url(#rcMetal)" stroke="#94693a" strokeWidth="0.9" />
-      <circle cx={cx} cy="88" r="1.800" fill="#94693a" />
-    </g>
-  )
-
-  return (
-    <svg
-      className="transportation__car-svg"
-      viewBox="0 0 300 120"
-      fill="none"
-      role="img"
-      aria-label="Illustration of a vintage royal touring car"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <linearGradient id="rcMetal" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fffaf0" />
-          <stop offset="0.45" stopColor="#e6cf9f" />
-          <stop offset="1" stopColor="#b58a4c" />
-        </linearGradient>
-        <linearGradient id="rcBody" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fbf0dc" />
-          <stop offset="1" stopColor="#e3c9a1" />
-        </linearGradient>
-      </defs>
-
-      {/* Ground shadow and road */}
-      <ellipse cx="152" cy="106" rx="124" ry="4" fill="#422514" fillOpacity="0.12" />
-      <path className="transportation__car-road" d="M4 111H296" stroke="#b0884e" strokeWidth="1.2" strokeDasharray="6 7" strokeLinecap="round" />
-
-      {/* Body tub */}
-      <path
-        d="M40 90V74C40 68 46 64 54 64H172L178 58L250 56C258 56 262 62 262 70V90Z"
-        fill="url(#rcBody)"
-        stroke="#94693a"
-        strokeWidth="1.2"
-        strokeLinejoin="round"
-      />
-      {/* Belt line, door seams, handle */}
-      <path d="M58 77L258 73" stroke="#94693a" strokeWidth="0.8" strokeOpacity="0.7" />
-      <path d="M126 64V86M160 64V86" stroke="#94693a" strokeWidth="0.8" strokeOpacity="0.7" />
-      <path d="M146 72H153" stroke="#94693a" strokeWidth="1.2" strokeLinecap="round" />
-      <rect x="37" y="72" width="4" height="7" rx="1.500" fill="#b58a4c" />
-
-      {/* Folded hood behind the seats */}
-      <path
-        d="M104 64C104 48 122 42 142 48C148 52 150 58 150 64Z"
-        fill="#d9bb82"
-        stroke="#94693a"
-        strokeWidth="1"
-        strokeLinejoin="round"
-      />
-      <path d="M112 62C114 52 124 48 136 51" stroke="#fff6dd" strokeWidth="0.8" strokeOpacity="0.8" />
-
-      {/* Windscreen */}
-      <path d="M174 61L184 34H188L180 61Z" fill="#fffaf0" fillOpacity="0.55" stroke="#94693a" strokeWidth="1.1" strokeLinejoin="round" />
-
-      {/* Running board */}
-      <rect x="124" y="90" width="62" height="3.500" rx="1.700" fill="url(#rcMetal)" stroke="#94693a" strokeWidth="0.8" />
-
-      {/* Wheels sit behind the fenders */}
-      <Wheel cx="80" />
-      <Wheel cx="224" />
-
-      {/* Rear fender */}
-      <path
-        d="M28 92C30 68 54 58 80 58C108 58 124 72 126 92L116 92C110 78 98 68 80 68C62 68 50 78 44 92Z"
-        fill="url(#rcMetal)"
-        stroke="#94693a"
-        strokeWidth="1.100"
-        strokeLinejoin="round"
-      />
-      <path d="M40 76C48 66 62 62 80 62" stroke="#fffaf0" strokeWidth="1" strokeOpacity="0.9" strokeLinecap="round" />
-
-      {/* Front fender */}
-      <path
-        d="M182 92C184 68 204 58 228 58C250 58 264 72 266 92L254 92C250 78 242 68 224 68C206 68 194 78 192 92Z"
-        fill="url(#rcMetal)"
-        stroke="#94693a"
-        strokeWidth="1.100"
-        strokeLinejoin="round"
-      />
-      <path d="M196 76C204 66 216 62 232 63" stroke="#fffaf0" strokeWidth="1" strokeOpacity="0.9" strokeLinecap="round" />
-
-      {/* Radiator shell and grille */}
-      <path
-        d="M262 56H270C272 56 273 58 273 60V89H262Z"
-        fill="url(#rcMetal)"
-        stroke="#94693a"
-        strokeWidth="1.100"
-        strokeLinejoin="round"
-      />
-      <path d="M264.500 61V86M267.500 61V86M270.500 61V86" stroke="#94693a" strokeWidth="0.7" strokeOpacity="0.8" />
-      <rect x="261" y="91" width="15" height="3.200" rx="1.600" fill="url(#rcMetal)" stroke="#94693a" strokeWidth="0.8" />
-
-      {/* Spirit of ecstasy */}
-      <path
-        d="M266 56C267 50 270 46 274 44C278 42 281 42 283 43C280 45 277 46 275 49C274 51 273 54 273 56Z"
-        fill="#d9bb82"
-        stroke="#94693a"
-        strokeWidth="0.9"
-        strokeLinejoin="round"
-      />
-
-      {/* Great round headlamp */}
-      <path d="M252 59V57" stroke="#94693a" strokeWidth="1.500" strokeLinecap="round" />
-      <circle cx="252" cy="49" r="8.500" fill="url(#rcMetal)" stroke="#94693a" strokeWidth="1.100" />
-      <circle cx="252" cy="49" r="5" fill="#fffbea" stroke="#94693a" strokeWidth="0.8" />
-      <circle cx="250.500" cy="47.500" r="1.400" fill="#ffffff" />
-    </svg>
-  )
-}
+const ROYAL_CAR_IMAGE = '/images/gallery/golden-royal-car.png'
 
 function Transportation({
   venue = DEFAULT_DETAILS.venue,
@@ -310,7 +178,12 @@ function Transportation({
 
         {/* The royal car drives in from the pick-up point */}
         <div data-transport-line className="transportation__car">
-          <RoyalCar />
+          <img
+            className="transportation__car-image"
+            src={ROYAL_CAR_IMAGE}
+            alt="Illustration of a vintage royal touring car"
+            draggable="false"
+          />
         </div>
 
         <div data-transport-line className="transportation__stop">

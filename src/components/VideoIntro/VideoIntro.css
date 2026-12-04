@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+/* ==========================================================================
+   VideoIntro: Full-screen video opener replacing the initial envelope screen.
+   Displays couple names inside the arch before tap, fades them smoothly as
+   the jewelry box opens, and cross-fades cleanly into WeddingStage at end.
+   ========================================================================== */
+
+.video-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  background: #f5d6cc;
+  opacity: 1;
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.video-intro--fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video-intro__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+}
+
+/* Hide any WebKit/Safari shadow DOM media controls just in case */
+.video-intro__video::-webkit-media-controls,
+.video-intro__video::-webkit-media-controls-enclosure,
+.video-intro__video::-webkit-media-controls-panel,
+.video-intro__video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+.video-intro__trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 24px 10%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.video-intro__trigger:focus-visible {
+  outline: 3px solid #a77f59;
+  outline-offset: -6px;
+}
+
+.video-intro--playing .video-intro__trigger,
+.video-intro--fading .video-intro__trigger {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Couple names positioned cleanly inside the golden arch above the closed box */
+.video-intro__names-wrap {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  display: flex;
+  width: 64%;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 650ms ease-out,
+    transform 650ms ease-out,
+    visibility 0s linear 0s;
+}
+
+.video-intro--playing .video-intro__names-wrap,
+.video-intro--fading .video-intro__names-wrap {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -12px);
+  transition:
+    opacity 650ms ease-out,
+    transform 650ms ease-out,
+    visibility 0s linear 650ms;
+}
+
+.video-intro__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #5e3b24;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(8.5px, 2.2vw, 10px);
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.video-intro__eyebrow i {
+  display: block;
+  width: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 86, 48, 0.65), transparent);
+}
+
+.video-intro__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #422514;
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+.video-intro__name {
+  display: block;
+  font-size: clamp(27px, 7.2vw, 33px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 0 1px 12px rgba(255, 248, 242, 0.72);
+}
+
+.video-intro__amp {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 3px 0;
+  color: #7c5630;
+}
+
+.video-intro__amp i {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 86, 48, 0.65), transparent);
+}
+
+.video-intro__amp b {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(15px, 4vw, 18px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.video-intro__hint {
+  margin: 0;
+  padding: 7px 18px;
+  border: 1px solid rgba(176, 136, 78, 0.38);
+  border-radius: 999px;
+  background: rgba(255, 250, 244, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #6b492c;
+  font-family: var(--font-body, Arial, sans-serif);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-align: center;
+  pointer-events: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.video-intro--playing .video-intro__hint,
+.video-intro--fading .video-intro__hint {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (max-width: 360px) {
+  .video-intro__names-wrap {
+    top: 17%;
+    width: 70%;
+  }
+
+  .video-intro__name {
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-intro {
+    transition-duration: 250ms;
+  }
+
+  .video-intro__names-wrap {
+    transition-duration: 200ms;
+  }
+
+  .video-intro__hint {
+    transition: none;
+  }
+}

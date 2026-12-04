@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { RoyalCornerBrackets, RoyalFiligreeDivider } from '../Ornaments/RoyalOrnaments.jsx'
 import './RSVPForm.css'
 import { calendarConfig } from '../../data/addToCalendarConfig'
 
@@ -11,75 +12,55 @@ const INITIAL_FORM = {
   message: '',
 }
 
-function CherubPattern() {
-  const positions = [
-    'translate(12 72) rotate(-12)',
-    'translate(290 190) rotate(14)',
-    'translate(8 390) rotate(-8)',
-    'translate(276 565) rotate(12)',
-    'translate(125 735) rotate(-6)',
-  ]
-
+/** Kalash finial + cusped Mughal arch crown (shared with the other sections). */
+function JharokhaCrown() {
   return (
     <svg
-      className="rsvp-section__artwork"
-      viewBox="0 0 390 850"
-      preserveAspectRatio="none"
+      className="rsvp-section__crown"
+      viewBox="0 0 220 58"
       fill="none"
       aria-hidden="true"
     >
-      {positions.map((position, index) => (
-        <g
-          key={position}
-          transform={position}
-          className="rsvp-section__cherub"
-        >
-          <g stroke="currentColor" strokeWidth="1.05" strokeLinecap="round" strokeLinejoin="round">
-            {/* Wings */}
-            <path d="M31 38C12 10 -6 8 2 32C8 48 19 49 31 43C14 42 10 32 9 24" />
-            <path d="M39 36C55 6 77 8 68 33C62 48 50 48 39 42C56 40 61 29 61 22" />
-
-            {/* Head and hair */}
-            <circle cx="35" cy="25" r="8" />
-            <path d="M27 24C28 13 42 12 44 24C40 19 33 19 27 24Z" />
-
-            {/* Body, arm and legs */}
-            <path d="M30 35C26 44 27 55 35 60C44 54 45 44 40 35Z" />
-            <path d="M29 42L17 52M41 42L53 47" />
-            <path d="M33 59L25 69M38 59L46 67" />
-            <path d="M24 51Q14 55 11 49M51 46Q60 41 64 47" />
-          </g>
-
-          {/* Little floating envelope */}
-          <g transform="translate(63 51)" stroke="currentColor" strokeWidth="1" strokeLinejoin="round">
-            <rect x="0" y="0" width="29" height="20" rx="1" />
-            <path d="M1 2L14.5 12L28 2M1 19L10 11M28 19L19 11" />
-          </g>
-
-          {index % 2 === 0 && (
-            <path
-              d="M93 31C111 20 125 25 140 16"
-              stroke="currentColor"
-              strokeWidth=".8"
-              strokeDasharray="2 5"
-              opacity=".7"
-            />
-          )}
-        </g>
-      ))}
-      <g
+      <circle cx="110" cy="3" r="1.6" fill="currentColor" />
+      <path
+        d="M110 5C114 9 115 12 110 16C105 12 106 9 110 5Z"
         fill="currentColor"
-        opacity=".5"
-        fontFamily="Georgia, serif"
-        fontStyle="italic"
-        fontSize="12"
-        letterSpacing="2"
-      >
-        <text x="270" y="115" transform="rotate(-17 270 115)">Digital</text>
-        <text x="22" y="305" transform="rotate(-18 22 305)">Yes</text>
-        <text x="274" y="460" transform="rotate(-18 274 460)">The</text>
-        <text x="34" y="650" transform="rotate(-16 34 650)">Digital</text>
-      </g>
+        fillOpacity="0.35"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      />
+      <path
+        d="M104 18H116C117 22 114.5 25 110 25C105.5 25 103 22 104 18Z"
+        fill="currentColor"
+        fillOpacity="0.18"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      />
+      <circle cx="110" cy="21" r="1.4" fill="currentColor" />
+      <path
+        d="M14 55C30 42 48 38 64 43C74 33 92 28 110 28C128 28 146 33 156 43C172 38 190 42 206 55"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeOpacity="0.78"
+        strokeLinecap="round"
+      />
+      <path
+        d="M32 55C48 46 62 45 74 47C88 40 100 38 110 38C120 38 132 40 146 47C158 45 172 46 188 55"
+        stroke="currentColor"
+        strokeWidth="0.7"
+        strokeDasharray="2.5 3"
+        strokeOpacity="0.55"
+        strokeLinecap="round"
+      />
+      <circle cx="64" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
+      <circle cx="156" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
+      <path
+        d="M110 41L113 46L110 51L107 46Z"
+        fill="currentColor"
+        fillOpacity="0.3"
+        stroke="currentColor"
+        strokeWidth="0.7"
+      />
     </svg>
   )
 }
@@ -294,6 +275,85 @@ function GateTransition({ isGateOpen }) {
   )
 }
 
+function RoyalThanksCrest() {
+  return (
+    <div className="rsvp-royal-seal" aria-hidden="true">
+      <div className="rsvp-royal-seal__halo" />
+
+      <svg
+        className="rsvp-royal-seal__mandala"
+        viewBox="0 0 120 120"
+        fill="none"
+      >
+        <circle
+          cx="60"
+          cy="60"
+          r="52"
+          stroke="currentColor"
+          strokeWidth="0.7"
+          strokeDasharray="2.5 4"
+          strokeOpacity="0.6"
+        />
+        <g stroke="currentColor" strokeWidth="0.8" strokeOpacity="0.65">
+          <path d="M60 4L63 14L60 18L57 14Z" fill="currentColor" fillOpacity="0.16" />
+          <path d="M60 116L63 106L60 102L57 106Z" fill="currentColor" fillOpacity="0.16" />
+          <path d="M4 60L14 57L18 60L14 63Z" fill="currentColor" fillOpacity="0.16" />
+          <path d="M116 60L106 57L102 60L106 63Z" fill="currentColor" fillOpacity="0.16" />
+          <path d="M20.4 20.4L29.6 25.4L30.3 30.3L25.4 29.6Z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M99.6 99.6L90.4 94.6L89.7 89.7L94.6 90.4Z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M99.6 20.4L94.6 29.6L89.7 30.3L90.4 25.4Z" fill="currentColor" fillOpacity="0.14" />
+          <path d="M20.4 99.6L25.4 90.4L30.3 89.7L29.6 94.6Z" fill="currentColor" fillOpacity="0.14" />
+        </g>
+      </svg>
+
+      <svg
+        className="rsvp-royal-seal__lotus"
+        viewBox="0 0 80 80"
+        fill="none"
+      >
+        <circle cx="40" cy="40" r="28" fill="#fffaf3" fillOpacity="0.85" stroke="currentColor" strokeWidth="1" />
+        <circle cx="40" cy="40" r="23.5" stroke="currentColor" strokeWidth="0.65" strokeOpacity="0.55" />
+        <path
+          d="M40 20C44 26 46 31 40 38C34 31 36 26 40 20Z"
+          fill="currentColor"
+          fillOpacity="0.22"
+          stroke="currentColor"
+          strokeWidth="0.95"
+        />
+        <path
+          d="M40 38C47 32 54 32 56 38C51 42 45 42 40 38Z"
+          fill="currentColor"
+          fillOpacity="0.18"
+          stroke="currentColor"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M40 38C33 32 26 32 24 38C29 42 35 42 40 38Z"
+          fill="currentColor"
+          fillOpacity="0.18"
+          stroke="currentColor"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M28 45C33 49 47 49 52 45C48 53 32 53 28 45Z"
+          fill="currentColor"
+          fillOpacity="0.2"
+          stroke="currentColor"
+          strokeWidth="0.85"
+        />
+        <path
+          d="M40 49L43.5 54L40 59L36.5 54Z"
+          fill="currentColor"
+          fillOpacity="0.45"
+          stroke="currentColor"
+          strokeWidth="0.7"
+        />
+        <circle cx="40" cy="39.5" r="2" fill="currentColor" />
+      </svg>
+    </div>
+  )
+}
+
 function ThankYouPage({
   attendance,
   coupleNames,
@@ -303,66 +363,110 @@ function ThankYouPage({
 }) {
   return (
     <div className="rsvp-welcome-page" role="status">
-      <div className="rsvp-welcome-page__pattern" aria-hidden="true" />
-      <div className="rsvp-welcome-page__content">
-        <span className="rsvp-welcome-page__ornament">✧</span>
-
-        <p className="rsvp-welcome-page__eyebrow">
-          WITH HEARTFELT THANKS
-        </p>
-
-        <h2>
-          Thank you for your
-          <span>gracious response.</span>
-        </h2>
-
-        <p className="rsvp-welcome-page__message">
-          {attendance === 'yes'
-            ? 'We are delighted that you will be celebrating with us.'
-            : 'Thank you for letting us know. You will be missed on our special day.'}
-        </p>
-
-        <p className="rsvp-welcome-page__story">
-          Thank you for being part of our story.
-          <span>We look forward to welcoming you on:</span>
-        </p>
-
-        <p className="rsvp-welcome-page__date">{eventDate}</p>
-
-        <h3 className="rsvp-welcome-page__names">{coupleNames}</h3>
-
-        <div className="rsvp-welcome-page__actions">
-          <button
-            type="button"
-            className="rsvp-welcome-page__button"
-            onClick={onAddToCalendar}
-          >
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <rect x="3" y="4.5" width="14" height="13" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
-              <path d="M6.5 2.5V6M13.5 2.5V6M3 8H17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-              <path d="M10 10.5V15M7.5 13H12.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-            </svg>
-            <span>Add to Calendar</span>
-          </button>
-
-          <button
-            type="button"
-            className="rsvp-welcome-page__button"
-            onClick={onViewOnMap}
-          >
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M16 8.2C16 12.7 10 18 10 18S4 12.7 4 8.2a6 6 0 1 1 12 0Z" stroke="currentColor" strokeWidth="1.3" />
-              <circle cx="10" cy="8" r="2" stroke="currentColor" strokeWidth="1.3" />
-            </svg>
-            <span>View on Map</span>
-          </button>
-        </div>
-
-        <p className="rsvp-welcome-page__closing">
-          Should your circumstances change, we would be most grateful
-          if you could notify us at your earliest convenience.
-        </p>
+      <div className="rsvp-royal-motes" aria-hidden="true">
+        <span className="rsvp-royal-mote rsvp-royal-mote--1">✦</span>
+        <span className="rsvp-royal-mote rsvp-royal-mote--2">✧</span>
+        <span className="rsvp-royal-mote rsvp-royal-mote--3">✦</span>
+        <span className="rsvp-royal-mote rsvp-royal-mote--4">✧</span>
+        <span className="rsvp-royal-mote rsvp-royal-mote--5">✦</span>
+        <span className="rsvp-royal-mote rsvp-royal-mote--6">✧</span>
       </div>
+
+      <article className="rsvp-royal-card">
+        <div className="rsvp-royal-card__jaali" aria-hidden="true" />
+
+        <svg
+          className="rsvp-royal-card__arch-svg"
+          viewBox="0 0 340 620"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            className="rsvp-royal-card__arch-line"
+            d="M12 608V180C12 88 74 36 122 24C144 18 158 10 170 6C182 10 196 18 218 24C266 36 328 88 328 180V608Z"
+          />
+          <path
+            className="rsvp-royal-card__arch-inner"
+            d="M19 601V182C19 95 78 44 125 32C146 26 160 18 170 14C180 18 194 26 215 32C262 44 321 95 321 182V601Z"
+          />
+        </svg>
+
+        <RoyalCornerBrackets corners={['bl', 'br']} />
+
+        <div className="rsvp-welcome-page__content">
+          <div className="rsvp-royal-reveal rsvp-royal-reveal--1">
+            <RoyalThanksCrest />
+          </div>
+
+          <p className="rsvp-welcome-page__eyebrow rsvp-royal-reveal rsvp-royal-reveal--2">
+            <i aria-hidden="true" />
+            <span>WITH ROYAL GRATITUDE</span>
+            <i aria-hidden="true" />
+          </p>
+
+          <h2 className="rsvp-welcome-page__title rsvp-royal-reveal rsvp-royal-reveal--3">
+            Heartfelt Thanks
+            <span>for your gracious response</span>
+          </h2>
+
+          <p className="rsvp-welcome-page__message rsvp-royal-reveal rsvp-royal-reveal--4">
+            {attendance === 'yes'
+              ? 'Your presence will grace our celebration with endless joy, warmth, and cherished memories.'
+              : 'Thank you kindly for letting us know. Though you will be dearly missed, we hold your warm wishes close to our hearts.'}
+          </p>
+
+          <div className="rsvp-welcome-page__divider rsvp-royal-reveal rsvp-royal-reveal--5">
+            <RoyalFiligreeDivider />
+          </div>
+
+          <div className="rsvp-welcome-page__date-block rsvp-royal-reveal rsvp-royal-reveal--6">
+            <span className="rsvp-welcome-page__date-label">
+              {attendance === 'yes'
+                ? 'WE LOOK FORWARD TO WELCOMING YOU ON'
+                : 'OUR WEDDING CELEBRATION'}
+            </span>
+            <span className="rsvp-welcome-page__date-pill">{eventDate}</span>
+          </div>
+
+          <h3 className="rsvp-welcome-page__names rsvp-royal-reveal rsvp-royal-reveal--7">
+            <i aria-hidden="true">✦</i>
+            <span>{coupleNames}</span>
+            <i aria-hidden="true">✦</i>
+          </h3>
+
+          <div className="rsvp-welcome-page__actions rsvp-royal-reveal rsvp-royal-reveal--8">
+            <button
+              type="button"
+              className="rsvp-welcome-page__button rsvp-welcome-page__button--primary"
+              onClick={onAddToCalendar}
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3" y="4.5" width="14" height="13" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
+                <path d="M6.5 2.5V6M13.5 2.5V6M3 8H17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                <path d="M10 10.5V15M7.5 13H12.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+              </svg>
+              <span>Add to Calendar</span>
+            </button>
+
+            <button
+              type="button"
+              className="rsvp-welcome-page__button rsvp-welcome-page__button--secondary"
+              onClick={onViewOnMap}
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M16 8.2C16 12.7 10 18 10 18S4 12.7 4 8.2a6 6 0 1 1 12 0Z" stroke="currentColor" strokeWidth="1.3" />
+                <circle cx="10" cy="8" r="2" stroke="currentColor" strokeWidth="1.3" />
+              </svg>
+              <span>View on Map</span>
+            </button>
+          </div>
+
+          <p className="rsvp-welcome-page__closing rsvp-royal-reveal rsvp-royal-reveal--9">
+            Should your plans change at any time, we would be most grateful if
+            you could notify us at your earliest convenience.
+          </p>
+        </div>
+      </article>
     </div>
   )
 }
@@ -534,16 +638,25 @@ function RSVPForm({
       ) : (
         <>
           <div className="rsvp-section__pearl-edge" aria-hidden="true" />
-          <CherubPattern />
 
           <header className="rsvp-section__header">
+            <div className="rsvp-section__crest">
+              <JharokhaCrown />
+            </div>
+
+            <p className="rsvp-section__eyebrow">
+              <i aria-hidden="true" />
+              KINDLY REPLY
+              <i aria-hidden="true" />
+            </p>
+
             <h2 className="rsvp-section__title">RSVP</h2>
 
             <p className="rsvp-section__intro">
               Nothing would make us happier than celebrating this day
               surrounded by our favourite people. Please let us know
-              whether you'll be able to join us by <br />
-              <strong> {replyBy}.</strong>
+              whether you&apos;ll be able to join us by{' '}
+              <strong>{replyBy}.</strong>
             </p>
           </header>
 
@@ -732,8 +845,12 @@ function RSVPForm({
               <span aria-hidden="true">✦</span>
             </button>
 
+            <div className="rsvp-form__divider rsvp-reveal-item" aria-hidden="true">
+              <RoyalFiligreeDivider />
+            </div>
+
             <p className="rsvp-form__footer rsvp-reveal-item">
-              WITH LOVE & WARMEST WISHES
+              WITH LOVE &amp; WARMEST WISHES <span aria-hidden="true">✦</span>
             </p>
           </form>
         </div>

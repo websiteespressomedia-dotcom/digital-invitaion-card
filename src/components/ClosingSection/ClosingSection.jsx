@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { RoyalFiligreeDivider } from '../Ornaments/RoyalOrnaments.jsx'
 import './ClosingSection.css'
 
+/** Antique-gold wax seal with a cream monogram. */
 function WaxSealBadge({ monogram = 'B & G' }) {
   return (
     <div className="closing-seal" role="img" aria-label={`Wedding wax seal ${monogram}`}>
@@ -11,30 +13,13 @@ function WaxSealBadge({ monogram = 'B & G' }) {
         aria-hidden="true"
       >
         <defs>
-          <radialGradient id="closing-wax-fill" cx="34%" cy="25%" r="78%">
-            <stop offset="0%" stopColor="#fffdf5" />
-            <stop offset="34%" stopColor="#f0e5d2" />
-            <stop offset="72%" stopColor="#d4bea0" />
-            <stop offset="100%" stopColor="#f7eedf" />
+          <radialGradient id="closing-wax-fill" cx="38%" cy="30%" r="80%">
+            <stop offset="0%" stopColor="#c9a066" />
+            <stop offset="100%" stopColor="#9c7040" />
           </radialGradient>
-          <linearGradient id="closing-wax-edge" x1="18" y1="15" x2="103" y2="110">
-            <stop stopColor="#fffdf7" />
-            <stop offset=".48" stopColor="#c7ad89" />
-            <stop offset="1" stopColor="#fff8eb" />
-          </linearGradient>
-          <filter id="closing-wax-shadow" x="-20%" y="-20%" width="140%" height="150%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="2.1" />
-            <feOffset dy="2" />
-            <feComponentTransfer>
-              <feFuncA type="linear" slope=".2" />
-            </feComponentTransfer>
-            <feMerge>
-              <feMergeNode />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
+        {/* Hand-poured wax edge */}
         <path
           d="M60 5
              C66 8 70 5 75 9
@@ -55,72 +40,78 @@ function WaxSealBadge({ monogram = 'B & G' }) {
              C40 12 46 10 52 12
              C55 7 58 6 60 5Z"
           fill="url(#closing-wax-fill)"
-          stroke="url(#closing-wax-edge)"
-          strokeWidth="2.2"
-          filter="url(#closing-wax-shadow)"
         />
 
-        <path
-          d="M31 39C37 24 48 18 61 19C76 20 87 32 89 46"
-          stroke="#fffaf0"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          opacity=".9"
-        />
-        <path
-          d="M35 78C43 88 54 92 66 89"
-          stroke="#b69a75"
-          strokeWidth=".9"
-          strokeLinecap="round"
-          opacity=".48"
-        />
+        {/* Pressed inner ring */}
+        <circle cx="60" cy="58" r="30" stroke="#f3e2c0" strokeWidth="0.9" strokeOpacity="0.65" />
+        <circle cx="60" cy="58" r="27" stroke="#f3e2c0" strokeWidth="0.6" strokeOpacity="0.4" strokeDasharray="1.5 2.5" />
+
         <text
           x="60"
-          y="64"
+          y="65"
           textAnchor="middle"
-          fill="#a58a68"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontSize={monogram.length > 5 ? '15' : '20'}
-          letterSpacing=".35"
+          fill="#fff3dc"
+          fontFamily="'Playfair Display', Georgia, serif"
+          fontStyle="italic"
+          fontSize={monogram.length > 5 ? '16' : '21'}
+          letterSpacing=".4"
         >
           {monogram}
         </text>
-        <path d="M28 37C32 29 39 23 47 21M92 77C87 86 80 91 71 93" stroke="#fffdf6" strokeWidth="1.5" strokeLinecap="round" opacity=".72" />
       </svg>
     </div>
   )
 }
 
-function TopFloralOrnament() {
+/** Kalash finial + cusped Mughal arch crown (shared with the other sections). */
+function JharokhaCrown() {
   return (
     <svg
-      className="closing-section__floral"
-      viewBox="0 0 390 116"
-      preserveAspectRatio="xMidYMid meet"
+      className="closing-section__crown"
+      viewBox="0 0 220 58"
       fill="none"
       aria-hidden="true"
     >
-      <g stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M0 95C44 89 57 52 93 45C120 40 140 62 166 61C181 60 188 47 195 31C202 47 209 60 224 61C250 62 270 40 297 45C333 52 346 89 390 95" />
-        <path d="M195 31C184 21 184 11 195 5C206 11 206 21 195 31Z" />
-        <path d="M195 31C178 26 168 31 164 45C178 49 190 42 195 31Z" />
-        <path d="M195 31C212 26 222 31 226 45C212 49 200 42 195 31Z" />
-        <path d="M195 31V76" />
-        <path d="M92 45C78 28 65 31 61 45C74 54 86 53 92 45Z" />
-        <path d="M95 46C107 23 123 25 128 39C117 53 103 55 95 46Z" />
-        <path d="M298 45C312 28 325 31 329 45C316 54 304 53 298 45Z" />
-        <path d="M295 46C283 23 267 25 262 39C273 53 287 55 295 46Z" />
-        <path d="M145 57C135 42 124 43 120 55C130 64 140 64 145 57Z" />
-        <path d="M245 57C255 42 266 43 270 55C260 64 250 64 245 57Z" />
-        <path d="M35 82C41 68 53 65 62 74C55 87 44 90 35 82Z" />
-        <path d="M355 82C349 68 337 65 328 74C335 87 346 90 355 82Z" />
-      </g>
-      <g fill="currentColor" opacity=".65">
-        <circle cx="91" cy="45" r="2" />
-        <circle cx="299" cy="45" r="2" />
-        <circle cx="145" cy="57" r="1.7" />
-        <circle cx="245" cy="57" r="1.7" />
-      </g>
+      <circle cx="110" cy="3" r="1.6" fill="currentColor" />
+      <path
+        d="M110 5C114 9 115 12 110 16C105 12 106 9 110 5Z"
+        fill="currentColor"
+        fillOpacity="0.35"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      />
+      <path
+        d="M104 18H116C117 22 114.500 25 110 25C105.500 25 103 22 104 18Z"
+        fill="currentColor"
+        fillOpacity="0.18"
+        stroke="currentColor"
+        strokeWidth="0.9"
+      />
+      <circle cx="110" cy="21" r="1.4" fill="currentColor" />
+      <path
+        d="M14 55C30 42 48 38 64 43C74 33 92 28 110 28C128 28 146 33 156 43C172 38 190 42 206 55"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeOpacity="0.78"
+        strokeLinecap="round"
+      />
+      <path
+        d="M32 55C48 46 62 45 74 47C88 40 100 38 110 38C120 38 132 40 146 47C158 45 172 46 188 55"
+        stroke="currentColor"
+        strokeWidth="0.7"
+        strokeDasharray="2.5 3"
+        strokeOpacity="0.55"
+        strokeLinecap="round"
+      />
+      <circle cx="64" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
+      <circle cx="156" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
+      <path
+        d="M110 41L113 46L110 51L107 46Z"
+        fill="currentColor"
+        fillOpacity="0.3"
+        stroke="currentColor"
+        strokeWidth="0.7"
+      />
     </svg>
   )
 }
@@ -130,7 +121,6 @@ function ClosingSection({
   groomName = 'Groom Name',
   weddingDate = 'Wedding Date',
   monogram,
-  credit = 'The Digital Yes',
 }) {
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef(null)
@@ -168,23 +158,17 @@ function ClosingSection({
       className={`card-page closing-section ${isVisible ? 'is-visible' : ''}`}
       aria-label="Wedding closing message"
     >
-      <div className="closing-section__top">
-        <TopFloralOrnament />
-      </div>
-
-      <div className="closing-section__watermarks" aria-hidden="true">
-        <span className="watermark watermark--one">The</span>
-        <span className="watermark watermark--two">Digital</span>
-        <span className="watermark watermark--three">Yes</span>
-      </div>
-
       <div className="closing-section__content">
+        <div className="closing-section__crest">
+          <JharokhaCrown />
+        </div>
+
         <div className="closing-section__badge-wrap">
           <WaxSealBadge monogram={initials} />
         </div>
 
         <p className="closing-section__message">
-          We can't wait to celebrate with you.
+          We can&rsquo;t wait to celebrate with you.
         </p>
 
         <div className="closing-section__signature">
@@ -192,19 +176,35 @@ function ClosingSection({
 
           <h2 className="closing-section__names">
             <span>{brideName}</span>
-            <span className="closing-section__ampersand">&</span>
+            <span className="closing-section__ampersand" aria-hidden="true">
+              <i />
+              &amp;
+              <i />
+            </span>
             <span>{groomName}</span>
           </h2>
         </div>
 
         <p className="closing-section__date">
+          <span aria-hidden="true">✦</span>
           {weddingDate}
+          <span aria-hidden="true">✦</span>
         </p>
+
+        <div className="closing-section__divider" aria-hidden="true">
+          <RoyalFiligreeDivider />
+        </div>
       </div>
 
       <footer className="closing-section__footer">
-        <span>Designed & Developed by </span>
-        <strong><a href="https://espressomedia.in/" target="_blank" rel="noopener noreferrer">The Espresso Media</a></strong>
+        <span>Designed &amp; Developed by </span>
+        <a
+          href="https://espressomedia.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          The Espresso Media
+        </a>
       </footer>
     </section>
   )

@@ -22,11 +22,7 @@
   overflow: hidden;
   padding: 38px 26px 44px;
   color: #5e3b24;
-  background:
-    radial-gradient(ellipse at 50% 8%, rgba(255, 251, 245, 0.98), transparent 56%),
-    radial-gradient(ellipse at 0% 100%, rgba(230, 188, 168, 0.4), transparent 50%),
-    radial-gradient(ellipse at 100% 4%, rgba(226, 194, 152, 0.3), transparent 48%),
-    linear-gradient(154deg, #fbf4ec 0%, #f4e4d7 54%, #edd5c5 100%);
+  background: #fcdfd9;
   scroll-snap-align: start;
 }
 
@@ -137,20 +133,12 @@
   filter: drop-shadow(0 6px 8px rgba(88, 55, 32, 0.14));
 }
 
-.transportation__car-svg {
+.transportation__car-image {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
-}
-
-/* The road drifts gently behind the car */
-.transportation__car-road {
-  animation: transportationRoad 2.4s linear infinite;
-}
-
-@keyframes transportationRoad {
-  to { stroke-dashoffset: -13; }
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* Notes */
@@ -180,34 +168,32 @@
   transform: rotate(45deg);
 }
 
-/* Button: the same gold pill as the other sections */
+/* Button: refined matte bronze pill matching the site palette */
 
 .transportation__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 11px 26px 11px 28px;
+  padding: 10px 26px 10px 28px;
+  border: 1px solid rgba(110, 74, 38, 0.2);
   border-radius: 999px;
-  background: var(--gold-grad);
-  box-shadow:
-    0 10px 22px rgba(124, 86, 48, 0.28),
-    inset 0 1px 0 rgba(255, 250, 240, 0.55);
-  color: var(--ink);
+  background: #8d6338;
+  box-shadow: 0 4px 12px rgba(88, 55, 32, 0.14);
+  color: #fff9f2;
   font-family: var(--serif);
   font-size: 13px;
   font-style: italic;
   letter-spacing: 0.04em;
   text-decoration: none;
-  transition: transform 250ms ease, box-shadow 250ms ease;
+  transition: background-color 250ms ease, transform 250ms ease, box-shadow 250ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
 .transportation__button:hover {
+  background: #76512c;
   transform: translateY(-2px);
-  box-shadow:
-    0 14px 26px rgba(124, 86, 48, 0.34),
-    inset 0 1px 0 rgba(255, 250, 240, 0.55);
+  box-shadow: 0 7px 16px rgba(88, 55, 32, 0.2);
 }
 
 .transportation__button:active {
@@ -222,6 +208,11 @@
 .transportation__arrow {
   font-size: 9px;
   font-style: normal;
+  transition: transform 250ms ease;
+}
+
+.transportation__button:hover .transportation__arrow {
+  transform: rotate(45deg);
 }
 
 /* Responsive */
