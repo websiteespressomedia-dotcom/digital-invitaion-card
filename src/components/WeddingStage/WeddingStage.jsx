@@ -2,10 +2,6 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import './WeddingStage.css'
 
-const DEFAULT_STAGE_IMAGE = encodeURI(
-  '/images/gallery/Hero_section.png',
-)
-
 const FLORAL_CLIPART_IMAGE = encodeURI(
   '/images/gallery/flower_clipart.png',
 )
@@ -124,8 +120,6 @@ function WeddingStage({
   bride,
   groom,
   weddingDate,
-  imageSrc = DEFAULT_STAGE_IMAGE,
-  imageAlt = 'Bride and groom standing beneath an elegant draped wedding arch',
 }) {
   const sectionRef = useRef(null)
   const snapStateRef = useRef({
@@ -383,22 +377,6 @@ function WeddingStage({
       aria-label="Wedding announcement stage"
     >
       <div className="wedding-stage__frame">
-        <svg
-          className="wedding-stage__ext wedding-stage__ext--top"
-          viewBox="0 1 941 4"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <image href={imageSrc} x="0" y="0" width="941" height="1672" />
-        </svg>
-
-        <img
-          className="wedding-stage__image"
-          src={imageSrc}
-          alt={imageAlt}
-          draggable="false"
-        />
-
         <div className="wedding-stage__content">
           <p className="wedding-stage__eyebrow" aria-label="We're getting married">
             <span data-stage-line="eyebrow-1" className="wedding-stage__eyebrow-line">

@@ -252,9 +252,82 @@
   flex: 0 0 auto;
 }
 
+/* Combined Hero + CountDown wrapper sharing Main_page.png continuously */
+.hero-countdown-band {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 26px;
+  background: #f5ddca;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.hero-countdown-band__stage {
+  position: relative;
+  width: 113%;
+  aspect-ratio: 362 / 1059;
+  flex: 0 0 auto;
+}
+
+.hero-countdown-band__stage::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 54px;
+  background: linear-gradient(180deg, rgba(245, 221, 202, 0) 0%, #f5ddca 100%);
+  pointer-events: none;
+}
+
+.hero-countdown-band__ext-top {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 60px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-countdown-band__bg {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-countdown-band__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
 @media (max-width: 600px) {
   .invitation-page--opened {
     padding: 0;
+  }
+
+  .hero-countdown-band {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .hero-countdown-band__stage {
+    width: min(113%, calc((100svh - 24px) * 362 / 644));
   }
 }
 

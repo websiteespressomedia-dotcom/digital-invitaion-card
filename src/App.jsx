@@ -237,12 +237,40 @@ function App() {
 
             {invitationOpened && (
               <>
-                <WeddingStage
-                  bride={invitationConfig.bride}
-                  groom={invitationConfig.groom}
-                  weddingDate={invitationConfig.weddingDate}
-                />
-                <CountDown targetDate={invitationConfig.weddingDate} />
+                <div className="hero-countdown-band">
+                  <div className="hero-countdown-band__stage">
+                    <svg
+                      className="hero-countdown-band__ext-top"
+                      viewBox="0 0 362 1.5"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <image
+                        href="/images/gallery/Main_page.png"
+                        x="0"
+                        y="0"
+                        width="362"
+                        height="1059"
+                      />
+                    </svg>
+
+                    <img
+                      className="hero-countdown-band__bg"
+                      src="/images/gallery/Main_page.png"
+                      alt="Bride and groom beneath a draped wedding arch"
+                      draggable="false"
+                    />
+
+                    <div className="hero-countdown-band__overlay">
+                      <WeddingStage
+                        bride={invitationConfig.bride}
+                        groom={invitationConfig.groom}
+                        weddingDate={invitationConfig.weddingDate}
+                      />
+                      <CountDown targetDate={invitationConfig.weddingDate} />
+                    </div>
+                  </div>
+                </div>
                 {/* <AddToCalendar />   */}
                 <ScratchSection
                   imageSrc={invitationConfig.scratchImageUrl}
