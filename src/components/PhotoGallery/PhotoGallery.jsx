@@ -4,8 +4,12 @@ import { gsap } from 'gsap'
 import { RoyalFiligreeDivider } from '../Ornaments/RoyalOrnaments.jsx'
 import './PhotoGallery.css'
 import { galleryConfig } from '../../data/galleryConfig'
+import { invitationConfig } from '../../data/invitationConfig'
 
-const AUTOPLAY_MS = 3200
+const MAX_COLLAGE_CARDS = 4
+// Progress anchors for the 4 scroll steps inside the sticky gallery runway
+const STEP_ANCHORS = [0.06, 0.35, 0.62, 0.9]
+const STEP_THRESHOLDS = [0.22, 0.48, 0.74]
 
 /* ==========================================================================
    Ornaments (same language as ScratchSection / WeddingStage)
@@ -69,35 +73,66 @@ function JharokhaCrown() {
    ========================================================================== */
 
 function PhotoGallery() {
-  const photos = Array.isArray(galleryConfig.photos)
+  const rawPhotos = Array.isArray(galleryConfig.photos)
     ? galleryConfig.photos.filter((photo) => photo?.src)
     : []
+  const collagePhotos = rawPhotos.slice(0, MAX_COLLAGE_CARDS)
 
   const sectionRef = useRef(null)
-  const thumbsRef = useRef(null)
   const touchStartX = useRef(null)
+  const frameIdRef = useRef(null)
+  const leavingTimerRef = useRef(null)
+
   const [activeIndex, setActiveIndex] = useState(0)
+  const [leavingIndex, setLeavingIndex] = useState(null)
   const [isViewerOpen, setIsViewerOpen] = useState(false)
   const [viewerHost, setViewerHost] = useState(null)
 
-  const activePhoto = photos[activeIndex]
+  const totalCards = collagePhotos.length
+  const activePhoto = collagePhotos[activeIndex] || rawPhotos[activeIndex]
+  const groomFirst = invitationConfig.groom?.first || 'Salman'
+  const brideFirst = invitationConfig.bride?.first || 'Aishwariya'
   const pad = (value) => String(value).padStart(2, '0')
 
-  const nextPhoto = () => {
-    if (photos.length > 1) {
-      setActiveIndex((current) => (current + 1) % photos.length)
-    }
+  const updateLead = (nextIndex) => {
+    setActiveIndex((current) => {
+      if (current === nextIndex) return current
+      setLeavingIndex(current)
+      window.clearTimeout(leavingTimerRef.current)
+      leavingTimerRef.current = window.setTimeout(() => {
+        setLeavingIndex(null)
+      }, 1300)
+      return nextIndex
+    })
   }
 
-  const previousPhoto = () => {
-    if (photos.length > 1) {
-      setActiveIndex((current) => (current - 1 + photos.length) % photos.length)
+  // Smoothly scroll the parent phone container to the step matching targetIndex
+  const scrollToCard = (targetIndex) => {
+    if (totalCards <= 1) return
+    const wrapped = (targetIndex + totalCards) % totalCards
+    const section = sectionRef.current
+    const scrollRoot = section?.closest('.invitation-page--opened')
+    if (!section || !scrollRoot) {
+      updateLead(wrapped)
+      return
     }
+
+    const travel = section.offsetHeight - scrollRoot.clientHeight
+    if (travel <= 10) {
+      updateLead(wrapped)
+      return
+    }
+
+    const anchor = STEP_ANCHORS[wrapped] ?? wrapped / Math.max(1, totalCards - 1)
+    const targetTop = section.offsetTop + travel * anchor
+    scrollRoot.scrollTo({ top: targetTop, behavior: 'smooth' })
   }
+
+  const nextPhoto = () => scrollToCard(activeIndex + 1)
+  const previousPhoto = () => scrollToCard(activeIndex - 1)
+  const navRef = useRef({ nextPhoto, previousPhoto, closeViewer: null })
 
   const openViewer = () => {
-    // Portal into the phone viewport so the viewer is not clipped by gallery,
-    // scroll-container, or transformed ancestors.
     const phoneScreen = sectionRef.current?.closest('.phone-screen')
     setViewerHost(phoneScreen || document.body)
     setIsViewerOpen(true)
@@ -109,7 +144,11 @@ function PhotoGallery() {
     touchStartX.current = null
   }
 
-  // Entrance: header, arch and thumbnails settle in one after another.
+  useEffect(() => {
+    navRef.current = { nextPhoto, previousPhoto, closeViewer }
+  })
+
+  // Entrance: header, collage and signature settle in cleanly.
   useLayoutEffect(() => {
     const section = sectionRef.current
     if (!section) return undefined
@@ -132,12 +171,12 @@ function PhotoGallery() {
       if (played) return
       played = true
       ctx.add(() => {
-        const tl = gsap.timeline({ delay: 0.15 })
+        const tl = gsap.timeline({ delay: 0.12 })
         lines.forEach((line, index) => {
           tl.to(
             line,
-            { autoAlpha: 1, y: 0, duration: 1.2, ease: 'power2.out' },
-            index === 0 ? 0 : '>-0.8',
+            { autoAlpha: 1, y: 0, duration: 1.05, ease: 'power2.out' },
+            index === 0 ? 0 : '>-0.75',
           )
         })
       })
@@ -156,7 +195,7 @@ function PhotoGallery() {
           observer.disconnect()
         }
       },
-      { root, threshold: 0.2 },
+      { root, threshold: 0.02 },
     )
     observer.observe(section)
 
@@ -166,55 +205,84 @@ function PhotoGallery() {
     }
   }, [])
 
-  // Rotate the featured image; restarts after every manual change, pauses in the viewer.
+  // Drive card rank rotation from vertical scroll progress inside the phone viewport.
   useEffect(() => {
-    if (photos.length <= 1 || isViewerOpen) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (totalCards <= 1) return undefined
 
-    const timer = window.setTimeout(() => {
-      setActiveIndex((current) => (current + 1) % photos.length)
-    }, AUTOPLAY_MS)
+    const section = sectionRef.current
+    const scrollRoot = section?.closest('.invitation-page--opened') || window
 
-    return () => window.clearTimeout(timer)
-  }, [photos.length, isViewerOpen, activeIndex])
+    const syncFromScroll = () => {
+      frameIdRef.current = null
+      if (!section) return
 
-  // Keep the active thumbnail centred without scrolling the page itself.
-  useEffect(() => {
-    const strip = thumbsRef.current
-    const thumb = strip?.children[activeIndex]
-    if (!strip || !thumb) return
+      const rootRect =
+        scrollRoot === window
+          ? { top: 0, height: window.innerHeight }
+          : scrollRoot.getBoundingClientRect()
+      const sectionRect = section.getBoundingClientRect()
+      const travel = sectionRect.height - rootRect.height
+      if (travel <= 10) return
 
-    strip.scrollTo({
-      left: thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2,
-      behavior: 'smooth',
-    })
-  }, [activeIndex])
+      const raw = (rootRect.top - sectionRect.top) / travel
+      const progress = Math.max(0, Math.min(1, raw))
 
-  // Keyboard controls.
+      let nextStep = 0
+      for (let i = 0; i < STEP_THRESHOLDS.length; i += 1) {
+        if (progress >= STEP_THRESHOLDS[i]) nextStep = i + 1
+      }
+      nextStep = Math.min(nextStep, totalCards - 1)
+      updateLead(nextStep)
+    }
+
+    const handleScroll = () => {
+      if (frameIdRef.current === null) {
+        frameIdRef.current = window.requestAnimationFrame(syncFromScroll)
+      }
+    }
+
+    syncFromScroll()
+    scrollRoot.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll, { passive: true })
+
+    return () => {
+      scrollRoot.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+      if (frameIdRef.current !== null) {
+        window.cancelAnimationFrame(frameIdRef.current)
+        frameIdRef.current = null
+      }
+      window.clearTimeout(leavingTimerRef.current)
+    }
+  }, [totalCards])
+
+  // Keyboard controls inside fullscreen viewer.
   useEffect(() => {
     if (!isViewerOpen) return undefined
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') closeViewer()
-      if (event.key === 'ArrowRight') nextPhoto()
-      if (event.key === 'ArrowLeft') previousPhoto()
+      if (event.key === 'Escape') navRef.current.closeViewer()
+      if (event.key === 'ArrowRight') navRef.current.nextPhoto()
+      if (event.key === 'ArrowLeft') navRef.current.previousPhoto()
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isViewerOpen, photos.length])
+  }, [isViewerOpen])
 
-  // Stop the underlying phone page from scrolling while the viewer is open.
+  // Pause underlying phone scroll while fullscreen viewer is open.
   useEffect(() => {
-    if (!isViewerOpen || !viewerHost || viewerHost === document.body) return undefined
+    if (!isViewerOpen) return undefined
+    const hostEl = sectionRef.current?.closest('.phone-screen')
+    if (!hostEl) return undefined
 
-    const previousOverflow = viewerHost.style.overflow
-    viewerHost.style.overflow = 'hidden'
+    const previousOverflow = hostEl.style.overflow
+    hostEl.style.overflow = 'hidden'
 
     return () => {
-      viewerHost.style.overflow = previousOverflow
+      hostEl.style.overflow = previousOverflow
     }
-  }, [isViewerOpen, viewerHost])
+  }, [isViewerOpen])
 
   const handleTouchStart = (event) => {
     touchStartX.current = event.changedTouches[0]?.clientX ?? null
@@ -232,7 +300,7 @@ function PhotoGallery() {
     else previousPhoto()
   }
 
-  if (!photos.length) {
+  if (!collagePhotos.length) {
     return (
       <section className="photo-gallery" aria-label="Wedding photo gallery">
         <div className="photo-gallery__empty">Add photos to galleryConfig.js</div>
@@ -252,7 +320,6 @@ function PhotoGallery() {
         className="photo-gallery__viewer-shell"
         onClick={(event) => event.stopPropagation()}
       >
-        {/* Gold frame with jewelled corners */}
         <span className="photo-gallery__viewer-frame" aria-hidden="true">
           <i /><i /><i /><i />
         </span>
@@ -261,7 +328,7 @@ function PhotoGallery() {
           <span className="photo-gallery__viewer-counter">
             {pad(activeIndex + 1)}
             <span> ✦ </span>
-            {pad(photos.length)}
+            {pad(totalCards)}
           </span>
 
           <button
@@ -287,7 +354,7 @@ function PhotoGallery() {
           />
         </div>
 
-        {photos.length > 1 && (
+        {totalCards > 1 && (
           <div className="photo-gallery__viewer-controls">
             <button type="button" onClick={previousPhoto} aria-label="Previous photo">
               ‹
@@ -304,12 +371,12 @@ function PhotoGallery() {
         </div>
 
         <div className="photo-gallery__viewer-dots">
-          {photos.map((photo, index) => (
+          {collagePhotos.map((photo, index) => (
             <button
               key={`${photo.id || photo.src}-${index}`}
               type="button"
               className={index === activeIndex ? 'is-active' : ''}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => scrollToCard(index)}
               aria-label={`Go to photo ${index + 1}`}
             />
           ))}
@@ -324,150 +391,139 @@ function PhotoGallery() {
       className="photo-gallery"
       aria-label="Wedding photo gallery"
     >
-      <div className="photo-gallery__inner">
-        <header className="photo-gallery__header">
-          <div data-gallery-line="crown">
-            <JharokhaCrown />
-          </div>
-
-          <span className="photo-gallery__eyebrow" data-gallery-line="eyebrow">
-            <i aria-hidden="true" />
-            {galleryConfig.eyebrow || 'OUR MEMORIES'}
-            <i aria-hidden="true" />
-          </span>
-
-          <h2 className="photo-gallery__title" data-gallery-line="title">
-            {galleryConfig.title || 'Our Story'}
-          </h2>
-
-          <p className="photo-gallery__intro" data-gallery-line="intro">
-            {galleryConfig.description ||
-              'A collection of moments that mean everything.'}
-          </p>
-        </header>
-
-        <div className="photo-gallery__stage">
-          {/* Jharokha arch window */}
-          <div className="photo-gallery__arch" data-gallery-line="arch">
-            <span className="photo-gallery__arch-frame" aria-hidden="true" />
-            <span className="photo-gallery__arch-inlay" aria-hidden="true" />
-            <span className="photo-gallery__gem photo-gallery__gem--left" aria-hidden="true" />
-            <span className="photo-gallery__gem photo-gallery__gem--right" aria-hidden="true" />
-
-            <button
-              className="photo-gallery__featured"
-              type="button"
-              onClick={openViewer}
-              aria-label="Open photo gallery full screen"
-            >
-              {photos.map((photo, index) => (
-                <div
-                  className={`photo-gallery__slide ${
-                    index === activeIndex ? 'is-active' : ''
-                  }`}
-                  key={`${photo.id || photo.src}-${index}`}
-                  aria-hidden={index !== activeIndex}
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt || photo.caption || 'Wedding photograph'}
-                    loading={index === activeIndex ? 'eager' : 'lazy'}
-                  />
-                </div>
-              ))}
-
-              <div className="photo-gallery__image-overlay" />
-
-              <div className="photo-gallery__featured-label">
-                <span className="photo-gallery__label-line" />
-                <span>OUR MOMENTS</span>
-                <span className="photo-gallery__label-line" />
-              </div>
-
-              <div className="photo-gallery__expand">
-                <span>View our memories</span>
-                <span className="photo-gallery__expand-icon" aria-hidden="true">✦</span>
-              </div>
-            </button>
-          </div>
-
-          {/* Caption with prev / next */}
-          <div className="photo-gallery__caption-area" data-gallery-line="caption">
-            {photos.length > 1 ? (
-              <button
-                type="button"
-                className="photo-gallery__nav"
-                onClick={previousPhoto}
-                aria-label="Previous photo"
-              >
-                ‹
-              </button>
-            ) : (
-              <span />
-            )}
-
-            <div className="photo-gallery__caption-text" aria-live="polite">
-              <p className="photo-gallery__caption">
-                {activePhoto?.caption || 'A moment to treasure'}
-              </p>
-              {activePhoto?.date && (
-                <span className="photo-gallery__date">{activePhoto.date}</span>
-              )}
-              <span className="photo-gallery__counter" aria-hidden="true">
-                {pad(activeIndex + 1)}
-                <i />
-                {pad(photos.length)}
-              </span>
+      <div className="photo-gallery__sticky">
+        <div className="photo-gallery__inner">
+          <header className="photo-gallery__header">
+            <div data-gallery-line="crown">
+              <JharokhaCrown />
             </div>
 
-            {photos.length > 1 ? (
-              <button
-                type="button"
-                className="photo-gallery__nav"
-                onClick={nextPhoto}
-                aria-label="Next photo"
-              >
-                ›
-              </button>
-            ) : (
-              <span />
-            )}
+            <span className="photo-gallery__eyebrow" data-gallery-line="eyebrow">
+              <i aria-hidden="true" />
+              {galleryConfig.eyebrow || 'A FEW MOMENTS TO TREASURE'}
+              <i aria-hidden="true" />
+            </span>
+
+            <h2 className="photo-gallery__title" data-gallery-line="title">
+              {galleryConfig.title || 'Our Moments'}
+            </h2>
+          </header>
+
+          {/* 4-Card Interactive Collage Stage:
+              Rank 0 (front) = Full-color couture arch cutout portrait with diamond crest
+              Ranks 1, 2, 3 (back) = Warm silver-monochrome museum-mounted frames */}
+          <div className="photo-gallery__collage-wrap" data-gallery-line="stage">
+            <div className="photo-gallery__collage">
+              {collagePhotos.map((photo, index) => {
+                const rank = (index - activeIndex + totalCards) % totalCards
+                const isFront = rank === 0
+                const isLeaving = index === leavingIndex && !isFront
+
+                return (
+                  <button
+                    key={photo.id || `${photo.src}-${index}`}
+                    type="button"
+                    data-rank={rank}
+                    className={`photo-gallery__card ${isFront ? 'is-front' : 'is-bw'} ${
+                      isLeaving ? 'is-leaving' : ''
+                    }`}
+                    onClick={() => {
+                      if (isFront) openViewer()
+                      else scrollToCard(index)
+                    }}
+                    aria-label={
+                      isFront
+                        ? `View photo ${index + 1} full screen`
+                        : `Bring photo ${index + 1} forward`
+                    }
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt || photo.caption || 'Wedding memory'}
+                      draggable="false"
+                    />
+                    {isFront && (
+                      <>
+                        <span className="photo-gallery__card-crest" aria-hidden="true">✦</span>
+                        <span className="photo-gallery__card-expand" aria-hidden="true">
+                          <svg viewBox="0 0 16 16" fill="none">
+                            <path
+                              d="M10 2.5H13.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5L6.5 9.5"
+                              stroke="currentColor"
+                              strokeWidth="1.4"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </span>
+                      </>
+                    )}
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
-          {/* Arched thumbnails */}
-          {photos.length > 1 && (
-            <div
-              ref={thumbsRef}
-              className="photo-gallery__thumbs"
-              aria-label="Choose featured photo"
-              data-gallery-line="thumbs"
-            >
-              {photos.map((photo, index) => (
+          <div className="photo-gallery__bottom" data-gallery-line="controls">
+            {/* Couple script signature flanked by hairline rules */}
+            <div className="photo-gallery__signature" aria-hidden="true">
+              <i className="photo-gallery__sig-rule" />
+              <span className="photo-gallery__sig-name">{groomFirst}</span>
+              <span className="photo-gallery__sig-heart">♥</span>
+              <span className="photo-gallery__sig-name">{brideFirst}</span>
+              <i className="photo-gallery__sig-rule" />
+            </div>
+
+            {/* Active memory caption, step controls & scroll cue */}
+            <div className="photo-gallery__controls-area">
+              {totalCards > 1 ? (
                 <button
-                  key={`${photo.id || photo.src}-${index}`}
-                  className={`photo-gallery__thumb ${
-                    index === activeIndex ? 'is-active' : ''
-                  }`}
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={`Show photo ${index + 1}`}
-                  aria-pressed={index === activeIndex}
                   type="button"
+                  className="photo-gallery__nav"
+                  onClick={previousPhoto}
+                  aria-label="Previous memory"
                 >
-                  <img src={photo.src} alt="" loading="lazy" draggable="false" />
+                  ‹
                 </button>
-              ))}
+              ) : (
+                <span />
+              )}
+
+              <div className="photo-gallery__meta" aria-live="polite">
+                <p className="photo-gallery__caption">
+                  {activePhoto?.caption || 'A moment to treasure'}
+                </p>
+                <div className="photo-gallery__progress-row">
+                  <span className="photo-gallery__counter" aria-hidden="true">
+                    {pad(activeIndex + 1)}
+                    <i />
+                    {pad(totalCards)}
+                  </span>
+                  <span className="photo-gallery__scroll-hint">
+                    Scroll to explore
+                  </span>
+                </div>
+              </div>
+
+              {totalCards > 1 ? (
+                <button
+                  type="button"
+                  className="photo-gallery__nav"
+                  onClick={nextPhoto}
+                  aria-label="Next memory"
+                >
+                  ›
+                </button>
+              ) : (
+                <span />
+              )}
             </div>
-          )}
-        </div>
 
-        <div className="photo-gallery__divider">
-          <RoyalFiligreeDivider />
+            <div className="photo-gallery__divider">
+              <RoyalFiligreeDivider />
+            </div>
+          </div>
         </div>
-
-        <footer className="photo-gallery__footer">
-          <span>A LITTLE COLLECTION OF FOREVER</span>
-          <i aria-hidden="true">✦</i>
-        </footer>
       </div>
 
       {viewer && viewerHost && createPortal(viewer, viewerHost)}

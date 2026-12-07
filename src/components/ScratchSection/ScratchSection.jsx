@@ -8,6 +8,7 @@ import './ScratchSection.css'
 const BRUSH_SIZE = 32
 const REVEAL_THRESHOLD = 0.48
 const SERIF = '"Playfair Display", Georgia, "Times New Roman", serif'
+const SCRATCH_DISPLAY_FONT = '"Cinzel Decorative", "Playfair Display", Georgia, serif'
 
 /* ==========================================================================
    Ornaments
@@ -78,194 +79,142 @@ function JharokhaCrown() {
    Canvas foil
    ========================================================================== */
 
-function drawArchPath(context, x, y, width, height, bottomRadius = 4) {
-  const archRadius = width / 2
+const VIEWBOX_W = 240
+const VIEWBOX_H = 264
+const CLIP_ID = 'scratch-cartouche-clip'
+
+const CARTOUCHE_POINTS = [
+  ['M', [120, 8]],
+  ['C', [132, 26], [156, 23], [176, 44]],
+  ['C', [204, 45], [225, 68], [214, 88]],
+  ['C', [233, 108], [233, 156], [214, 176]],
+  ['C', [225, 196], [204, 219], [176, 220]],
+  ['C', [156, 241], [132, 238], [120, 256]],
+  ['C', [108, 238], [84, 241], [64, 220]],
+  ['C', [36, 219], [15, 196], [26, 176]],
+  ['C', [7, 156], [7, 108], [26, 88]],
+  ['C', [15, 68], [36, 45], [64, 44]],
+  ['C', [84, 23], [108, 26], [120, 8]],
+]
+
+function buildCartoucheSvgPath(scaleX = 1, scaleY = 1) {
+  const fmt = (n) => Number(n.toFixed(5))
+  const segs = CARTOUCHE_POINTS.map(([cmd, ...pts]) => {
+    const coords = pts.map(([x, y]) => `${fmt(x * scaleX)} ${fmt(y * scaleY)}`).join(', ')
+    return `${cmd} ${coords}`
+  })
+  return `${segs.join(' ')} Z`
+}
+
+const CARTOUCHE_SVG_PATH = buildCartoucheSvgPath(1, 1)
+const CARTOUCHE_CLIP_PATH = buildCartoucheSvgPath(1 / VIEWBOX_W, 1 / VIEWBOX_H)
+
+function traceCartouchePath(context, width, height) {
+  const sx = width / VIEWBOX_W
+  const sy = height / VIEWBOX_H
+
   context.beginPath()
-  context.moveTo(x, y + archRadius)
-  context.arc(x + archRadius, y + archRadius, archRadius, Math.PI, 0, false)
-  context.lineTo(x + width, y + height - bottomRadius)
-  context.quadraticCurveTo(x + width, y + height, x + width - bottomRadius, y + height)
-  context.lineTo(x + bottomRadius, y + height)
-  context.quadraticCurveTo(x, y + height, x, y + height - bottomRadius)
+  for (const [cmd, ...pts] of CARTOUCHE_POINTS) {
+    if (cmd === 'M') {
+      context.moveTo(pts[0][0] * sx, pts[0][1] * sy)
+    } else if (cmd === 'C') {
+      context.bezierCurveTo(
+        pts[0][0] * sx,
+        pts[0][1] * sy,
+        pts[1][0] * sx,
+        pts[1][1] * sy,
+        pts[2][0] * sx,
+        pts[2][1] * sy,
+      )
+    }
+  }
   context.closePath()
 }
 
-function drawDiamond(context, cx, cy, r) {
-  context.beginPath()
-  context.moveTo(cx, cy - r)
-  context.lineTo(cx + r, cy)
-  context.lineTo(cx, cy + r)
-  context.lineTo(cx - r, cy)
-  context.closePath()
-}
-
-function drawLotusMandala(context, cx, cy) {
-  context.save()
-  context.translate(cx, cy)
-
-  // outer 12 ivory petals
-  for (let i = 0; i < 12; i += 1) {
-    context.save()
-    context.rotate((i * Math.PI) / 6)
-    context.beginPath()
-    context.ellipse(0, -25, 4.3, 10.5, 0, 0, Math.PI * 2)
-    context.fillStyle = 'rgba(255, 251, 244, 0.92)'
-    context.fill()
-    context.strokeStyle = 'rgba(166, 122, 58, 0.72)'
-    context.lineWidth = 0.85
-    context.stroke()
-    context.restore()
-  }
-
-  // inner 8 champagne-gold petals
-  for (let i = 0; i < 8; i += 1) {
-    context.save()
-    context.rotate((i * Math.PI) / 4 + Math.PI / 8)
-    context.beginPath()
-    context.ellipse(0, -13, 3.6, 8.2, 0, 0, Math.PI * 2)
-    context.fillStyle = 'rgba(235, 198, 138, 0.85)'
-    context.fill()
-    context.strokeStyle = 'rgba(154, 108, 46, 0.8)'
-    context.lineWidth = 0.85
-    context.stroke()
-    context.restore()
-  }
-
-  // pearl ring & antique gold centre jewel
-  context.beginPath()
-  context.arc(0, 0, 8.2, 0, Math.PI * 2)
-  context.fillStyle = 'rgba(255, 250, 242, 0.94)'
-  context.fill()
-  context.strokeStyle = 'rgba(166, 122, 58, 0.72)'
-  context.lineWidth = 0.8
-  context.stroke()
-
-  context.beginPath()
-  context.arc(0, 0, 4.8, 0, Math.PI * 2)
-  context.fillStyle = '#c9984c'
-  context.fill()
-  context.strokeStyle = 'rgba(130, 88, 34, 0.85)'
-  context.lineWidth = 0.7
-  context.stroke()
-
-  context.restore()
-}
-
-// Engraved champagne-gold royal foil with jaali lattice, lotus mandala and prompt
+// Warm bronze #785237 scalloped cartouche with stylish SCRATCH typography
 function paintScratchCover(context, width, height) {
   context.globalCompositeOperation = 'source-over'
+  context.clearRect(0, 0, width, height)
 
-  // Base warm champagne-cream foil matching palace & royal car
-  const foil = context.createLinearGradient(0, 0, width, height)
-  foil.addColorStop(0, '#fcf4e6')
-  foil.addColorStop(0.38, '#f7e5c8')
-  foil.addColorStop(0.68, '#f9ecda')
-  foil.addColorStop(1, '#ebd0a4')
-  context.fillStyle = foil
+  context.save()
+  traceCartouchePath(context, width, height)
+  context.clip()
+
+  const cx = width / 2
+
+  // Exact #785237 warm bronze background requested for the cartouche
+  context.fillStyle = '#785237'
   context.fillRect(0, 0, width, height)
 
-  // Soft diagonal satin sheen
-  const sheen = context.createLinearGradient(0, height * 0.1, width, height * 0.9)
-  sheen.addColorStop(0, 'rgba(255, 252, 246, 0)')
-  sheen.addColorStop(0.45, 'rgba(255, 252, 246, 0.36)')
-  sheen.addColorStop(0.55, 'rgba(255, 252, 246, 0.1)')
-  sheen.addColorStop(1, 'rgba(255, 252, 246, 0)')
+  // Soft warm ambient sheen across the matte surface
+  const sheen = context.createLinearGradient(0, height * 0.08, width, height * 0.92)
+  sheen.addColorStop(0, 'rgba(255, 240, 214, 0.06)')
+  sheen.addColorStop(0.5, 'rgba(255, 240, 214, 0)')
+  sheen.addColorStop(1, 'rgba(30, 14, 5, 0.14)')
   context.fillStyle = sheen
   context.fillRect(0, 0, width, height)
 
-  // Jaali lattice clipped inside the arch
-  context.save()
-  drawArchPath(context, 16, 16, width - 32, height - 32, 3)
-  context.clip()
-
-  const step = 15
-  context.strokeStyle = 'rgba(166, 122, 58, 0.2)'
-  context.lineWidth = 0.7
-  context.beginPath()
-  for (let i = -height; i < width + height; i += step) {
-    context.moveTo(i, 0)
-    context.lineTo(i + height, height)
-    context.moveTo(i, 0)
-    context.lineTo(i - height, height)
-  }
-  context.stroke()
-
-  context.fillStyle = 'rgba(255, 250, 242, 0.78)'
-  for (let y = 0; y < height; y += step * 2) {
-    for (let x = ((y / (step * 2)) % 2) * step; x < width; x += step * 2) {
-      drawDiamond(context, x, y, 1.6)
-      context.fill()
-    }
-  }
-  context.restore()
-
-  // Fine foil grain
-  for (let index = 0; index < 200; index += 1) {
+  // Fine matte handmade cardstock texture speckles
+  for (let index = 0; index < 320; index += 1) {
     context.fillStyle =
-      index % 2 === 0 ? 'rgba(255, 250, 242, 0.32)' : 'rgba(166, 122, 58, 0.08)'
-    context.fillRect(Math.random() * width, Math.random() * height, 1.2, 1.2)
+      index % 2 === 0 ? 'rgba(255, 240, 214, 0.05)' : 'rgba(24, 10, 3, 0.08)'
+    context.fillRect(Math.random() * width, Math.random() * height, 1.1, 1.1)
   }
 
-  // Triple engraved antique-gold & ivory arch borders
-  context.save()
-  context.strokeStyle = 'rgba(184, 136, 66, 0.56)'
+  // Subtle inner recessed shadow around the cartouche bezel edge
+  traceCartouchePath(context, width, height)
+  context.strokeStyle = 'rgba(28, 13, 4, 0.42)'
+  context.lineWidth = 7
+  context.stroke()
+
+  traceCartouchePath(context, width, height)
+  context.strokeStyle = 'rgba(236, 217, 171, 0.24)'
   context.lineWidth = 1.1
-  drawArchPath(context, 8, 8, width - 16, height - 16, 4)
   context.stroke()
 
-  context.strokeStyle = 'rgba(255, 250, 240, 0.9)'
-  context.lineWidth = 1
-  drawArchPath(context, 12, 12, width - 24, height - 24, 3)
-  context.stroke()
+  // Metallic champagne-gold gradient for engraved typography
+  const goldTextGrad = context.createLinearGradient(
+    cx - width * 0.3,
+    height * 0.36,
+    cx + width * 0.3,
+    height * 0.62,
+  )
+  goldTextGrad.addColorStop(0, '#f4e0b4')
+  goldTextGrad.addColorStop(0.35, '#d4aa62')
+  goldTextGrad.addColorStop(0.55, '#fae9c2')
+  goldTextGrad.addColorStop(0.85, '#c79950')
+  goldTextGrad.addColorStop(1, '#edd59f')
 
-  context.setLineDash([1.6, 3.8])
-  context.lineCap = 'round'
-  context.strokeStyle = 'rgba(154, 108, 46, 0.52)'
-  context.lineWidth = 1
-  drawArchPath(context, 17, 17, width - 34, height - 34, 3)
-  context.stroke()
-  context.restore()
-
-  // Gold crest diamonds
-  const cx = width / 2
-  context.fillStyle = '#d4a85d'
-  context.strokeStyle = 'rgba(141, 99, 56, 0.68)'
-  context.lineWidth = 0.7
-  for (const dy of [30, height - 26]) {
-    drawDiamond(context, cx, dy, 4.2)
-    context.fill()
-    context.stroke()
-  }
-
-  // Champagne-gold & ivory lotus mandala
-  drawLotusMandala(context, cx, height * 0.37)
-
-  // Soft ivory-champagne plaque behind the prompt
-  const plaqueW = Math.min(width - 52, 154)
-  const plaqueY = height * 0.64
+  // Stylized decorative display font for "SCRATCH" only
+  const scratchSize = Math.max(19, Math.round(width * 0.088))
   context.save()
-  context.fillStyle = 'rgba(255, 250, 242, 0.92)'
-  context.strokeStyle = 'rgba(176, 136, 78, 0.45)'
-  context.lineWidth = 0.85
-  context.beginPath()
-  context.roundRect?.(cx - plaqueW / 2, plaqueY - 24, plaqueW, 48, 15)
-  if (!context.roundRect) context.rect(cx - plaqueW / 2, plaqueY - 24, plaqueW, 48)
-  context.fill()
-  context.stroke()
-  context.restore()
-
-  // Prompt copy in deep antique bronze
   context.textAlign = 'center'
   context.textBaseline = 'middle'
-  context.fillStyle = '#5e3b24'
-  context.font = `600 9.5px ${SERIF}`
-  if ('letterSpacing' in context) context.letterSpacing = '2.4px'
-  context.fillText('SCRATCH TO REVEAL', cx + 1, plaqueY - 8)
-  if ('letterSpacing' in context) context.letterSpacing = '0px'
+  context.fillStyle = goldTextGrad
+  context.font = `700 ${scratchSize}px ${SCRATCH_DISPLAY_FONT}`
+  context.shadowColor = 'rgba(22, 9, 3, 0.48)'
+  context.shadowBlur = 2
+  context.shadowOffsetY = 1
+  if ('letterSpacing' in context) context.letterSpacing = '1.8px'
+  context.fillText('SCRATCH', cx + 0.9, height * 0.445)
+  context.restore()
 
-  context.fillStyle = '#5e3b24'
-  context.font = `italic 13px ${SERIF}`
-  context.fillText('a royal surprise awaits', cx, plaqueY + 10)
+  // Classic editorial serif for "TO REVEAL"
+  const revealSize = Math.max(16, Math.round(width * 0.078))
+  context.save()
+  context.textAlign = 'center'
+  context.textBaseline = 'middle'
+  context.fillStyle = goldTextGrad
+  context.font = `500 ${revealSize}px ${SERIF}`
+  context.shadowColor = 'rgba(22, 9, 3, 0.48)'
+  context.shadowBlur = 2
+  context.shadowOffsetY = 1
+  if ('letterSpacing' in context) context.letterSpacing = '2.4px'
+  context.fillText('TO REVEAL', cx + 1.2, height * 0.562)
+  if ('letterSpacing' in context) context.letterSpacing = '0px'
+  context.restore()
+
+  context.restore()
 }
 
 /* ==========================================================================
@@ -281,8 +230,18 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
   const lastPointRef = useRef(null)
   const lastCheckRef = useRef(0)
   const sizeRef = useRef({ width: 0, height: 0 })
+  const initialOpaqueRef = useRef(0)
 
   const [isRevealed, setIsRevealed] = useState(false)
+
+  const countOpaqueSamples = (context, canvas) => {
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
+    let opaque = 0
+    for (let index = 3; index < data.length; index += 4 * 16) {
+      if (data[index] >= 128) opaque += 1
+    }
+    return opaque
+  }
 
   // Paint the foil, and keep it sharp on resize
   useEffect(() => {
@@ -311,6 +270,7 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
       const context = canvas.getContext('2d', { willReadFrequently: true })
       context.setTransform(dpr, 0, 0, dpr, 0, 0)
       paintScratchCover(context, width, height)
+      initialOpaqueRef.current = countOpaqueSamples(context, canvas)
     }
 
     drawCover(true)
@@ -318,14 +278,17 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
     const observer = new ResizeObserver(() => drawCover())
     observer.observe(wrapper)
 
-    // Repaint once Playfair Display is ready so the engraved text uses it
-    let cancelled = false
-    document.fonts?.ready?.then(() => {
-      if (!cancelled && !scratchedRef.current) drawCover(true)
-    })
+    // Ensure Cinzel Decorative & Playfair Display load before final canvas paint
+    const abortController = new AbortController()
+    const repaintFonts = () => {
+      if (!abortController.signal.aborted && !scratchedRef.current) drawCover(true)
+    }
+
+    document.fonts?.load?.('700 24px "Cinzel Decorative"').then(repaintFonts).catch(() => {})
+    document.fonts?.ready?.then(repaintFonts)
 
     return () => {
-      cancelled = true
+      abortController.abort()
       observer.disconnect()
     }
   }, [])
@@ -353,17 +316,11 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
   const getClearedRatio = () => {
     const canvas = canvasRef.current
     const context = canvas.getContext('2d', { willReadFrequently: true })
-    const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
+    const initialOpaque = initialOpaqueRef.current
+    if (!initialOpaque) return 0
 
-    let samples = 0
-    let transparent = 0
-
-    for (let index = 3; index < data.length; index += 4 * 16) {
-      samples += 1
-      if (data[index] < 128) transparent += 1
-    }
-
-    return samples ? transparent / samples : 0
+    const remainingOpaque = countOpaqueSamples(context, canvas)
+    return Math.max(0, (initialOpaque - remainingOpaque) / initialOpaque)
   }
 
   const revealImage = () => {
@@ -435,12 +392,6 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
       }`}
       data-scratch-line="stage"
     >
-      {/* Layered gold frame around the arch window */}
-      <span className="scratch-reveal-stage__frame" aria-hidden="true" />
-      <span className="scratch-reveal-stage__frame-inner" aria-hidden="true" />
-      <span className="scratch-reveal-stage__gem scratch-reveal-stage__gem--left" aria-hidden="true" />
-      <span className="scratch-reveal-stage__gem scratch-reveal-stage__gem--right" aria-hidden="true" />
-
       <div
         ref={wrapperRef}
         className={`scratch-reveal ${isRevealed ? 'scratch-reveal--revealed' : ''}`}
@@ -460,7 +411,7 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
           className="scratch-reveal__foil"
           role="img"
           tabIndex={0}
-          aria-label="Scratch the blush pink foil to reveal the image. Press Enter to reveal."
+          aria-label="Scratch the golden foil to reveal the image. Press Enter to reveal."
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -468,6 +419,60 @@ function ScratchReveal({ src, alt = 'A wedding surprise' }) {
           onKeyDown={handleKeyDown}
         />
       </div>
+
+      {/* Sculpted 3D metallic gold rim & clip mask for the Mughal scalloped cartouche */}
+      <svg
+        className="scratch-reveal-stage__bevel"
+        viewBox={`0 0 ${VIEWBOX_W} ${VIEWBOX_H}`}
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id={CLIP_ID} clipPathUnits="objectBoundingBox">
+            <path d={CARTOUCHE_CLIP_PATH} />
+          </clipPath>
+          <linearGradient id="scratchBevelGold" x1="10%" y1="6%" x2="90%" y2="94%">
+            <stop offset="0%" stopColor="#f6e4b8" />
+            <stop offset="24%" stopColor="#b58640" />
+            <stop offset="48%" stopColor="#fcf0cf" />
+            <stop offset="72%" stopColor="#94672b" />
+            <stop offset="100%" stopColor="#e8c987" />
+          </linearGradient>
+          <linearGradient id="scratchBevelHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#fff9e8" stopOpacity="0.95" />
+            <stop offset="45%" stopColor="#ecd091" stopOpacity="0.35" />
+            <stop offset="78%" stopColor="#fff6db" stopOpacity="0.82" />
+            <stop offset="100%" stopColor="#d7ac63" stopOpacity="0.45" />
+          </linearGradient>
+        </defs>
+
+        {/* Outer antique bronze edge */}
+        <path
+          d={CARTOUCHE_SVG_PATH}
+          fill="none"
+          stroke="#754c1f"
+          strokeWidth="6.4"
+          strokeLinejoin="miter"
+          strokeMiterlimit="6"
+        />
+        {/* Main sculpted gold bezel */}
+        <path
+          d={CARTOUCHE_SVG_PATH}
+          fill="none"
+          stroke="url(#scratchBevelGold)"
+          strokeWidth="4.6"
+          strokeLinejoin="miter"
+          strokeMiterlimit="6"
+        />
+        {/* Specular ridge along the bevel crown */}
+        <path
+          d={CARTOUCHE_SVG_PATH}
+          fill="none"
+          stroke="url(#scratchBevelHighlight)"
+          strokeWidth="1.4"
+          strokeLinejoin="miter"
+          strokeMiterlimit="6"
+        />
+      </svg>
     </div>
   )
 }
@@ -562,7 +567,7 @@ function ScratchSection({ imageSrc, imageAlt }) {
           </h2>
 
           <p className="scratch-section__description" data-scratch-line="description">
-            Gently brush away the blush rose foil to unveil a cherished memory.
+            Gently brush away the golden foil to unveil a cherished memory.
           </p>
         </div>
 

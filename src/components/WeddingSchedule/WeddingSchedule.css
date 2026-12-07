@@ -19,19 +19,21 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: clamp(28px, 5vh, 44px) 24px clamp(34px, 5vh, 44px);
+  padding: clamp(82px, 12.5vh, 112px) 32px clamp(28px, 4.5vh, 42px);
   color: #5e3b24;
-  background: #f5ddca;
+  background: radial-gradient(ellipse at 50% 42%, #fae9d7 0%, #f5ddca 85%);
   scroll-snap-align: start;
 }
 
 .wedding-schedule__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
-  width: min(100%, 330px);
-  min-height: 100%;
+  width: min(88%, 304px);
+  flex: 0 0 auto;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(14px, 2.6vh, 22px);
+  gap: clamp(10px, 1.8vh, 15px);
 }
 
 /* Header */
@@ -40,17 +42,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   text-align: center;
 }
 
 .wedding-schedule__crest {
-  width: min(52vw, 150px);
-  margin-bottom: 2px;
+  width: 126px;
+  margin: 0 auto 2px;
   color: #a67c4e;
 }
 
-.wedding-schedule__crown {
+.wedding-schedule__crest .royal-filigree-divider,
+.wedding-schedule__divider .royal-filigree-divider {
   display: block;
   width: 100%;
   height: auto;
@@ -59,6 +62,7 @@
 .wedding-schedule__eyebrow {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   color: var(--bronze);
   font-family: var(--serif);
@@ -69,48 +73,47 @@
 
 .wedding-schedule__eyebrow i {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(124, 86, 48, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(124, 86, 48, 0.68), transparent);
 }
 
 .wedding-schedule__title {
   margin: 0;
   color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(29px, 7.8vw, 36px);
+  font-size: clamp(26px, 6.8vw, 31px);
   font-style: italic;
   font-weight: 500;
   line-height: 1.12;
 }
 
 .wedding-schedule__subtitle {
-  max-width: 250px;
+  max-width: 244px;
   margin: 0;
   color: #7b573b;
   font-family: var(--serif);
-  font-size: 12px;
+  font-size: 11.5px;
   font-style: italic;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
-/* Timeline: one thin line, small dots, plain text */
+/* Timeline: classic quiet typographic itinerary with icon above each timestamp */
 
 .wedding-schedule__list {
   position: relative;
   display: flex;
-  flex: 1;
   flex-direction: column;
   justify-content: space-evenly;
-  gap: 10px;
-  padding: 6px 0;
+  gap: 8px;
+  padding: 2px 0;
 }
 
 .wedding-schedule__timeline {
   position: absolute;
   top: 4%;
   bottom: 4%;
-  left: 63px;
+  left: 86.5px;
   width: 1px;
   background: linear-gradient(
     180deg,
@@ -124,31 +127,45 @@
 
 .wedding-event {
   display: grid;
-  min-height: 64px;
-  grid-template-columns: 52px 22px minmax(0, 1fr);
+  min-height: 70px;
+  grid-template-columns: 76px 22px minmax(0, 1fr);
   align-items: center;
 }
 
 .wedding-event__time {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  padding-right: 6px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-right: 4px;
+  text-align: center;
+}
+
+.wedding-event__icon {
+  display: block;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.wedding-event__clock {
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 15px;
+  font-size: 12.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   white-space: nowrap;
 }
 
-.wedding-event__time small {
-  margin-top: 4px;
+.wedding-event__clock small {
   color: #94693a;
-  font-size: 8px;
+  font-size: 7.5px;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
 }
 
 .wedding-event__node {
@@ -169,7 +186,7 @@
   margin: 0 0 3px;
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 15.5px;
   font-style: italic;
   font-weight: 500;
   line-height: 1.2;
@@ -179,9 +196,9 @@
   margin: 0;
   color: #7b573b;
   font-family: var(--serif);
-  font-size: 11px;
+  font-size: 10.8px;
   font-style: italic;
-  line-height: 1.5;
+  line-height: 1.48;
 }
 
 /* Footer */
@@ -207,18 +224,63 @@
 }
 
 .wedding-schedule__footer p span {
-  padding-left: 4px;
+  padding: 0 4px;
   color: #b0874f;
+}
+
+/* Realistic silk curtain overlay */
+.wedding-schedule__curtains {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wedding-schedule__curtain-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.wedding-schedule__curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: block;
+  width: 50.2%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform, opacity;
+}
+
+.wedding-schedule__curtain-panel--left {
+  left: 0;
+  transform-origin: left top;
+}
+
+.wedding-schedule__curtain-panel--right {
+  right: 0;
+  transform-origin: right top;
 }
 
 @media (max-height: 700px) {
   .wedding-schedule {
-    padding-top: 22px;
-    padding-bottom: 30px;
+    padding-top: 78px;
+    padding-bottom: 26px;
   }
 
   .wedding-schedule__inner {
-    gap: 10px;
+    gap: 8px;
   }
 
   .wedding-schedule__crest {
@@ -226,7 +288,12 @@
   }
 
   .wedding-event {
-    min-height: 56px;
+    min-height: 58px;
+  }
+
+  .wedding-event__icon {
+    width: 42px;
+    height: 42px;
   }
 
   .wedding-event__description {
@@ -237,19 +304,24 @@
 
 @media (max-width: 350px) {
   .wedding-schedule {
-    padding-right: 18px;
-    padding-left: 18px;
+    padding-right: 26px;
+    padding-left: 26px;
   }
 
   .wedding-event {
-    grid-template-columns: 48px 20px minmax(0, 1fr);
+    grid-template-columns: 68px 20px minmax(0, 1fr);
   }
 
   .wedding-schedule__timeline {
-    left: 58px;
+    left: 77.5px;
   }
 
-  .wedding-event__time {
-    font-size: 13.5px;
+  .wedding-event__icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .wedding-event__clock {
+    font-size: 11.5px;
   }
 }

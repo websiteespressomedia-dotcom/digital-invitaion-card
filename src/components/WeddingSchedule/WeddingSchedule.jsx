@@ -8,91 +8,43 @@ const DEFAULT_EVENTS = [
     time: '04:30',
     period: 'PM',
     title: 'Welcome',
+    imgUrl: '/images/gallery/welcome_icon.png',
     description: 'A warm welcome and refreshing drinks in the garden.',
   },
   {
     time: '05:00',
     period: 'PM',
     title: 'Wedding Ceremony',
+    imgUrl: '/images/gallery/ceremony_icon.png',
     description: 'Join us as we begin our forever together.',
   },
   {
     time: '06:00',
     period: 'PM',
     title: 'Cocktail Hour',
+    imgUrl: '/images/gallery/cocktail_icon.png',
     description: 'Good conversations and beautiful moments on the terrace.',
   },
   {
     time: '08:00',
     period: 'PM',
     title: 'Dinner',
+    imgUrl: '/images/gallery/dinner_icon.png',
     description: 'An evening of delicious food and celebration.',
   },
   {
     time: '10:30',
     period: 'PM',
     title: 'Dancing',
+    imgUrl: '/images/gallery/dancing_icon.png',
     description: 'Let the music play. Celebrate with us into the night.',
   },
 ]
 
-/** Kalash finial + cusped Mughal arch crown (shared with the other sections). */
-function JharokhaCrown() {
-  return (
-    <svg
-      className="wedding-schedule__crown"
-      viewBox="0 0 220 58"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle cx="110" cy="3" r="1.6" fill="currentColor" />
-      <path
-        d="M110 5C114 9 115 12 110 16C105 12 106 9 110 5Z"
-        fill="currentColor"
-        fillOpacity="0.35"
-        stroke="currentColor"
-        strokeWidth="0.9"
-      />
-      <path
-        d="M104 18H116C117 22 114.500 25 110 25C105.500 25 103 22 104 18Z"
-        fill="currentColor"
-        fillOpacity="0.18"
-        stroke="currentColor"
-        strokeWidth="0.9"
-      />
-      <circle cx="110" cy="21" r="1.4" fill="currentColor" />
-      <path
-        d="M14 55C30 42 48 38 64 43C74 33 92 28 110 28C128 28 146 33 156 43C172 38 190 42 206 55"
-        stroke="currentColor"
-        strokeWidth="1.1"
-        strokeOpacity="0.78"
-        strokeLinecap="round"
-      />
-      <path
-        d="M32 55C48 46 62 45 74 47C88 40 100 38 110 38C120 38 132 40 146 47C158 45 172 46 188 55"
-        stroke="currentColor"
-        strokeWidth="0.7"
-        strokeDasharray="2.5 3"
-        strokeOpacity="0.55"
-        strokeLinecap="round"
-      />
-      <circle cx="64" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
-      <circle cx="156" cy="51" r="1.6" fill="currentColor" fillOpacity="0.7" />
-      <path
-        d="M110 41L113 46L110 51L107 46Z"
-        fill="currentColor"
-        fillOpacity="0.3"
-        stroke="currentColor"
-        strokeWidth="0.7"
-      />
-    </svg>
-  )
-}
-
 function WeddingSchedule({
   events = DEFAULT_EVENTS,
   heading = 'A day to remember',
-  subtitle = 'A little timeline of the moments we will share.',
+  subtitle = "A little timeline of the moments we'll all share.",
 }) {
   const sectionRef = useRef(null)
 
@@ -100,6 +52,9 @@ function WeddingSchedule({
     const section = sectionRef.current
     if (!section) return undefined
 
+    const curtainLeft = section.querySelector('[data-curtain-left]')
+    const curtainRight = section.querySelector('[data-curtain-right]')
+    const curtainFrame = section.querySelector('[data-curtain-frame]')
     const headLines = section.querySelectorAll('[data-schedule-head]')
     const timeline = section.querySelector('[data-schedule-timeline]')
     const items = section.querySelectorAll('[data-schedule-item]')
@@ -109,16 +64,22 @@ function WeddingSchedule({
     const ctx = gsap.context(() => {})
 
     if (reduceMotion) {
+      gsap.set([curtainLeft, curtainRight], { autoAlpha: 0, display: 'none' })
+      gsap.set(curtainFrame, { autoAlpha: 1, scale: 1 })
+      gsap.set([...headLines, ...footer], { autoAlpha: 1, y: 0 })
       return () => ctx.revert()
     }
 
-    // Hide everything up-front so nothing flashes before the entrance plays.
-    gsap.set([...headLines, ...footer], { autoAlpha: 0, y: 16 })
+    // Closed state on load: closed panels meet flush down center; open frame & content wait behind.
+    gsap.set(curtainLeft, { xPercent: 0, scaleX: 1, skewY: 0, autoAlpha: 1 })
+    gsap.set(curtainRight, { xPercent: 0, scaleX: 1, skewY: 0, autoAlpha: 1 })
+    gsap.set(curtainFrame, { autoAlpha: 0, scale: 1.02 })
+    gsap.set([...headLines, ...footer], { autoAlpha: 0, y: 14 })
     gsap.set(timeline, { scaleY: 0, transformOrigin: 'top center' })
     items.forEach((item) => {
       gsap.set(item.querySelector('[data-part="time"]'), { autoAlpha: 0, x: -8 })
       gsap.set(item.querySelector('[data-part="node"]'), { scale: 0 })
-      gsap.set(item.querySelector('[data-part="card"]'), { autoAlpha: 0, y: 14 })
+      gsap.set(item.querySelector('[data-part="card"]'), { autoAlpha: 0, y: 12 })
     })
 
     let played = false
@@ -127,48 +88,87 @@ function WeddingSchedule({
       played = true
 
       ctx.add(() => {
-        const tl = gsap.timeline({ delay: 0.15 })
+        const tl = gsap.timeline({ delay: 0.14 })
 
-        tl.to(headLines, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 1.05,
-          stagger: 0.16,
-          ease: 'power2.out',
-        })
+        // 1. Part both real champagne-silk panels smoothly outward with natural drape gather
+        tl.to(
+          curtainLeft,
+          {
+            xPercent: -78,
+            scaleX: 0.28,
+            skewY: -1.5,
+            duration: 1.9,
+            ease: 'power3.inOut',
+          },
+          0,
+        )
+        tl.to(
+          curtainRight,
+          {
+            xPercent: 78,
+            scaleX: 0.28,
+            skewY: 1.5,
+            duration: 1.9,
+            ease: 'power3.inOut',
+          },
+          0,
+        )
 
-        // The gold thread draws itself down the page...
-        tl.addLabel('draw', '-=0.5')
+        // Blend gathered panels seamlessly into the real tied-back gold-tassel curtain frame
+        tl.to(
+          curtainFrame,
+          { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'power2.out' },
+          0.55,
+        )
+        tl.to(
+          [curtainLeft, curtainRight],
+          { autoAlpha: 0, duration: 1.05, ease: 'sine.inOut' },
+          0.72,
+        )
+
+        // 2. Unveil the schedule header & golden timeline down the sunlit open stage
+        tl.to(
+          headLines,
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.95,
+            stagger: 0.14,
+            ease: 'power2.out',
+          },
+          0.62,
+        )
+
+        tl.addLabel('draw', 0.98)
         tl.to(
           timeline,
-          { scaleY: 1, duration: 0.9 + items.length * 0.3, ease: 'none' },
+          { scaleY: 1, duration: 0.8 + items.length * 0.24, ease: 'none' },
           'draw',
         )
 
-        // ...and each moment lights up as the thread reaches it.
         items.forEach((item, index) => {
-          const at = `draw+=${0.1 + index * 0.3}`
+          const at = `draw+=${0.08 + index * 0.24}`
           tl.to(
             item.querySelector('[data-part="node"]'),
-            { scale: 1, duration: 0.5, ease: 'power2.out' },
+            { scale: 1, duration: 0.45, ease: 'power2.out' },
             at,
           )
           tl.to(
             item.querySelector('[data-part="time"]'),
-            { autoAlpha: 1, x: 0, duration: 0.7, ease: 'power2.out' },
+            { autoAlpha: 1, x: 0, duration: 0.65, ease: 'power2.out' },
             at,
           )
           tl.to(
             item.querySelector('[data-part="card"]'),
-            { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out' },
-            `${at}+=0.08`,
+            { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' },
+            `${at}+=0.06`,
           )
         })
 
         tl.to(
           footer,
-          { autoAlpha: 1, y: 0, duration: 1, stagger: 0.15, ease: 'power2.out' },
-          '-=0.6',
+          { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power2.out' },
+          '-=0.5',
         )
       })
     }
@@ -178,7 +178,7 @@ function WeddingSchedule({
       return () => ctx.revert()
     }
 
-    // The invitation scrolls inside .invitation-page, so use it as the observer root.
+    // Keep curtain closed until the guest scrolls meaningfully into WeddingSchedule
     const scrollRoot =
       section.closest('.invitation-page--opened') ||
       section.closest('.invitation-page') ||
@@ -186,12 +186,12 @@ function WeddingSchedule({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.22) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.34) {
           play()
           observer.disconnect()
         }
       },
-      { root: scrollRoot, threshold: [0.22, 0.4] },
+      { root: scrollRoot, threshold: [0.1, 0.34, 0.6] },
     )
 
     observer.observe(section)
@@ -210,8 +210,8 @@ function WeddingSchedule({
     >
       <div className="wedding-schedule__inner">
         <header className="wedding-schedule__header">
-          <div data-schedule-head className="wedding-schedule__crest">
-            <JharokhaCrown />
+          <div data-schedule-head className="wedding-schedule__crest" aria-hidden="true">
+            <RoyalFiligreeDivider />
           </div>
 
           <span data-schedule-head className="wedding-schedule__eyebrow">
@@ -247,8 +247,18 @@ function WeddingSchedule({
               key={`${event.time}-${event.title}`}
             >
               <div data-part="time" className="wedding-event__time">
-                <span>{event.time}</span>
-                <small>{event.period}</small>
+                {event.imgUrl && (
+                  <img
+                    className="wedding-event__icon"
+                    src={event.imgUrl}
+                    alt=""
+                    aria-hidden="true"
+                    draggable="false"
+                  />
+                )}
+                <span className="wedding-event__clock">
+                  {event.time} <small>{event.period}</small>
+                </span>
               </div>
 
               <span data-part="node" className="wedding-event__node" aria-hidden="true" />
@@ -266,9 +276,34 @@ function WeddingSchedule({
             <RoyalFiligreeDivider />
           </div>
           <p data-schedule-foot>
-            WE CAN&rsquo;T WAIT TO CELEBRATE WITH YOU <span aria-hidden="true">✦</span>
+            <span aria-hidden="true">✦</span> WE CAN&rsquo;T WAIT TO CELEBRATE WITH YOU <span aria-hidden="true">✦</span>
           </p>
         </footer>
+      </div>
+
+      {/* Real champagne silk curtain layers */}
+      <div className="wedding-schedule__curtains" aria-hidden="true">
+        <img
+          data-curtain-frame
+          className="wedding-schedule__curtain-frame"
+          src="/images/gallery/curtain-open-frame.png"
+          alt=""
+          draggable="false"
+        />
+        <img
+          data-curtain-left
+          className="wedding-schedule__curtain-panel wedding-schedule__curtain-panel--left"
+          src="/images/gallery/curtain-closed-left.jpg"
+          alt=""
+          draggable="false"
+        />
+        <img
+          data-curtain-right
+          className="wedding-schedule__curtain-panel wedding-schedule__curtain-panel--right"
+          src="/images/gallery/curtain-closed-right.jpg"
+          alt=""
+          draggable="false"
+        />
       </div>
     </section>
   )
