@@ -19,10 +19,12 @@ import ClosingSection from "./components/ClosingSection/ClosingSection.jsx";
 import { invitationConfig } from './data/invitationConfig.js'
 import './App.css'
 
+const SHOW_VIDEO_INTRO = false // Set to true before deploying to show VideoIntro
+
 function App() {
-  const [invitationOpened, setInvitationOpened] = useState(false)
-  const [introDismissed, setIntroDismissed] = useState(false)
-  const [musicControlVisible, setMusicControlVisible] = useState(false)
+  const [invitationOpened, setInvitationOpened] = useState(!SHOW_VIDEO_INTRO)
+  const [introDismissed, setIntroDismissed] = useState(!SHOW_VIDEO_INTRO)
+  const [musicControlVisible, setMusicControlVisible] = useState(!SHOW_VIDEO_INTRO)
   const [musicStarted, setMusicStarted] = useState(false)
   const [isMusicMuted, setIsMusicMuted] = useState(false)
   const [musicError, setMusicError] = useState(false)
@@ -207,7 +209,7 @@ function App() {
             <span>9:41</span>
           </div>
 
-          {!introDismissed && (
+          {SHOW_VIDEO_INTRO && !introDismissed && (
             <VideoIntro
               bride={invitationConfig.bride}
               groom={invitationConfig.groom}
@@ -278,8 +280,8 @@ function App() {
                 />
                 <PhotoGallery />
                 <Location
-                  venueName="Villa Aurelia"
-                  city="ROME, ITALY"
+                  venueName="Hawa Mahal"
+                  city="Jaipur, Rajasthan"
                 />
                 <WeddingSchedule />
                 <DressCode />

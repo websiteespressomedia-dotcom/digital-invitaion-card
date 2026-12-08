@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
 /* ==========================================================================
-   TRANSPORTATION: royal silk-cream wall, centred typography, a gold route.
-   No paper panel, no frames: it flows into the sections around it.
+   TRANSPORTATION: Open, congestion-free Fort-to-Fort Map Route with smooth
+   vintage royal car driving continuously between the two heritage forts.
    ========================================================================== */
 
 .transportation {
@@ -10,17 +10,16 @@
   --bronze: #7c5630;
   --gold: #b0884e;
   --gold-deep: #94693a;
-  --gold-grad: linear-gradient(135deg, #ecd9ab 0%, #b58a4c 34%, #f1dfb3 52%, #9c7239 78%, #d9bb82 100%);
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
   position: relative;
   display: flex;
   width: 100%;
   min-height: 100%;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   overflow: hidden;
-  padding: 38px 26px 44px;
+  padding: clamp(22px, 3.6vh, 34px) 18px clamp(26px, 4.4vh, 38px);
   color: #5e3b24;
   background: #f5ddca;
   scroll-snap-align: start;
@@ -28,19 +27,19 @@
 
 .transportation__content {
   display: flex;
-  width: min(100%, 310px);
-  min-height: 100%;
+  width: min(100%, 342px);
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: space-evenly;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 8px;
   text-align: center;
 }
 
 /* Header */
 
 .transportation__crest {
-  width: min(52vw, 150px);
+  width: min(44vw, 134px);
   color: #a67c4e;
 }
 
@@ -53,7 +52,7 @@
 .transportation__header {
   display: grid;
   justify-items: center;
-  gap: 6px;
+  gap: 3px;
 }
 
 .transportation__eyebrow {
@@ -70,7 +69,7 @@
 
 .transportation__eyebrow i {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(124, 86, 48, 0.7), transparent);
 }
@@ -79,58 +78,129 @@
   margin: 0;
   color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(30px, 8.4vw, 37px);
+  font-size: clamp(27px, 7.4vw, 33px);
   font-style: italic;
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.08;
   text-shadow: 0 1px 0 rgba(255, 250, 242, 0.8);
 }
 
 .transportation__intro {
-  max-width: 250px;
+  max-width: 268px;
   margin: 0;
   color: #7b573b;
   font-family: var(--serif);
-  font-size: 12px;
+  font-size: 11px;
   font-style: italic;
-  line-height: 1.6;
+  line-height: 1.48;
 }
 
-/* Stops + royal car */
+/* Open Fort-to-Fort Map Route Canvas */
 
-.transportation__stop {
+.transportation__map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 332 / 224;
+  margin: 2px 0;
+}
+
+.transportation__route-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Fort landmark illustrations + compact caption underneath each fort */
+.transportation__landmark {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.transportation__landmark img {
+  display: block;
+  height: auto;
+  filter: drop-shadow(0 5px 8px rgba(72, 42, 18, 0.16));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.transportation__landmark figcaption {
   display: grid;
-  justify-items: center;
-  gap: 4px;
+  gap: 1px;
+  line-height: 1.15;
 }
 
-.transportation__label {
-  color: var(--bronze);
-  font-family: var(--serif);
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-}
-
-.transportation__place {
+.transportation__landmark figcaption strong {
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 11.5px;
   font-style: italic;
-  font-weight: 500;
-  line-height: 1.2;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.transportation__sub {
+.transportation__landmark figcaption span {
   color: var(--gold-deep);
   font-family: var(--serif);
-  font-size: 10.5px;
+  font-size: 9px;
   font-style: italic;
+  white-space: nowrap;
 }
 
+/* Top-Left: Departure Fort (enlarged cleanly) */
+.transportation__landmark--origin {
+  top: 0;
+  left: 0;
+}
+
+.transportation__landmark--origin img {
+  width: 110px;
+}
+
+/* Bottom-Right: Destination Fort (enlarged cleanly) */
+.transportation__landmark--dest {
+  right: 0;
+  bottom: 0;
+}
+
+.transportation__landmark--dest img {
+  width: 152px;
+}
+
+/* Pulse halo strictly centered on end dot (224 / 332 = 67.47%, 112 / 224 = 50%) */
+.transportation__route-pulse {
+  position: absolute;
+  top: 50%;
+  left: 67.47%;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 1.5px solid #b0884e;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Larger driving car following exact road slope with wheels planted on the line */
 .transportation__car {
-  width: min(100%, 270px);
-  filter: drop-shadow(0 6px 8px rgba(88, 55, 32, 0.14));
+  position: absolute;
+  top: 20.5%;
+  left: 31.9%;
+  z-index: 4;
+  width: 82px;
+  filter: drop-shadow(0 5px 7px rgba(88, 55, 32, 0.22));
+  transform: translate(-50%, -84%);
+  pointer-events: none;
+  will-change: left, top, transform, opacity;
 }
 
 .transportation__car-image {
@@ -141,19 +211,19 @@
   -webkit-user-drag: none;
 }
 
-/* Notes */
+/* Clean, uncrowded notes */
 
 .transportation__notes {
   display: flex;
-  max-width: 280px;
+  max-width: 288px;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   color: #7b573b;
   font-family: var(--serif);
-  font-size: 11.5px;
+  font-size: 10.8px;
   font-style: italic;
-  line-height: 1.65;
+  line-height: 1.54;
 }
 
 .transportation__notes p {
@@ -168,7 +238,7 @@
   transform: rotate(45deg);
 }
 
-/* Button: refined matte bronze pill matching the site palette */
+/* Button: matte royal bronze pill */
 
 .transportation__button {
   display: inline-flex;
@@ -219,55 +289,57 @@
 
 @media (max-height: 700px) {
   .transportation {
-    padding-top: 26px;
-    padding-bottom: 34px;
+    padding: 18px 16px 24px;
   }
 
   .transportation__content {
-    gap: 9px;
+    gap: 5px;
   }
 
   .transportation__crest {
-    width: 110px;
+    width: 104px;
+  }
+
+  .transportation__landmark--origin img {
+    width: 92px;
+  }
+
+  .transportation__landmark--dest img {
+    width: 128px;
   }
 
   .transportation__car {
-    width: min(100%, 220px);
+    width: 72px;
   }
 
   .transportation__notes {
-    gap: 6px;
-    font-size: 10.5px;
-    line-height: 1.55;
+    gap: 5px;
+    font-size: 10px;
+    line-height: 1.44;
   }
 }
 
 @media (max-width: 350px) {
   .transportation {
-    padding-right: 20px;
-    padding-left: 20px;
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .transportation__landmark--origin img {
+    width: 90px;
+  }
+
+  .transportation__landmark--dest img {
+    width: 124px;
+  }
+
+  .transportation__car {
+    width: 72px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .transportation__car-road {
-    animation: none;
-  }
-
   .transportation__button {
     transition: none;
   }
-}
-
-/* Remove any outer frame inherited from the shared card-page styling. */
-.transportation.card-page {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-
-.transportation.card-page::before,
-.transportation.card-page::after {
-  content: none !important;
-  display: none !important;
 }

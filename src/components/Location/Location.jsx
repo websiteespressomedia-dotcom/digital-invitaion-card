@@ -85,16 +85,16 @@ function PinIcon() {
   )
 }
 
-const ROYAL_VILLA_IMAGE = '/images/gallery/golden-royal-villa.png'
+const ROYAL_VILLA_IMAGE = '/images/gallery/palace.png'
 
 /* ==========================================================================
    Section
    ========================================================================== */
 
 function Location({
-  venueName = 'Villa Aurelia',
-  city = 'ROME, ITALY',
-  description = "Set in one of Rome's most beautiful corners, Villa Aurelia will be the setting for our celebration, surrounded by historic gardens and overlooking the Eternal City.",
+  venueName = 'Hawa Mahal',
+  city = 'Jaipur, Rajasthan',
+  description = "Set in one of Jaipur's most beautiful corners, Hawa Mahal will be the setting for our celebration, surrounded by historic gardens and overlooking the Pink City.",
   arrivalNote = 'We recommend arriving a little early to settle in and enjoy the surroundings before the celebration begins.',
   venueImage = '',
   mapsUrl = DEFAULT_MAPS_URL,
